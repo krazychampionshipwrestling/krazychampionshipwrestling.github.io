@@ -27,20 +27,17 @@ window.KCW_SITE = {
   ],
 
   /* Shows. Dates use ISO format with Eastern Time offset (-05:00 in winter). */
-  events: [
-    { title: "KCW Sunday Night Swarm — Episode 2: The Swarm Continues!", start: "2026-12-06T19:00:00-05:00",
-      where: "Streaming on YouTube, Facebook, Instagram & TikTok",
-      blurb: "Right back in the ring Sunday night, with a new episode every Sunday at 7 PM Eastern.",
-      source: "KCW Instagram" }
-  ],
+  events: [],
   weekly: { title: "Sunday Night Swarm", day: 0, time: "7:00 PM ET", note: "New episode every Sunday at 7 PM ET on all KCW socials." },
   pastEvents: [
+    { title: "KCW Sunday Night Swarm — Episode 2: The Swarm Continues!", date: "2026-12-06", note: "KCW returns with Episode 2 of Sunday Night Swarm as the journey continues inside the Hive.", youtube: "XlepjlHEW00" },
     { title: "KCW Sunday Night Swarm — Episode 1: Enter the Hive!", date: "2026-11-27", note: "Series premiere. Meet the competitors stepping into the spotlight as KCW begins its journey inside the squared circle.", youtube: "ZvF_7K061oA" },
     { title: "KCW event (10/18/2026)", date: "2026-10-18", note: "The Primal Mafia vs Jordyn Grange & Chris Black", youtube: "j1RJGqU-XBg" }
   ],
 
   /* Official KCW YouTube uploads */
   featured: [
+    { youtube: "XlepjlHEW00", title: "KCW Sunday Night SWARM | Episode 2: The Swarm Continues!", kind: "Episode" },
     { youtube: "ZvF_7K061oA", title: "KCW Sunday Night SWARM | Episode 1: Enter the Hive!", kind: "Episode" },
     { youtube: "KT9KGbNmlcU", title: "Watch Out for the TRIPWIRE! | Sgt. Stryker vs. Chris Black", kind: "Short" },
     { youtube: "C4KvY5hCB_0", title: "HOW DID HE LAND THAT?!", kind: "Short" },
@@ -50,6 +47,7 @@ window.KCW_SITE = {
     { youtube: "1FEtsYCvEhE", title: "KCW Breaks Its Silence: Abuse & Bullying Have NO Place in Wrestling!", kind: "Statement" }
   ],
   tiktokHighlights: [
+    { url: "https://www.tiktok.com/@krazycwrestling/video/7716344420722855198", title: "Sunday Night SWARM | Episode 2: The Swarm Continues!", img: "https://i.ytimg.com/vi/XlepjlHEW00/hqdefault.jpg" },
     { url: "https://www.tiktok.com/@krazycwrestling/video/7713785065183972639", title: "Watch out for the Tripwire! Sgt. Stryker vs Bajan Ras Chris Black", img: "https://i.ytimg.com/vi/KT9KGbNmlcU/hq2.jpg" },
     { url: "https://www.tiktok.com/@krazycwrestling/video/7713688999117786398", title: "Vertabreaker vs The Fly Guy — that finish", img: "https://i.ytimg.com/vi/WWOweQHSyGg/hqdefault.jpg" },
     { url: "https://www.tiktok.com/@krazycwrestling/video/7713005072770141471", title: "Sunday Night SWARM | Episode 1: Enter the Hive!", img: "https://i.ytimg.com/vi/ZvF_7K061oA/hqdefault.jpg" },
