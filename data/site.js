@@ -58,3 +58,38 @@ window.KCW_SITE = {
     { name: "Poggers", url: "https://poggers.shop", note: "Code KCW4LIFE for 10% off" }
   ]
 };
+
+/* Sunday Night Swarm schedule: every Sunday at 7:00 PM Eastern (America/New_York),
+   exclusively on the KCW YouTube channel. All math is done in Eastern Time, so the
+   result is the same whatever timezone the visitor's device is set to. */
+window.KCW_SCHEDULE = (function () {
+  var TZ = "America/New_York", HOUR = 19, MINUTE = 0;
+  var LIVE_MS = 3 * 3600e3; // the show stays "current" for 3 hours after it starts
+  var fmt = new Intl.DateTimeFormat("en-US", { timeZone: TZ, weekday: "short", year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric", second: "numeric", hourCycle: "h23" });
+  var DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  function wall(ms) {
+    var o = {}; fmt.formatToParts(new Date(ms)).forEach(function (p) { o[p.type] = p.value; });
+    return { y: +o.year, m: +o.month, d: +o.day, h: +o.hour, mi: +o.minute, s: +o.second, wd: DAYS.indexOf(o.weekday) };
+  }
+  // Convert an Eastern wall-clock time to a UTC timestamp (handles EST/EDT).
+  function etToUtc(y, m, d, h, mi) {
+    var want = Date.UTC(y, m - 1, d, h, mi), g = want;
+    for (var i = 0; i < 3; i++) {
+      var p = wall(g), diff = Date.UTC(p.y, p.m - 1, p.d, p.h, p.mi, p.s) - want;
+      if (!diff) break;
+      g -= diff;
+    }
+    return g;
+  }
+  function addDays(y, m, d, n) { var t = new Date(Date.UTC(y, m - 1, d + n)); return { y: t.getUTCFullYear(), m: t.getUTCMonth() + 1, d: t.getUTCDate() }; }
+  // The next n Sunday 7 PM ET show start times (ms). A show stays listed until 3 hours after it starts.
+  function nextSundays(n, now) {
+    now = now == null ? Date.now() : now;
+    var p = wall(now), c = addDays(p.y, p.m, p.d, (7 - p.wd) % 7);
+    if (now >= etToUtc(c.y, c.m, c.d, HOUR, MINUTE) + LIVE_MS) c = addDays(c.y, c.m, c.d, 7);
+    var out = [];
+    for (var i = 0; i < n; i++) { var dd = addDays(c.y, c.m, c.d, 7 * i); out.push(etToUtc(dd.y, dd.m, dd.d, HOUR, MINUTE)); }
+    return out;
+  }
+  return { nextSundays: nextSundays, liveMs: LIVE_MS, timeZone: TZ };
+})();

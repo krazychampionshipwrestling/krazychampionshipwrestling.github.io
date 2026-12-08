@@ -291,3 +291,18 @@ body.splash-page::after{
   .splash .countdown div{min-width:56px;padding:8px}
   .splash .countdown b{font-size:1.55rem}
 }
+
+/* Sunday Night Swarm schedule badge + Like / Share / Subscribe call-to-action */
+.sched-badge{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:14px 0 4px;padding:10px 18px;border:2px solid var(--gold);border-radius:8px;background:linear-gradient(180deg,rgba(245,184,0,.18),rgba(255,122,0,.08));color:var(--gold2);font-family:var(--cond);font-weight:600;text-transform:uppercase;letter-spacing:.12em;font-size:clamp(.9rem,2.2vw,1.15rem);line-height:1.35;box-shadow:0 0 22px rgba(245,184,0,.18)}
+.sched-badge i,.yt-cta-words i{font-style:normal;color:var(--orange)}
+.sched-badge:hover{color:#fff;border-color:var(--gold2)}
+.sched-badge.lg{font-size:clamp(1rem,2.8vw,1.5rem);padding:12px 22px}
+.event .sched-badge.small{margin:10px 0 0;padding:6px 12px;border-width:1px;font-size:.82rem;letter-spacing:.1em;box-shadow:none}
+.yt-cta{text-align:center;border:1px solid var(--line);border-radius:var(--r);padding:26px 20px;background:linear-gradient(180deg,var(--steel),var(--coal))}
+.yt-cta-words{font-family:var(--display);text-transform:uppercase;letter-spacing:.12em;font-size:clamp(1.6rem,4.5vw,2.6rem);color:var(--gold);line-height:1.1}
+.yt-cta p{max-width:40em;margin:10px auto 0}
+.yt-cta-actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:18px}
+.yt-cta-actions .btn{cursor:pointer}
+.yt-cta-actions .btn svg{width:22px;height:22px;background:#fff;border-radius:50%}
+.share-msg{min-height:1.3em;margin-top:10px;font-size:.85rem;color:var(--gold2);word-break:break-all}
+@media(max-width:600px){.sched-badge{letter-spacing:.08em;padding:9px 12px}.event .sched-badge.small{font-size:.74rem}}

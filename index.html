@@ -13,33 +13,35 @@
 <body class="splash-page" data-page="splash">
   <main class="splash">
     <img class="splash-logo" src="assets/img/kcw-logo.png" alt="KCW Krazy Championship Wrestling logo: angry yellow jacket mascot">
-    <p class="splash-ad">Sunday Night Swarm · Episode 1 · Debuts Black Friday · Nov 27 · 7 PM ET</p>
+    <p class="splash-ad">Sunday Night Swarm · Every Sunday · 7 PM ET · Only on YouTube</p>
     <div class="countdown splash-countdown" id="splash-countdown" aria-live="polite"></div>
-    <a class="splash-live" id="splash-live" hidden target="_blank" rel="noopener">Episode 1 is LIVE now</a>
+    <a class="splash-live" id="splash-live" hidden target="_blank" rel="noopener">Live now on YouTube</a>
     <a class="btn splash-enter" href="home.html">Click here to join the Hive</a>
   </main>
   <script src="data/site.js"></script>
   <script>
   (function () {
     var S = window.KCW_SITE || {};
-    var ev = (S.events || [])[0];
+    var SCH = window.KCW_SCHEDULE;
     var yt = ((S.socials || []).filter(function (s) { return s.type === "youtube"; })[0] || {}).url
       || "https://www.youtube.com/@krazychampionshipwrestling";
     var el = document.getElementById("splash-countdown");
     var live = document.getElementById("splash-live");
     if (live) live.href = yt;
-    if (!ev || !el || !live) return;
-    var target = new Date(ev.start).getTime();
-    var timer;
+    if (!SCH || !el || !live) return;
     function tick() {
-      var s = Math.max(0, Math.floor((target - Date.now()) / 1000));
-      if (s <= 0) {
+      var now = Date.now();
+      var start = SCH.nextSundays(1, now)[0];
+      if (now >= start) {
+        // Showtime: Sunday 7 PM ET until 3 hours later, then roll over to next Sunday.
         el.innerHTML = "";
         el.setAttribute("hidden", "");
         live.removeAttribute("hidden");
-        if (timer) clearInterval(timer);
         return;
       }
+      live.setAttribute("hidden", "");
+      el.removeAttribute("hidden");
+      var s = Math.max(0, Math.floor((start - now) / 1000));
       var d = Math.floor(s / 86400); s %= 86400;
       var h = Math.floor(s / 3600); s %= 3600;
       var m = Math.floor(s / 60); s %= 60;
@@ -48,7 +50,7 @@
       }).join("");
     }
     tick();
-    timer = setInterval(tick, 1000);
+    setInterval(tick, 1000);
   })();
   </script>
 </body></html>

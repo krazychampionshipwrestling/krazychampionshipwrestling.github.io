@@ -90,18 +90,52 @@
     return `<div>${ytFacade(v.youtube, v.title, v.kind === "Short", v.thumb)}<div class="vcap"><b>${esc(v.title)}</b><small>${esc(v.sub || v.kind || "")} · <a href="${ytUrl(v.youtube)}" target="_blank" rel="noopener">Watch on YouTube</a></small></div></div>`;
   }
   function fmtDate(iso) { const d = new Date(iso); return { m: d.toLocaleString("en-US", { month: "short", timeZone: "America/New_York" }).toUpperCase(), d: d.toLocaleString("en-US", { day: "numeric", timeZone: "America/New_York" }), w: d.toLocaleString("en-US", { weekday: "long", timeZone: "America/New_York" }), t: d.toLocaleString("en-US", { hour: "numeric", minute: "2-digit", timeZone: "America/New_York" }) + " ET" }; }
-  function nextSundays(n) {
-    const out = [], last = S.events.length ? new Date(S.events[S.events.length - 1].start) : new Date();
-    let d = new Date(last.getTime() + 7 * 864e5);
-    for (let i = 0; i < n; i++) { out.push({ title: "KCW Sunday Night Swarm", start: d.toISOString(), where: "Streaming exclusively on YouTube", blurb: S.weekly.note, source: "KCW Instagram (weekly schedule)" }); d = new Date(d.getTime() + 7 * 864e5); }
-    return out;
+  const YT_CHANNEL = "https://www.youtube.com/@krazychampionshipwrestling";
+  const YT_SUBSCRIBE = YT_CHANNEL + "?sub_confirmation=1";
+  const SITE_URL = "https://juicedagod.github.io/kcw-website/";
+  function scheduleBadge(extra) {
+    return `<a class="sched-badge${extra ? " " + extra : ""}" href="${YT_CHANNEL}" target="_blank" rel="noopener"><span>Every Sunday</span><i>·</i><span>7 PM ET</span><i>·</i><span>Exclusively on the KCW YouTube channel</span></a>`;
   }
-  function upcoming() { const now = Date.now() - 3 * 3600e3; return S.events.concat(nextSundays(4)).filter(e => new Date(e.start).getTime() > now); }
+  function ytCta() {
+    return `<div class="yt-cta"><div class="yt-cta-words">Like <i>·</i> Share <i>·</i> Subscribe</div>
+      <p class="muted">Help the Hive grow! Like and share every episode, and subscribe to the KCW YouTube channel so you never miss Sunday Night Swarm.</p>
+      <div class="yt-cta-actions"><a class="btn" href="${YT_SUBSCRIBE}" target="_blank" rel="noopener">${ICONS.youtube}<span>Subscribe on YouTube</span></a><button class="btn ghost" type="button" data-share>Share KCW</button></div>
+      <div class="share-msg" role="status" aria-live="polite"></div></div>`;
+  }
+  function bindShare() {
+    document.querySelectorAll("[data-share]").forEach(btn => {
+      btn.addEventListener("click", async () => {
+        const msg = btn.closest(".yt-cta") && btn.closest(".yt-cta").querySelector(".share-msg");
+        const say = t => { if (msg) { msg.textContent = t; clearTimeout(msg._t); msg._t = setTimeout(() => { msg.textContent = ""; }, 4000); } };
+        if (navigator.share) {
+          try { await navigator.share({ title: "KCW · Krazy Championship Wrestling", text: "Sunday Night Swarm: every Sunday at 7 PM ET, exclusively on the KCW YouTube channel.", url: SITE_URL }); return; }
+          catch (e) { if (e && e.name === "AbortError") return; }
+        }
+        try { await navigator.clipboard.writeText(SITE_URL); say("Link copied! " + SITE_URL); }
+        catch (e) {
+          const ta = document.createElement("textarea"); ta.value = SITE_URL; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+          document.body.appendChild(ta); ta.select(); let ok = false; try { ok = document.execCommand("copy"); } catch (_) {}
+          document.body.removeChild(ta); say(ok ? "Link copied! " + SITE_URL : SITE_URL);
+        }
+      });
+    });
+  }
+  /* Upcoming weekly shows: the next Sundays at 7:00 PM Eastern, computed in ET (see data/site.js). */
+  function nextSundays(n) {
+    return window.KCW_SCHEDULE.nextSundays(n).map(ms => ({ title: "KCW Sunday Night Swarm", start: new Date(ms).toISOString(), where: "Streaming exclusively on YouTube", blurb: S.weekly.note, source: "KCW weekly schedule" }));
+  }
+  function upcoming() {
+    const cutoff = Date.now() - window.KCW_SCHEDULE.liveMs;
+    const extra = (S.events || []).filter(e => new Date(e.start).getTime() > cutoff);
+    const seen = new Set(extra.map(e => new Date(e.start).getTime()));
+    const weekly = nextSundays(4).filter(e => !seen.has(new Date(e.start).getTime()));
+    return extra.concat(weekly).sort((a, b) => new Date(a.start) - new Date(b.start)).slice(0, Math.max(4, extra.length));
+  }
   function eventRow(e) {
     const f = fmtDate(e.start);
     const yt = S.socials.find(s => s.type === "youtube").url;
     return `<div class="event"><div class="date"><div class="m">${f.m}</div><div class="d">${f.d}</div><div class="w">${f.w}</div></div>
-      <div><h3>${esc(e.title)}</h3><div class="muted">${f.t} · ${esc(e.where)}</div><p style="margin:.4em 0 0">${esc(e.blurb)}</p></div>
+      <div><h3>${esc(e.title)}</h3><div class="muted">${f.t}</div>${scheduleBadge("small")}${e.blurb && e.blurb !== S.weekly.note ? `<p style="margin:.4em 0 0">${esc(e.blurb)}</p>` : ""}</div>
       <div class="cta"><a class="btn" href="${yt}" target="_blank" rel="noopener">Watch</a></div></div>`;
   }
   function countdown(el, iso) {
@@ -120,7 +154,8 @@
   const P = {
     home() {
       const up = upcoming()[0];
-      if (up) { $("#next-title").textContent = up.title; const f = fmtDate(up.start); $("#next-when").textContent = `${f.w}, ${f.m} ${f.d} · ${f.t}`; $("#next-blurb").textContent = up.blurb; countdown($("#countdown"), up.start); }
+      if (up) { $("#next-title").textContent = up.title; const f = fmtDate(up.start); $("#next-when").textContent = `${f.w}, ${f.m} ${f.d} · ${f.t}`; const nb = $("#next-blurb"); if (nb) nb.innerHTML = scheduleBadge(); countdown($("#countdown"), up.start); }
+      const hc = $("#home-yt-cta"); if (hc) hc.innerHTML = ytCta();
       $("#home-roster").innerHTML = R.filter(w => w.category === "Singles" || w.category === "Tag Team").slice(0, 8).map(card).join("");
       const vids = allKcwMatches().slice(0, 3);
       $("#home-videos").innerHTML = vids.map(videoTile).join("");
@@ -182,6 +217,8 @@
     },
     events() {
       $("#upcoming").innerHTML = upcoming().map(eventRow).join("");
+      const eh = $("#events-sched"); if (eh) eh.innerHTML = scheduleBadge("lg");
+      const ec = $("#events-yt-cta"); if (ec) ec.innerHTML = ytCta();
       $("#past").innerHTML = S.pastEvents.map(p => `<div class="event"><div class="date"><div class="m">${fmtDate(p.date + "T12:00:00-05:00").m}</div><div class="d">${fmtDate(p.date + "T12:00:00-05:00").d}</div><div class="w">2026</div></div><div><h3>${esc(p.title)}</h3><p style="margin:0">${esc(p.note)}</p></div><div class="cta">${p.youtube ? `<a class="btn ghost" href="${ytUrl(p.youtube)}" target="_blank" rel="noopener">Watch</a>` : ""}</div></div>`).join("");
     },
     videos() {
@@ -220,5 +257,7 @@
       if (sl && S.slogan) sl.textContent = S.slogan;
     }
   };
+  const vc = $("#videos-yt-cta"); if (vc) vc.innerHTML = ytCta();
+  bindShare();
   if (P[page]) P[page]();
 })();
