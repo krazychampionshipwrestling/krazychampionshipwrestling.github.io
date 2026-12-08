@@ -93,7 +93,7 @@
   function nextSundays(n) {
     const out = [], last = S.events.length ? new Date(S.events[S.events.length - 1].start) : new Date();
     let d = new Date(last.getTime() + 7 * 864e5);
-    for (let i = 0; i < n; i++) { out.push({ title: "KCW Sunday Night Swarm", start: d.toISOString(), where: "Streaming on YouTube, Facebook, Instagram & TikTok", blurb: S.weekly.note, source: "KCW Instagram (weekly schedule)" }); d = new Date(d.getTime() + 7 * 864e5); }
+    for (let i = 0; i < n; i++) { out.push({ title: "KCW Sunday Night Swarm", start: d.toISOString(), where: "Streaming exclusively on YouTube", blurb: S.weekly.note, source: "KCW Instagram (weekly schedule)" }); d = new Date(d.getTime() + 7 * 864e5); }
     return out;
   }
   function upcoming() { const now = Date.now() - 3 * 3600e3; return S.events.concat(nextSundays(4)).filter(e => new Date(e.start).getTime() > now); }
