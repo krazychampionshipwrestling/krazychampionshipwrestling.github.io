@@ -195,11 +195,12 @@
           <div style="margin-top:16px"><div class="eyebrow" style="margin-bottom:8px">${ownSoc.length ? "Follow " + esc(w.name) : "Social media"}</div>
           ${ownSoc.length ? socialLinks(ownSoc) : `<span class="muted" style="font-size:.9rem">Personal accounts coming soon. Follow KCW for updates:</span>${socialLinks(S.socials.slice(0, 3))}`}</div>
         </div></div>
-        ${intro.youtube || intro.tiktok ? `<section class="block" style="padding-top:10px"><div class="section-head"><h2>KCW <span class="gold">Intro</span></h2></div>
+        ${intro.youtube || intro.tiktok || intro.facebook ? `<section class="block" style="padding-top:10px"><div class="section-head"><h2>KCW <span class="gold">Intro</span></h2></div>
           <div class="two">${intro.youtube ? `<div>${ytFacade(intro.youtube, w.name + " KCW intro", false, w.photo)}</div>` : ""}
           <div class="panel"><p style="margin-top:0">Watch ${esc(w.name)}'s official KCW roster introduction.</p><div class="socials">
           ${intro.youtube ? `<a class="soc" href="${ytUrl(intro.youtube)}" target="_blank" rel="noopener">${ICONS.youtube}<span>Watch on YouTube</span></a>` : ""}
-          ${intro.tiktok ? `<a class="soc" href="${intro.tiktok}" target="_blank" rel="noopener">${ICONS.tiktok}<span>Watch on TikTok</span></a>` : ""}</div></div></div></section>` : ""}
+          ${intro.tiktok ? `<a class="soc" href="${intro.tiktok}" target="_blank" rel="noopener">${ICONS.tiktok}<span>Watch on TikTok</span></a>` : ""}
+          ${intro.facebook ? `<a class="soc" href="${intro.facebook}" target="_blank" rel="noopener">${ICONS.facebook}<span>Watch on Facebook</span></a>` : ""}</div></div></div></section>` : ""}
         ${w.merch && w.merch.type === "store" && w.merch.url ? `<section class="block" style="padding-top:10px"><div class="section-head"><h2>Official <span class="gold">Merch</span></h2></div>
           <p class="actions"><a class="btn" href="${w.merch.url}" target="_blank" rel="noopener">${esc(w.merch.label || "Shop merch")}</a></p></section>` : ""}
         ${w.merch && w.merch.type === "concept" ? `<section class="block" style="padding-top:10px"><div class="section-head"><h2>Concept <span class="gold">Merch</span></h2><span class="muted">Concept design</span></div>
@@ -225,12 +226,13 @@
       $("#v-official").innerHTML = S.featured.map(videoTile).join("");
       $("#v-matches").innerHTML = allKcwMatches().map(videoTile).join("");
       $("#v-intros").innerHTML = R.filter(w => w.intro && w.intro.youtube).map(w => videoTile({ youtube: w.intro.youtube, title: w.name + " — " + (w.intro.label || "KCW Tron"), sub: w.category, thumb: w.photo })).join("");
+      const vf = $("#v-facebook"); if (vf) vf.innerHTML = R.filter(w => w.intro && w.intro.facebook && !w.intro.youtube && !w.intro.tiktok).map(w => `<a class="card" href="${w.intro.facebook}" target="_blank" rel="noopener"><div class="ph">${photoHTML(w)}</div><div class="body"><div class="nick">Facebook</div><h3>${esc(w.name)}</h3><div class="meta"><span>Introducing the KCW Roster</span><span>Watch &rarr;</span></div></div></a>`).join("");
       $("#v-tiktok").innerHTML = R.filter(w => w.intro && w.intro.tiktok && !w.intro.youtube).map(w => `<a class="card" href="${w.intro.tiktok}" target="_blank" rel="noopener"><div class="ph">${photoHTML(w)}</div><div class="body"><div class="nick">TikTok</div><h3>${esc(w.name)}</h3><div class="meta"><span>Introducing the KCW Roster</span><span>Watch &rarr;</span></div></div></a>`).join("")
         + S.tiktokHighlights.map(t => `<a class="card" href="${t.url}" target="_blank" rel="noopener"><div class="ph"><img src="${t.img}" alt=""></div><div class="body"><div class="nick">TikTok</div><h3>${esc(t.title)}</h3><div class="meta"><span>KCW</span><span>Watch &rarr;</span></div></div></a>`).join("");
     },
     about() {
       $("#about-sponsors").innerHTML = S.sponsors.map(s => `<a class="soc" href="${s.url}" target="_blank" rel="noopener sponsored"><span><b>${esc(s.name)}</b> · ${esc(s.note)}</span></a>`).join("");
-      $("#about-staff").innerHTML = R.filter(w => ["Officials", "Announce Team", "Manager"].includes(w.category)).map(card).join("");
+      $("#about-staff").innerHTML = R.filter(w => ["Ownership", "Officials", "Announce Team", "Manager"].includes(w.category)).map(card).join("");
     },
     merch() {
       const box = $("#official-merch");

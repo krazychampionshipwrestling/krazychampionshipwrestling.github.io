@@ -6,13 +6,13 @@
      slug        unique id used in the URL (lowercase-with-dashes)  REQUIRED
      name        ring name                                            REQUIRED
      nickname    e.g. "The Wildhound" (leave "" if none)
-     category    "Singles" | "Tag Team" | "Manager" | "Announce Team" | "Officials"
+     category    "Ownership" | "Singles" | "Tag Team" | "Manager" | "Announce Team" | "Officials"
      photo       path to image, e.g. "assets/roster/my-wrestler.jpg"  ("" = 'Photo coming soon')
      bio         official KCW bio text ("" = 'Bio coming soon')
      bioSource   where the bio came from (shown under the bio)
      stats       list of { label, value, source }  e.g. Hometown, Height, Finisher
      socials     list of { type, url }  type = instagram|tiktok|youtube|facebook|x|website
-     intro       { youtube: "VIDEO_ID", tiktok: "https://..." }  KCW intro / Tron video
+     intro       { youtube: "VIDEO_ID", tiktok: "https://...", facebook: "https://..." }  KCW intro / Tron video
      matches     list of { title, youtube:"VIDEO_ID" or url:"https://...", promotion, date, kcw:true/false, note }
      partners    list of slugs this person is aligned with (tag partner, manager...)
    ===================================================================== */
@@ -21,6 +21,27 @@ const KCW_TT = "https://www.tiktok.com/@krazycwrestling/video/";
 const KCW_CAGEMATCH = "Cagematch.net";
 
 window.KCW_ROSTER = [
+  {
+    slug: "tuff-daddy", name: "Tuff Daddy", nickname: "Hardcore Never Dies", category: "Ownership",
+    photo: "assets/roster/tuff-daddy.jpg",
+    bio: "He is hardcore bad ass. He’s also out to show everyone he is more than just a brawler.",
+    bioSource: "KCW Facebook reel 'Introducing the KCW Roster' (Oct 27, 2026)",
+    stats: [
+      { label: "Role", value: "Owner of KCW", source: "Brian Greig (KCW)" }
+    ],
+    socials: [],
+    merch: { type: "concept", image: "assets/merch/tuff-daddy-tee.jpg", design: "assets/roster/tuff-daddy.jpg", title: "Tuff Daddy concept tee", kind: "intro-card", source: "Official KCW intro title card (Facebook reel: Introducing the KCW Roster — Tuff Daddy). No YouTube Tron upload found." },
+    intro: { facebook: "https://www.facebook.com/reel/4186798578121966/" },
+    matches: [
+      { title: "RW5 Ep6: Tuff Daddy vs Havoc — HARDCORE Tuff Rules Match (special referee Ray Rancin)", youtube: "EhGogV3bWkY", promotion: "Reunion Wrestling", date: "Nov 27, 2023" },
+      { title: "RW4 Ep6: Tuff Daddy (c) vs Ray Rancin — RW Championship Hardcore Match", youtube: "C4Elq6fyyKM", promotion: "Reunion Wrestling", date: "Jun 10, 2022" },
+      { title: "RW3 Ep6: Tuff Daddy vs Eric Dylan", youtube: "R0dIG2xQLjs", promotion: "Reunion Wrestling", date: "May 13, 2021" },
+      { title: "RW2 Ep6: Tuff Daddy vs Scott Levesque", youtube: "tBnD3ElWEsc", promotion: "Reunion Wrestling", date: "Feb 11, 2021" },
+      { title: "Reunion Wrestling Episode 3 — Tuff Daddy issues an open challenge", youtube: "hYIRMUao-8M", promotion: "Reunion Wrestling", date: "Jun 24, 2020" },
+      { title: "Reunion Rewind: Tuff Daddy (career look-back)", youtube: "qQK07C1QS2c", promotion: "Reunion Wrestling", date: "Aug 16, 2020" },
+      { title: "ACW Watchalong Ep. 4 — Omega vs Tuff Daddy vs Diablo (Fall River, MA, May 24, 2002)", youtube: "sWoB3oeaiZU", promotion: "ACW (watchalong)", date: "Jan 30, 2026" }
+    ]
+  },
   {
     slug: "vertabreaker", name: "Vertabreaker", nickname: "Local Hardcore Legend", category: "Singles",
     photo: "assets/roster/vertabreaker.jpg",
@@ -430,7 +451,7 @@ window.KCW_ROSTER = [
     photo: "assets/roster/alfredo.jpg",
     bio: "When you think of New England wrestling, few names immediately come to mind. Alfredo is on that Mount Rushmore of New England wrestling royalty. KCW is honored to have this local legend be a part of the colony.",
     bioSource: "KCW TikTok 'Introducing the KCW Roster' (Oct 19, 2026)",
-    stats: [], socials: [],
+    stats: [], socials: [], partners: ["wolverine"],
     merch: { type: "concept", image: "assets/merch/alfredo-tee.jpg", design: "assets/merch/alfredo-design.jpg", title: "Alfredo concept tee", kind: "intro-card", source: "Official KCW intro title card (TikTok: Introducing the KCW Roster — Alfredo). No YouTube Tron upload found." },
     intro: { tiktok: KCW_TT + "7698529598920756511" },
     matches: [
@@ -496,6 +517,192 @@ window.KCW_ROSTER = [
     socials: [],
     merch: { type: "concept", image: "assets/merch/jay-roch-tee.jpg", design: "assets/merch/jay-roch-design.jpg", title: "Jay Roch Tron concept tee", kind: "tron", source: "Official KCW Tron title card (YouTube: JAY ROCH KCW Torn)" },
     intro: { youtube: "DojPiK33C1s", tiktok: KCW_TT + "7696319449346903326" },
+    matches: []
+  },
+  {
+    slug: "zhukov", name: "Zhukov", nickname: "The Russian Minimal", category: "Singles",
+    photo: "assets/roster/zhukov.jpg",
+    bio: "He hails from mother Russia. He will break you. He might be a bad guy but that doesn’t mean he is a…bad   guy.",
+    bioSource: "KCW Facebook reel 'Introducing the KCW Roster' (Oct 28, 2026)",
+    stats: [
+      { label: "Hails from", value: "Mother Russia", source: "KCW official bio" }
+    ],
+    socials: [],
+    merch: { type: "concept", image: "assets/merch/zhukov-tee.jpg", design: "assets/roster/zhukov.jpg", title: "Zhukov concept tee", kind: "intro-card", source: "Official KCW intro title card (Facebook reel: Introducing the KCW Roster — Zhukov). No YouTube Tron upload found." },
+    intro: { facebook: "https://www.facebook.com/reel/1016706571447138/" },
+    matches: []
+  },
+  {
+    slug: "dos-locos", name: "Dos Locos", nickname: "Oro & El Loko", category: "Tag Team",
+    photo: "assets/roster/dos-locos.jpg",
+    bio: "They are from south of the border. How did they get here…who knows. What are they doing here…nobody knows. Are they even supposed to be here…they don’t know. Regardless they are here and they are a thorn in anyone and everyone’s side.",
+    bioSource: "KCW Facebook reel 'Introducing the KCW Roster' (Oct 29, 2026)",
+    stats: [
+      { label: "Team", value: "Oro & El Loko", source: "KCW official intro graphic" },
+      { label: "Hails from", value: "South of the border", source: "KCW official bio" }
+    ],
+    socials: [],
+    merch: { type: "concept", image: "assets/merch/dos-locos-tee.jpg", design: "assets/roster/dos-locos.jpg", title: "Dos Locos concept tee", kind: "intro-card", source: "Official KCW intro title card (Facebook reel: Introducing the KCW Roster — Dos Locos). No YouTube Tron upload found." },
+    intro: { facebook: "https://www.facebook.com/reel/940854838888124/" },
+    matches: []
+  },
+  {
+    slug: "mr-x-jr", name: "Mr. X Jr.", nickname: "The Legacy Lives On", category: "Singles",
+    photo: "assets/roster/mr-x-jr.jpg",
+    bio: "The son in law of the original Mr. X. He has vowed to honor the legacy of his father in law. He wrestles with great pride and honor and will sunset flip his way into your heart.",
+    bioSource: "KCW Facebook reel 'Introducing the KCW Roster' (Oct 30, 2026)",
+    stats: [
+      { label: "Family", value: "Son-in-law of the original Mr. X", source: "KCW official bio" }
+    ],
+    socials: [],
+    merch: { type: "concept", image: "assets/merch/mr-x-jr-tee.jpg", design: "assets/roster/mr-x-jr.jpg", title: "Mr. X Jr. concept tee", kind: "intro-card", source: "Official KCW intro title card (Facebook reel: Introducing the KCW Roster — Mr. X Jr.). No YouTube Tron upload found." },
+    intro: { facebook: "https://www.facebook.com/reel/1177445448545138/" },
+    matches: [
+      { title: "6-Man Tag: Mr. X Jr, Sgt. Stryker & Blaze Brown vs Low Life, Havoc & Sycho Nix", youtube: "ndtL9BYwaPM", promotion: "Indie" }
+    ]
+  },
+  {
+    slug: "mr-pickles", name: "Mr. Pickles", nickname: "", category: "Singles",
+    photo: "assets/roster/mr-pickles.jpg",
+    bio: "THIS CLOWN IS NOT HERE FOR YOUR ENTERTAINMENT. HE IS HERE FOR HIS. WHAT DOES HE FIND FUNNY…TERROR, FEAR, CHAOS, SENDING SHIVERS DOWN YOUR SPINE AS WELL AS A CRACK FROM A BASEBALL BAT. BEWARE THE DARK LOTUS.",
+    bioSource: "KCW Facebook reel 'Introducing the KCW Roster' (Nov 16, 2026)",
+    stats: [],
+    socials: [],
+    merch: { type: "concept", image: "assets/merch/mr-pickles-tee.jpg", design: "assets/roster/mr-pickles.jpg", title: "Mr. Pickles concept tee", kind: "intro-card", source: "Official KCW intro title card (Facebook reel: Introducing the KCW Roster — Mr. Pickles). No YouTube Tron upload found." },
+    intro: { facebook: "https://www.facebook.com/reel/2079226496070900/" },
+    matches: []
+  },
+  {
+    slug: "fly-guy", name: "Fly Guy", nickname: "", category: "Singles",
+    photo: "assets/roster/fly-guy.jpg",
+    bio: "He’s athletic and fun to watch. He may just be starting out but has given others a run for their money…that he plans to make and take from them.",
+    bioSource: "KCW Facebook reel 'Introducing the KCW Roster' (Nov 10, 2026)",
+    stats: [],
+    socials: [],
+    merch: { type: "concept", image: "assets/merch/fly-guy-tee.jpg", design: "assets/roster/fly-guy.jpg", title: "Fly Guy concept tee", kind: "intro-card", source: "Official KCW intro title card (Facebook reel: Introducing the KCW Roster — Fly Guy). No YouTube Tron upload found." },
+    intro: { facebook: "https://www.facebook.com/reel/1369513178422964/" },
+    matches: [
+      { title: "Vertabreaker vs The Fly Guy (TV Edit)", youtube: "WWOweQHSyGg", promotion: "KCW", kcw: true }
+    ]
+  },
+  {
+    slug: "barry-ace", name: "Barry Ace", nickname: "The Premier Player", category: "Officials",
+    photo: "assets/roster/barry-ace.jpg",
+    bio: "Wait a minute the commissioner has already been announced?? How is there 2 commissioners? Tune into SUNDAY NIGHT SWARM to find out. So sayeth the Premier Player. Is he making himself clear??.",
+    bioSource: "KCW Facebook reel 'Introducing the KCW Roster' (Nov 9, 2026)",
+    stats: [
+      { label: "Role", value: "KCW Commissioner", source: "KCW official intro graphic" }
+    ],
+    socials: [],
+    merch: { type: "concept", image: "assets/merch/barry-ace-tee.jpg", design: "assets/roster/barry-ace.jpg", title: "Barry Ace concept tee", kind: "intro-card", source: "Official KCW intro title card (Facebook reel: Introducing the KCW Roster — Barry Ace). No YouTube Tron upload found." },
+    intro: { facebook: "https://www.facebook.com/reel/1180952050951426/" },
+    matches: []
+  },
+  {
+    slug: "big-daddy-bobby", name: "Big Daddy Bobby", nickname: "The Icon", category: "Officials",
+    photo: "assets/roster/big-daddy-bobby.jpg",
+    bio: "Chances are you have seen him on the midget circuit. Possibly at a karaoke bar. He has a big heart and charisma to go along with it. Now you will see him wearing the black and gold as a referee.",
+    bioSource: "KCW Facebook reel 'Introducing the KCW Roster' (Nov 12, 2026)",
+    stats: [
+      { label: "Role", value: "Referee", source: "KCW official bio" }
+    ],
+    socials: [],
+    merch: { type: "concept", image: "assets/merch/big-daddy-bobby-tee.jpg", design: "assets/roster/big-daddy-bobby.jpg", title: "Big Daddy Bobby concept tee", kind: "intro-card", source: "Official KCW intro title card (Facebook reel: Introducing the KCW Roster — Big Daddy Bobby). No YouTube Tron upload found." },
+    intro: { facebook: "https://www.facebook.com/reel/1858777588474444/" },
+    matches: []
+  },
+  {
+    slug: "one-man-riot", name: "The One Man Riot", nickname: "", category: "Singles",
+    photo: "assets/roster/one-man-riot.jpg",
+    bio: "Not much is known about this man. He is there when the heat is turned up. He is there to cause chaos. He is there to hurt people. Is he…maybe he is.",
+    bioSource: "KCW Facebook reel 'Introducing the KCW Roster' (Nov 13, 2026)",
+    stats: [],
+    socials: [],
+    merch: { type: "concept", image: "assets/merch/one-man-riot-tee.jpg", design: "assets/roster/one-man-riot.jpg", title: "The One Man Riot concept tee", kind: "intro-card", source: "Official KCW intro title card (Facebook reel: Introducing the KCW Roster — The One Man Riot). No YouTube Tron upload found." },
+    intro: { facebook: "https://www.facebook.com/reel/1156295647258858/" },
+    matches: []
+  },
+  {
+    slug: "cowboy-willy", name: "Cowboy Willy", nickname: "", category: "Singles",
+    photo: "assets/roster/cowboy-willy.jpg",
+    bio: "He’s no stranger to hard work. He’s out to prove that size doesn’t matter and he can hang with the boys.  Currently hanging his hat at the Oxmall Ranch, he is at KCW to go straight to the pay window.",
+    bioSource: "KCW Facebook reel 'Introducing the KCW Roster' (Nov 15, 2026)",
+    stats: [
+      { label: "Currently at", value: "The Oxmall Ranch", source: "KCW official bio" }
+    ],
+    socials: [],
+    merch: { type: "concept", image: "assets/merch/cowboy-willy-tee.jpg", design: "assets/roster/cowboy-willy.jpg", title: "Cowboy Willy concept tee", kind: "intro-card", source: "Official KCW intro title card (Facebook reel: Introducing the KCW Roster — Cowboy Willy). No YouTube Tron upload found." },
+    intro: { facebook: "https://www.facebook.com/reel/1600271901854115/" },
+    matches: []
+  },
+  {
+    slug: "kevin-karizma", name: "Kevin Karizma", nickname: "", category: "Singles",
+    photo: "assets/roster/kevin-karizma.jpg",
+    bio: "In early 2000’s there were a few names that when you saw advertise…you knew you were going to get your money’s worth. Kevin Karizma was one of those names. KCW is honored to have Kevin Karizma on the roster and you will see he hasn’t lost a step.",
+    bioSource: "KCW Facebook reel 'Introducing the KCW Roster' (Nov 17, 2026)",
+    stats: [],
+    socials: [],
+    merch: { type: "concept", image: "assets/merch/kevin-karizma-tee.jpg", design: "assets/roster/kevin-karizma.jpg", title: "Kevin Karizma concept tee", kind: "intro-card", source: "Official KCW intro title card (Facebook reel: Introducing the KCW Roster — Kevin Karizma). No YouTube Tron upload found." },
+    intro: { facebook: "https://www.facebook.com/reel/1655279466400198/" },
+    matches: [
+      { title: "PrimalMania — Vertabreaker vs Tiger Khan vs Kevin Karizma vs PR Kid", youtube: "QKxCE1Jn5bA", promotion: "PCW", date: "Dec 1, 2001" }
+    ]
+  },
+  {
+    slug: "wolverine", name: "Wolverine", nickname: "", category: "Singles",
+    photo: "assets/roster/wolverine.jpg",
+    bio: "He is one half of the legendary tag team…The Locals with Dangerboy Alfredo. He is a veteran of over 30 years. He may be up there in age but he has forgotten more about wrestling that some will ever know.",
+    bioSource: "KCW Facebook reel 'Introducing the KCW Roster' (Nov 22, 2026)",
+    stats: [
+      { label: "Experience", value: "Over 30 years", source: "KCW official bio" },
+      { label: "Tag team", value: "The Locals (with Dangerboy Alfredo)", source: "KCW official bio" }
+    ],
+    socials: [], partners: ["alfredo"],
+    merch: { type: "concept", image: "assets/merch/wolverine-tee.jpg", design: "assets/roster/wolverine.jpg", title: "Wolverine concept tee", kind: "intro-card", source: "Official KCW intro title card (Facebook reel: Introducing the KCW Roster — Wolverine). No YouTube Tron upload found." },
+    intro: { facebook: "https://www.facebook.com/reel/1238680405208862/" },
+    matches: [
+      { title: "Danger Boy Alfredo & Wolverine vs Low Life & Sgt Stryker", youtube: "8xJG25ikYRo", promotion: "AWL" },
+      { title: "RWA Consequences of Greatness — Wolverine & \"Danger Boy\" Alfredo vs Dante & \"Iceberg\" Sonny D", youtube: "BXcmfvRd3Ek", promotion: "RWA" }
+    ]
+  },
+  {
+    slug: "dante", name: "Dante", nickname: "Your Canadian Hero", category: "Singles",
+    photo: "assets/roster/dante.jpg",
+    bio: "Another veteran of almost 30 years. He has a love of taking out aggression and frustration on the younger generation and he is looking for gold.",
+    bioSource: "KCW Facebook reel 'Introducing the KCW Roster' (Nov 24, 2026)",
+    stats: [
+      { label: "Experience", value: "Almost 30 years", source: "KCW official bio" }
+    ],
+    socials: [],
+    merch: { type: "concept", image: "assets/merch/dante-tee.jpg", design: "assets/roster/dante.jpg", title: "Dante concept tee", kind: "intro-card", source: "Official KCW intro title card (Facebook reel: Introducing the KCW Roster — Dante). No YouTube Tron upload found." },
+    intro: { facebook: "https://www.facebook.com/reel/994732596565414/" },
+    matches: [
+      { title: "RWA Consequences of Greatness — Wolverine & \"Danger Boy\" Alfredo vs Dante & \"Iceberg\" Sonny D", youtube: "BXcmfvRd3Ek", promotion: "RWA" }
+    ]
+  },
+  {
+    slug: "the-ninja", name: "The Ninja", nickname: "", category: "Singles",
+    photo: "assets/roster/the-ninja.jpg",
+    bio: "All the way from the Orient comes the ninja…and he’s gonna get ya. Watch out for his surprise attack. You dont wanna be Pearl Harbored.",
+    bioSource: "KCW Facebook reel 'Introducing the KCW Roster' (Nov 19, 2026)",
+    stats: [],
+    socials: [],
+    merch: { type: "concept", image: "assets/merch/the-ninja-tee.jpg", design: "assets/roster/the-ninja.jpg", title: "The Ninja concept tee", kind: "intro-card", source: "Official KCW intro title card (Facebook reel: Introducing the KCW Roster — The Ninja). No YouTube Tron upload found." },
+    intro: { facebook: "https://www.facebook.com/reel/1536065758369839/" },
+    matches: [
+      { title: "The Ninja vs Mighty Mac — Nathanael's Birthday Bash", youtube: "JFwgt6p2eWw", promotion: "Indie", date: "May 25, 2025" },
+      { title: "The Knuckleheads vs The Ninja & Dragonfly", youtube: "LBWdaaqkkT8", promotion: "Official Wrestling Museum" }
+    ]
+  },
+  {
+    slug: "steve-savage", name: "Steve Savage", nickname: "The Magician of Brawling", category: "Singles",
+    photo: "assets/roster/steve-savage.jpg",
+    bio: "The hardcore division just got Savage. The magician of brawling has thrown his hat into the ring for KCW.",
+    bioSource: "KCW Facebook reel 'Introducing the KCW Roster' (Nov 25, 2026)",
+    stats: [],
+    socials: [],
+    merch: { type: "concept", image: "assets/merch/steve-savage-tee.jpg", design: "assets/roster/steve-savage.jpg", title: "Steve Savage concept tee", kind: "intro-card", source: "Official KCW intro title card (Facebook reel: Introducing the KCW Roster — Steve Savage). No YouTube Tron upload found." },
+    intro: { facebook: "https://www.facebook.com/reel/1499342508754374/" },
     matches: []
   }
 ];
