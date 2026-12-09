@@ -131,9 +131,9 @@ window.KCW_ROSTER = [
   {
     slug: "havoc", name: "Havoc", nickname: "The Original Thug", category: "Singles",
     photo: "assets/roster/havoc.jpg",
-    bio: "He is coming to bring the pain, hardcore to your brain. No one is safe around this hired thug. All eyes are on him and his fellow Convicted Felon Manny Nix. Will they take the tag team division over or will they take over the singles ranks? He said his pain runs deep and he is gonna share it with everyone.",
+    bio: "He is coming to bring the pain, hardcore to your brain. No one is safe around this hired thug. All eyes are on him and his fellow Convicted Psycho Manny Nix. Will they take the tag team division over or will they take over the singles ranks? He said his pain runs deep and he is gonna share it with everyone.",
     bioSource: "KCW TikTok 'Introducing the KCW Roster' (Oct 3, 2026)",
-    stats: [ { label: "Tag team", value: "The Convicted Felons (with Manny Nix)", source: "KCW official bio" } ],
+    stats: [ { label: "Tag team", value: "The Convicted Psychos (with Manny Nix)", source: "KCW official bio" } ],
     socials: [], partners: ["manny-nix"],
     merch: { type: "concept", image: "assets/merch/havoc-tee.jpg", design: "assets/merch/havoc-design.jpg", title: "Havoc Tron concept tee", kind: "tron", source: "Official KCW Tron title card (YouTube: Original Thug Havoc KCW Tron)" },
     intro: { youtube: "heX8-bNNW_g", tiktok: KCW_TT + "7692486445906283807" },
@@ -148,9 +148,9 @@ window.KCW_ROSTER = [
   {
     slug: "manny-nix", name: "Manny Nix", nickname: "Sycho", category: "Singles",
     photo: "assets/roster/manny-nix.jpg",
-    bio: "From the 5150, he lives up to his name. Making up one half of the Convicted Felons with Havoc, Nix is not only a threat to the tag division but is a credible challenger to any singles title as well.",
+    bio: "From the 5150, he lives up to his name. Making up one half of the Convicted Psychos with Havoc, Nix is not only a threat to the tag division but is a credible challenger to any singles title as well.",
     bioSource: "KCW TikTok 'Introducing the KCW Roster' (Oct 5, 2026)",
-    stats: [ { label: "Tag team", value: "The Convicted Felons (with Havoc)", source: "KCW official bio" } ],
+    stats: [ { label: "Tag team", value: "The Convicted Psychos (with Havoc)", source: "KCW official bio" } ],
     socials: [], partners: ["havoc"],
     merch: { type: "concept", image: "assets/merch/manny-nix-tee.jpg", design: "assets/merch/manny-nix-design.jpg", title: "Manny Nix Tron concept tee", kind: "tron", source: "Official KCW Tron title card (YouTube: “SYCHO” MANNY NIX KCW Tron)" },
     intro: { youtube: "t1lShbKGjIY", tiktok: KCW_TT + "7693281539060272415" },
