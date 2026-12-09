@@ -24,12 +24,16 @@ window.KCW_ROSTER = [
   {
     slug: "tuff-daddy", name: "Tuff Daddy", nickname: "Hardcore Never Dies", category: "Ownership",
     photo: "assets/roster/tuff-daddy.jpg",
-    bio: "He is hardcore bad ass. He’s also out to show everyone he is more than just a brawler.",
-    bioSource: "KCW Facebook reel 'Introducing the KCW Roster' (Oct 27, 2026)",
+    bio: "He is hardcore bad ass. He’s also out to show everyone he is more than just a brawler. A hardcore brawler who lives by the motto “Hardcore Never Dies,” Tuff Daddy made his name in hardcore matches across the independents, including the “Tuff Rules” match and an RW Championship Hardcore Match. And he has one question for everyone who steps up to him: “Who’s your Daddy?”",
+    bioSource: "KCW Facebook reel 'Introducing the KCW Roster' (Oct 27, 2026); catchphrase from Tuff Daddy's Facebook cover",
     stats: [
-      { label: "Role", value: "Owner of KCW", source: "Brian Greig (KCW)" }
+      { label: "Role", value: "Professional wrestler", source: "Tuff Daddy Facebook: \"Indy Pro Wrestler/Hardcore Wrestler\"" }
     ],
-    socials: [],
+    socials: [
+      { type: "facebook", url: "https://www.facebook.com/tuffda.ddy.9/", handle: "Tuf FD Addy" },
+      { type: "instagram", url: "https://www.instagram.com/the_real_tuff_daddy/", handle: "@the_real_tuff_daddy" },
+      { type: "threads", url: "https://www.threads.com/@the_real_tuff_daddy", handle: "@the_real_tuff_daddy" }
+    ],
     merch: { type: "concept", image: "assets/merch/tuff-daddy-tee.jpg", design: "assets/roster/tuff-daddy.jpg", title: "Tuff Daddy concept tee", kind: "intro-card", source: "Official KCW intro title card (Facebook reel: Introducing the KCW Roster — Tuff Daddy). No YouTube Tron upload found." },
     intro: { facebook: "https://www.facebook.com/reel/4186798578121966/" },
     matches: [
