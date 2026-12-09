@@ -11,8 +11,29 @@
     const body = `Hi KCW,\n\nI'd like to order the ${title || (name + " concept tee")}.\n\nSize:\nQuantity:\n\nThanks!`;
     return `mailto:${S.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   }
+  const money = n => "$" + Number(n).toFixed(2);
+  function shopCard(w, p) {
+    const m = w.merch;
+    return `<article class="shop-card"><a class="shop-img" href="${esc(p.url)}" target="_blank" rel="noopener" aria-label="${esc(m.brand + " " + p.name + " for " + money(p.price) + ": buy now")}"><img src="${esc(p.image)}" alt="${esc(p.alt || (m.brand + " " + p.name))}" loading="lazy" width="1000" height="1000"><span class="shop-price">${money(p.price)}</span></a>
+      <div class="shop-body"><div class="shop-kind">${esc(m.brand)}</div><h3>${esc(p.name)}</h3><p class="shop-line">${esc(p.line || "")}</p>
+      <a class="btn shop-buy" href="${esc(p.url)}" target="_blank" rel="noopener">Buy now <span aria-hidden="true">&rarr;</span></a></div></article>`;
+  }
+  function shopSection(w, opts) {
+    const m = w.merch, o = opts || {}, lo = Math.min(...m.products.map(p => p.price));
+    const hero = [m.products.find(p => p.id === "mens-hoodie"), m.products.find(p => p.id === "mens-tshirt"), m.products.find(p => p.id === "mug")].filter(Boolean);
+    return `<div class="shop ${o.compact ? "shop-compact" : ""}">
+      <div class="shop-hero"><div class="shop-hero-copy"><div class="eyebrow">Official ${esc(w.name)} Merch</div>
+        <h2>${o.compact ? esc(w.name) : "Official"} <span class="gold">${o.compact ? "Official Merch" : esc(w.name) + " Merch"}</span></h2>
+        <p>${esc(m.blurb || "")}</p>
+        <p class="shop-meta"><b>${m.products.length}</b> items &middot; from <b>${money(lo)}</b> &middot; tees, hoodies, kids, mug &amp; cap</p>
+        <p class="actions"><a class="btn shop-cta" href="${esc(m.shopUrl)}" target="_blank" rel="noopener">Shop ${esc(w.name)} Merch <span aria-hidden="true">&rarr;</span></a>${o.compact ? `<a class="btn ghost" href="wrestler.html?w=${esc(w.slug)}">${esc(w.name)} bio</a>` : `<a class="btn ghost" href="merch.html">All KCW merch</a>`}</p></div>
+        <div class="shop-hero-art" aria-hidden="true">${hero.map((p, i) => `<img class="art${i}" src="${esc(p.image)}" alt="" loading="lazy">`).join("")}</div></div>
+      <div class="shop-grid">${m.products.map(p => shopCard(w, p)).join("")}</div>
+      <p class="muted shop-note">Orders, sizing and shipping are handled by the shop. Prices as listed on the shop. Source: ${esc(m.source)}.</p></div>`;
+  }
   function merchCard(w) {
     const m = w.merch || {};
+    if (m.type === "shop") return "";
     if (m.type === "store" && m.url) {
       return `<a class="card merch-card" href="${m.url}" target="_blank" rel="noopener">${photoHTML({ photo: m.image || w.photo, name: w.name })}<div class="body"><div class="nick">Official merch</div><h3>${esc(w.name)}</h3><div class="meta"><span class="tag kcw">${esc(m.label || "Shop")}</span><span>↗ Store</span></div></div></a>`;
     }
@@ -204,6 +225,7 @@
           ${intro.facebook ? `<a class="soc" href="${intro.facebook}" target="_blank" rel="noopener">${ICONS.facebook}<span>Watch on Facebook</span></a>` : ""}</div></div></div></section>` : ""}
         ${w.merch && w.merch.type === "store" && w.merch.url ? `<section class="block" style="padding-top:10px"><div class="section-head"><h2>Official <span class="gold">Merch</span></h2></div>
           <p class="actions"><a class="btn" href="${w.merch.url}" target="_blank" rel="noopener">${esc(w.merch.label || "Shop merch")}</a></p></section>` : ""}
+        ${w.merch && w.merch.type === "shop" ? `<section class="block shop-block" id="merch" style="padding-top:10px">${shopSection(w)}</section>` : ""}
         ${w.merch && w.merch.type === "concept" ? `<section class="block" style="padding-top:10px"><div class="section-head"><h2>Concept <span class="gold">Merch</span></h2><span class="muted">Concept design</span></div>
           <div class="two merch-bio"><div class="photo"><img src="${w.merch.image}" alt="${esc((w.merch.title || (w.name + " concept tee")) + ": KCW concept tee mockup")}">${w.merch.design ? `<img class="merch-flat" src="${w.merch.design}" alt="${esc(w.name)} official KCW graphic printed on the concept tee">` : ""}</div>
           <div class="panel"><div class="eyebrow">Concept design</div><h3 style="margin:.2em 0 .4em">${esc(w.merch.title || (w.name + " concept tee"))}</h3>
@@ -248,6 +270,8 @@
           <p class="actions"><a class="btn" href="${S.merchUrl}" target="_blank" rel="noopener">Shop official merch</a></p>
         </div>`;
       }
+      const shops = R.filter(w => w.merch && w.merch.type === "shop"), sbox = $("#merch-shops");
+      if (sbox) { sbox.innerHTML = shops.map(w => shopSection(w, { compact: true })).join(""); shops.forEach(w => seoShopLD(w, "merch.html")); }
       const grid = $("#merch-grid");
       if (grid) grid.innerHTML = R.map(merchCard).join("");
     },
@@ -294,6 +318,11 @@
       eventStatus: "https://schema.org/EventScheduled", eventAttendanceMode: "https://schema.org/OnlineEventAttendanceMode", location: { "@type": "VirtualLocation", url: yt }, image: [SEO_BASE + "assets/img/sunday-night-swarm.jpg"], organizer: SEO_ORG,
       isAccessibleForFree: true, offers: { "@type": "Offer", url: yt, price: 0, priceCurrency: "USD", availability: "https://schema.org/InStock", validFrom: "2026-11-27T00:00:00-05:00" } });
   }
+  function seoShopLD(w, pageUrl) {
+    const m = w.merch, url = SEO_BASE + "wrestler.html?w=" + encodeURIComponent(w.slug);
+    seoLD({ "@context": "https://schema.org", "@type": "ItemList", name: `${w.name} official merch (${m.brand})`, url: SEO_BASE + (pageUrl || "wrestler.html?w=" + encodeURIComponent(w.slug)), numberOfItems: m.products.length,
+      itemListElement: m.products.map((p, i) => ({ "@type": "ListItem", position: i + 1, item: { "@type": "Product", name: `${m.brand} ${p.name}`, description: `${m.brand} ${p.name}, official merch from ${w.name} (${w.nickname}). ${p.line}`, image: seoAbs(p.image), sku: p.url.split("sellable=")[1].split("&")[0], brand: { "@type": "Brand", name: m.brand }, offers: { "@type": "Offer", url: p.url, price: Number(p.price).toFixed(2), priceCurrency: "USD", itemCondition: "https://schema.org/NewCondition", seller: { "@type": "Organization", name: "Pro Wrestling Merch (Spreadshop)", url: m.shopUrl } } } })) });
+  }
   function seoWrestler() {
     const w = R.find(x => x.slug === new URLSearchParams(location.search).get("w")); if (!w) { seoMeta("name", "robots", "noindex"); return; }
     const url = SEO_BASE + "wrestler.html?w=" + encodeURIComponent(w.slug), img = seoAbs(w.photo) || SEO_BASE + "assets/img/og-image.jpg";
@@ -305,6 +334,7 @@
     seoLD({ "@context": "https://schema.org", "@type": isTeam ? "SportsTeam" : "Person", "@id": url + "#" + (isTeam ? "team" : "person"), name: w.name, alternateName: w.nickname || undefined, url, image: img,
       description: seoClip(w.bio || lead, 300), ...(isTeam ? { sport: "Professional wrestling" } : { jobTitle: role || jobs[w.category] || "Professional wrestler", knowsAbout: "Professional wrestling" }),
       ...(isTeam ? { memberOf: SEO_ORG } : { worksFor: SEO_ORG, memberOf: SEO_ORG }), sameAs: (w.socials || []).map(s => s.url).filter(Boolean) });
+    if (w.merch && w.merch.type === "shop") seoShopLD(w);
     seoLD({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [["Home", SEO_BASE + "home.html"], ["Roster", SEO_BASE + "roster.html"], [w.name, url]].map(([name, item], i) => ({ "@type": "ListItem", position: i + 1, name, item })) });
   }
   function seoRoster() {
