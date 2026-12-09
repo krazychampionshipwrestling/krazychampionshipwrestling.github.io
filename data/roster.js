@@ -344,11 +344,12 @@ window.KCW_ROSTER = [
   {
     slug: "mighty-mac", name: "Mighty Mac", nickname: "TKO", category: "Singles",
     photo: "assets/roster/mighty-mac.jpg",
-    bio: "", bioSource: "",
+    bio: "After taking over the local boxing scene, what’s left for Mighty Mac?  Well he wants to dominate another ring. The wrestling ring. Wrestlers are inside how to combat his unique blend of hand to hand combat mixed with some grappling.",
+    bioSource: "KCW Facebook reel 'Introducing the KCW Roster' (Oct 4, 2026)",
     stats: [ { label: "Billed from", value: "Knockout City Wrestling (per KCW Tron graphic)", source: "KCW YouTube" } ],
     socials: [],
     merch: { type: "concept", image: "assets/merch/mighty-mac-tee.jpg", design: "assets/merch/mighty-mac-design.jpg", title: "Mighty Mac Tron concept tee", kind: "tron", source: "Official KCW Tron title card (YouTube: Mighty Mac KCW Tron)" },
-    intro: { youtube: "dtjJN62t6OQ" },
+    intro: { youtube: "dtjJN62t6OQ", facebook: "https://www.facebook.com/reel/29072368455737398/" },
     matches: [
       { title: "The Last Sheikh Ahmed Jordan vs Mighty Mac (West Warwick, RI)", youtube: "b-Dl1YO9Pbc", promotion: "Indie" },
       { title: "MG Biah aka The Orange Rush vs Mighty Mac (VFW Post 4651, Cranston RI)", youtube: "Mv1Ye-_m9z4", promotion: "Indie" },
@@ -358,10 +359,11 @@ window.KCW_ROSTER = [
   {
     slug: "knuckle-heads", name: "The Knuckle Heads", nickname: "", category: "Tag Team",
     photo: "assets/roster/knuckle-heads.jpg",
-    bio: "", bioSource: "",
+    bio: "What do you get when you cross comedic hijinks with over 40 years of combined in ring action? A hall of fame tag team who if you fall for their antics you are going to be looking up at the lights as they get the 1,2,3…..pun intended.",
+    bioSource: "KCW Facebook reel 'Introducing the KCW Roster' (Oct 4, 2026)",
     stats: [], socials: [],
     merch: { type: "concept", image: "assets/merch/knuckle-heads-tee.jpg", design: "assets/merch/knuckle-heads-design.jpg", title: "The Knuckle Heads Tron concept tee", kind: "tron", source: "Official KCW Tron title card (YouTube: The Knuckle Heads KCW Tron)" },
-    intro: { youtube: "zVLMXmvqG4c" },
+    intro: { youtube: "zVLMXmvqG4c", facebook: "https://www.facebook.com/reel/1683089729902433/" },
     matches: [
       { title: "Knuckleheads vs Kevin Chase & Cody Grange", youtube: "P89erYRL6v0", promotion: "AWL" },
       { title: "The Knuckleheads vs The Ninja & Dragonfly", youtube: "LBWdaaqkkT8", promotion: "Official Wrestling Museum" }
@@ -490,12 +492,15 @@ window.KCW_ROSTER = [
   {
     slug: "john-lowe", name: "John Lowe", nickname: "The Commissioner", category: "Officials",
     photo: "assets/roster/john-lowe.jpg",
-    bio: "KCW Commissioner. Get ready for the Swarm!", bioSource: "KCW YouTube / TikTok",
+    bio: "He’s the commissioner and he has vowed to be fair and just. He won’t let shenanigans rule. He wants to make sure everyone feels the buzz!!!",
+    bioSource: "KCW Facebook reel 'Introducing the KCW Roster' (Nov 4, 2026)",
     stats: [ { label: "Role", value: "KCW Commissioner", source: "KCW socials" } ],
     socials: [],
     merch: { type: "concept", image: "assets/merch/john-lowe-tee.jpg", design: "assets/merch/john-lowe-design.jpg", title: "John Lowe concept tee", kind: "intro-card", source: "Official KCW intro graphic (The Commissioner John Lowe — Get Ready for the Swarm). No YouTube Tron upload found." },
-    intro: { youtube: "JSQBlBtw4SU", tiktok: KCW_TT + "7702264786632887582", label: "Get Ready for the Swarm!" },
-    matches: []
+    intro: { youtube: "JSQBlBtw4SU", tiktok: KCW_TT + "7702264786632887582", facebook: "https://www.facebook.com/reel/1890208655478455/", label: "Get Ready for the Swarm!" },
+    matches: [
+      { title: "Happy Halloween from the Hive! Commissioner John Lowe's Halloween message", url: KCW_TT + "7702986834443259167", promotion: "KCW", date: "Oct 31, 2026", note: "TikTok", kcw: true }
+    ]
   },
   {
     slug: "tony-jones", name: "Tony Jones", nickname: "KCW Commentator", category: "Announce Team",

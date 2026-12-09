@@ -49,7 +49,8 @@ window.KCW_SITE = {
   tiktokHighlights: [
     { url: "https://www.tiktok.com/@krazycwrestling/video/7713785065183972639", title: "Watch out for the Tripwire! Sgt. Stryker vs Bajan Ras Chris Black", img: "https://i.ytimg.com/vi/KT9KGbNmlcU/hq2.jpg" },
     { url: "https://www.tiktok.com/@krazycwrestling/video/7713688999117786398", title: "Vertabreaker vs The Fly Guy — that finish", img: "https://i.ytimg.com/vi/WWOweQHSyGg/hqdefault.jpg" },
-    { url: "https://www.tiktok.com/@krazycwrestling/video/7704129530713181470", title: "The Swarm is Coming! — Sunday Night Swarm teaser", img: "assets/img/sunday-night-swarm.jpg" }
+    { url: "https://www.tiktok.com/@krazycwrestling/video/7704129530713181470", title: "The Swarm is Coming! — Sunday Night Swarm teaser", img: "assets/img/sunday-night-swarm.jpg" },
+    { url: "https://www.tiktok.com/@krazycwrestling/video/7702986834443259167", title: "Happy Halloween from the Hive! Commissioner John Lowe's Halloween message", img: "assets/roster/john-lowe.jpg" }
   ],
 
   sponsors: [
