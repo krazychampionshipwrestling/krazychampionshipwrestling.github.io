@@ -5,7 +5,7 @@ const fs = require("fs"), path = require("path");
 global.window = {};
 require(path.join(__dirname, "..", "data", "roster.js"));
 const R = window.KCW_ROSTER;
-const BASE = "https://juicedagod.github.io/kcw-website/";
+const BASE = "https://krazychampionshipwrestling.github.io/";
 const today = process.env.SITEMAP_DATE || new Date().toLocaleDateString("en-CA", { timeZone: "America/New_York" });
 const pages = [["", "1.0", "weekly"], ["home.html", "1.0", "weekly"], ["roster.html", "0.9", "weekly"], ["videos.html", "0.9", "weekly"], ["events.html", "0.8", "weekly"], ["merch.html", "0.6", "monthly"], ["about.html", "0.5", "monthly"], ["contact.html", "0.5", "monthly"]];
 const urls = pages.map(([p, pr, cf]) => ({ loc: BASE + p, pr, cf })).concat(R.map(w => ({ loc: BASE + "wrestler.html?w=" + encodeURIComponent(w.slug), pr: "0.7", cf: "monthly" })));
