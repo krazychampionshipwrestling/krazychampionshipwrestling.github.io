@@ -177,7 +177,7 @@ window.KCW_ROSTER = [
     merch: { type: "concept", image: "assets/merch/kainan-bek-tee.jpg", design: "assets/merch/kainan-bek-design.jpg", title: "Kainan Bek Tron concept tee", kind: "tron", source: "Official KCW Tron title card (YouTube: Kainan Bek KCW Tron)" },
     intro: { youtube: "p6ovhR8_eZU", tiktok: KCW_TT + "7691993396876971294" },
     matches: [
-      { title: "\"BULLDOZER!\" — Kainan Bek hits a giant splash in the corner on Lightning 21", url: "https://www.facebook.com/61593201761055/videos/2357556348356763/", facebook: true, thumb: "assets/video/fb-bulldozer-kainan-bek.jpg", promotion: "KCW", date: "Dec 7, 2026", kcw: true },
+      { title: "\"BULLDOZER!\" — Kainan Bek hits a giant splash in the corner on Lightning 23", url: "https://www.facebook.com/61593201761055/videos/2357556348356763/", facebook: true, thumb: "assets/video/fb-bulldozer-kainan-bek.jpg", promotion: "KCW", date: "Dec 7, 2026", kcw: true },
       { title: "Kainan Bek vs Lightning 23", youtube: "h6BiPCc40-c", promotion: "KCW", kcw: true },
       { title: "Kainan Bek vs Dos Locos", youtube: "BKqkhJxAtRU", promotion: "KCW", kcw: true },
       { title: "Kainan Bek vs 3", youtube: "GKK3-R5gJBQ", promotion: "KCW", kcw: true },
@@ -716,5 +716,24 @@ window.KCW_ROSTER = [
     merch: { type: "concept", image: "assets/merch/steve-savage-tee.jpg", design: "assets/roster/steve-savage.jpg", title: "Steve Savage concept tee", kind: "intro-card", source: "Official KCW intro title card (Facebook reel: Introducing the KCW Roster — Steve Savage). No YouTube Tron upload found." },
     intro: { facebook: "https://www.facebook.com/reel/1499342508754374/" },
     matches: []
+  },
+  {
+    slug: "lightning-23", name: "Lightning 23", nickname: "", category: "Singles",
+    photo: "assets/roster/lightning-23.jpg",
+    bio: "Masked wrestler Lightning 23 was introduced to the KCW audience on Sunday Night Swarm Episode 2 with his own official KCW match graphic, \u201cKainan Bek vs Lightning 23.\u201d Wearing a blue and white mask and a red shirt marked 23, he drew Kainan Bek, with \u201cThe Secret Sauce\u201d Brian Cross in the ring, and Kainan Bek won by pinfall. A clip from the match (\u201cBULLDOZER!\u201d) was posted on KCW\u2019s Facebook page on Dec 7, 2026.",
+    bioLabel: "Match summary",
+    bioSource: "KCW Sunday Night Swarm Episode 2 and the KCW Facebook page. KCW has not published an official intro bio for Lightning 23 yet.",
+    stats: [
+      { label: "Ring name", value: "Lightning 23", source: "KCW official match graphic, Sunday Night Swarm Episode 2" },
+      { label: "KCW debut", value: "Sunday Night Swarm Episode 2 vs Kainan Bek", source: "KCW Sunday Night Swarm Episode 2" },
+      { label: "Gear", value: "Blue and white mask, red shirt marked 23", source: "KCW official match graphic" },
+      { label: "KCW result", value: "Lost to Kainan Bek by pinfall", source: "KCW Sunday Night Swarm Episode 2" }
+    ],
+    socials: [],
+    matches: [
+      { title: "\"BULLDOZER!\" \u2014 Kainan Bek hits a giant splash in the corner on Lightning 23", url: "https://www.facebook.com/61593201761055/videos/2357556348356763/", facebook: true, thumb: "assets/video/fb-bulldozer-kainan-bek.jpg", promotion: "KCW", date: "Dec 7, 2026", kcw: true },
+      { title: "Kainan Bek vs Lightning 23", youtube: "h6BiPCc40-c", promotion: "KCW", kcw: true },
+      { title: "Kainan Bek vs Lightning 23 \u2014 Sunday Night Swarm Episode 2 (segment starts at 16:08)", url: "https://www.youtube.com/watch?v=XlepjlHEW00&t=968s", thumb: "assets/roster/lightning-23.jpg", promotion: "KCW", date: "Dec 6, 2026", kcw: true }
+    ]
   }
 ];

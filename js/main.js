@@ -190,7 +190,7 @@
       root.innerHTML = `<div class="wrap"><div class="breadcrumb"><a href="roster.html">&larr; Roster</a> / ${esc(w.name)}</div>
         <div class="w-hero"><div><div class="photo">${photoHTML(w)}</div></div>
         <div><div class="nick">${esc(w.nickname)}</div><h1>${esc(w.name)}</h1><span class="tag">${esc(w.category)}</span>
-          ${w.bio ? `${esc(w.bio).split(/\n\n+/).map(p => `<p class="bio">${p}</p>`).join("")}<div class="bio-src">Official bio: ${esc(w.bioSource)}</div>` : `<p style="margin:18px 0"><span class="coming">Bio coming soon</span></p>`}
+          ${w.bio ? `${esc(w.bio).split(/\n\n+/).map(p => `<p class="bio">${p}</p>`).join("")}<div class="bio-src">${esc(w.bioLabel || "Official bio")}: ${esc(w.bioSource)}</div>` : `<p style="margin:18px 0"><span class="coming">Bio coming soon</span></p>`}
           ${stats ? `<table class="stats">${stats}</table>` : ""}
           ${partners.length ? `<p><span class="eyebrow">Aligned with</span><br>${partners.map(p => `<a href="wrestler.html?w=${p.slug}">${esc(p.name)}</a>`).join(" · ")}</p>` : ""}
           <div style="margin-top:16px"><div class="eyebrow" style="margin-bottom:8px">${ownSoc.length ? "Follow " + esc(w.name) : "Social media"}</div>
