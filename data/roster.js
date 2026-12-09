@@ -6,7 +6,7 @@
      slug        unique id used in the URL (lowercase-with-dashes)  REQUIRED
      name        ring name                                            REQUIRED
      nickname    e.g. "The Wildhound" (leave "" if none)
-     category    "Ownership" | "Singles" | "Tag Team" | "Manager" | "Announce Team" | "Officials"
+     category    "Singles" | "Tag Team" | "Manager" | "Announce Team" | "Officials"
      photo       path to image, e.g. "assets/roster/my-wrestler.jpg"  ("" = 'Photo coming soon')
      bio         official KCW bio text ("" = 'Bio coming soon')
      bioSource   where the bio came from (shown under the bio)
@@ -22,7 +22,7 @@ const KCW_CAGEMATCH = "Cagematch.net";
 
 window.KCW_ROSTER = [
   {
-    slug: "tuff-daddy", name: "Tuff Daddy", nickname: "Hardcore Never Dies", category: "Ownership",
+    slug: "tuff-daddy", name: "Tuff Daddy", nickname: "Hardcore Never Dies", category: "Singles",
     photo: "assets/roster/tuff-daddy.jpg",
     bio: "He is hardcore bad ass. He’s also out to show everyone he is more than just a brawler. A hardcore brawler who lives by the motto “Hardcore Never Dies,” Tuff Daddy made his name in hardcore matches across the independents, including the “Tuff Rules” match and an RW Championship Hardcore Match. And he has one question for everyone who steps up to him: “Who’s your Daddy?”",
     bioSource: "KCW Facebook reel 'Introducing the KCW Roster' (Oct 27, 2026); catchphrase from Tuff Daddy's Facebook cover",

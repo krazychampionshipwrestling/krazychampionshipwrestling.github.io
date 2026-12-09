@@ -64,7 +64,7 @@
   function socialLinks(list) {
     return `<div class="socials">${list.map(s => `<a class="soc" href="${s.url}" target="_blank" rel="noopener">${ICONS[s.type] || ICONS.website}<span>${esc(s.label || s.type.toUpperCase())}${s.handle ? " · " + esc(s.handle) : ""}</span></a>`).join("")}</div>`;
   }
-  function roleWord(w) { return ({ Ownership: "owner", Singles: "wrestler", "Tag Team": "tag team", Manager: "manager", "Announce Team": "announcer", Officials: "official" })[w.category] || "roster member"; }
+  function roleWord(w) { return ({ Singles: "wrestler", "Tag Team": "tag team", Manager: "manager", "Announce Team": "announcer", Officials: "official" })[w.category] || "roster member"; }
   function photoAlt(w) { return `${w.name}${w.nickname ? ` \u201c${w.nickname}\u201d` : ""}, Krazy Championship Wrestling (KCW) ${roleWord(w)}: official roster photo`; }
   function photoHTML(w) {
     return w.photo ? `<img src="${w.photo}" alt="${esc(photoAlt(w))}" loading="lazy">`
@@ -233,7 +233,7 @@
     },
     about() {
       $("#about-sponsors").innerHTML = S.sponsors.map(s => `<a class="soc" href="${s.url}" target="_blank" rel="noopener sponsored"><span><b>${esc(s.name)}</b> · ${esc(s.note)}</span></a>`).join("");
-      $("#about-staff").innerHTML = R.filter(w => ["Ownership", "Officials", "Announce Team", "Manager"].includes(w.category)).map(card).join("");
+      $("#about-staff").innerHTML = R.filter(w => ["Officials", "Announce Team", "Manager"].includes(w.category)).map(card).join("");
     },
     merch() {
       const box = $("#official-merch");
@@ -297,7 +297,7 @@
     const w = R.find(x => x.slug === new URLSearchParams(location.search).get("w")); if (!w) { seoMeta("name", "robots", "noindex"); return; }
     const url = SEO_BASE + "wrestler.html?w=" + encodeURIComponent(w.slug), img = seoAbs(w.photo) || SEO_BASE + "assets/img/og-image.jpg";
     const role = ((w.stats || []).find(s => /^role$/i.test(s.label)) || {}).value;
-    const jobs = { Ownership: "Owner of KCW", Singles: "Professional wrestler", "Tag Team": "Professional wrestling tag team", Manager: "Wrestling manager", "Announce Team": "Wrestling announcer", Officials: "Wrestling official" };
+    const jobs = { Singles: "Professional wrestler", "Tag Team": "Professional wrestling tag team", Manager: "Wrestling manager", "Announce Team": "Wrestling announcer", Officials: "Wrestling official" };
     const lead = `${w.name}${w.nickname ? " \u201c" + w.nickname + "\u201d" : ""} on the Krazy Championship Wrestling (KCW) roster.`;
     seoPage({ title: `${w.name} | KCW Roster | Krazy Championship Wrestling`, desc: seoClip(`${lead} ${w.bio || "Official bio, KCW intro and match videos."}`, 158), url, image: img, alt: `${w.name}, Krazy Championship Wrestling (KCW) ${roleWord(w)}` });
     const isTeam = w.category === "Tag Team";

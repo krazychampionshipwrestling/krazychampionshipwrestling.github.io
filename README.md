@@ -27,7 +27,7 @@ Open `index.html` in a browser to preview the splash page, then use **Click here
   slug: "new-guy",                 // unique, lowercase, dashes. Becomes wrestler.html?w=new-guy
   name: "New Guy",
   nickname: "The Rookie",          // or ""
-  category: "Singles",             // Ownership | Singles | Tag Team | Manager | Announce Team | Officials
+  category: "Singles",             // Singles | Tag Team | Manager | Announce Team | Officials
   photo: "assets/roster/new-guy.jpg",
   bio: "Official bio text here.",  // "" shows 'Bio coming soon'
   bioSource: "KCW Instagram",
