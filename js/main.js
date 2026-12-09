@@ -57,7 +57,7 @@
     <div><img src="assets/img/kcw-logo-sm.png" alt="KCW Krazy Championship Wrestling logo" style="width:150px;margin-bottom:10px"><p class="muted" style="margin:0">${esc(S.tagline)}</p></div>
     <div><h4>Explore</h4>${NAV.map(([h, l]) => `<a href="${h}">${l}</a>`).join("")}<a href="${S.merchUrl}" target="_blank" rel="noopener">Merch Store</a></div>
     <div><h4>Follow The Hive</h4>${S.socials.map(s => `<a href="${s.url}" target="_blank" rel="noopener">${s.label} · ${esc(s.handle)}</a>`).join("")}${S.email ? `<a href="mailto:${esc(S.email)}">Email · ${esc(S.email)}</a>` : ""}</div>
-    <div class="copy">© ${new Date().getFullYear()} Krazy Championship Wrestling. All rights reserved. Please don't try this at home.</div></div>`;
+    <div class="copy">© ${new Date().getFullYear()} Krazy Championship Wrestling. The official website of KCW. Please don't try this at home.</div></div>`;
   document.body.appendChild(footer);
 
   /* ---------- helpers ---------- */
@@ -299,7 +299,7 @@
     const role = ((w.stats || []).find(s => /^role$/i.test(s.label)) || {}).value;
     const jobs = { Singles: "Professional wrestler", "Tag Team": "Professional wrestling tag team", Manager: "Wrestling manager", "Announce Team": "Wrestling announcer", Officials: "Wrestling official" };
     const lead = `${w.name}${w.nickname ? " \u201c" + w.nickname + "\u201d" : ""} on the Krazy Championship Wrestling (KCW) roster.`;
-    seoPage({ title: `${w.name} | KCW Roster | Krazy Championship Wrestling`, desc: seoClip(`${lead} ${w.bio || "Official bio, KCW intro and match videos."}`, 158), url, image: img, alt: `${w.name}, Krazy Championship Wrestling (KCW) ${roleWord(w)}` });
+    seoPage({ title: `${w.name} | KCW Roster | KCW Official Website`, desc: seoClip(`${lead} ${w.bio || "Official bio, KCW intro and match videos."}`, 158), url, image: img, alt: `${w.name}, Krazy Championship Wrestling (KCW) ${roleWord(w)}` });
     const isTeam = w.category === "Tag Team";
     seoLD({ "@context": "https://schema.org", "@type": isTeam ? "SportsTeam" : "Person", "@id": url + "#" + (isTeam ? "team" : "person"), name: w.name, alternateName: w.nickname || undefined, url, image: img,
       description: seoClip(w.bio || lead, 300), ...(isTeam ? { sport: "Professional wrestling" } : { jobTitle: role || jobs[w.category] || "Professional wrestler", knowsAbout: "Professional wrestling" }),
