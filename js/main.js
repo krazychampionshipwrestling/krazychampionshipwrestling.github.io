@@ -94,7 +94,7 @@
   function fmtDate(iso) { const d = new Date(iso); return { m: d.toLocaleString("en-US", { month: "short", timeZone: "America/New_York" }).toUpperCase(), d: d.toLocaleString("en-US", { day: "numeric", timeZone: "America/New_York" }), w: d.toLocaleString("en-US", { weekday: "long", timeZone: "America/New_York" }), t: d.toLocaleString("en-US", { hour: "numeric", minute: "2-digit", timeZone: "America/New_York" }) + " ET" }; }
   const YT_CHANNEL = "https://www.youtube.com/@krazychampionshipwrestling";
   const YT_SUBSCRIBE = YT_CHANNEL + "?sub_confirmation=1";
-  const SITE_URL = "https://juicedagod.github.io/kcw-website/";
+  const SITE_URL = "https://krazychampionshipwrestling.github.io/";
   function scheduleBadge(extra) {
     return `<a class="sched-badge${extra ? " " + extra : ""}" href="${YT_CHANNEL}" target="_blank" rel="noopener"><span>Every Sunday</span><i>·</i><span>7 PM ET</span><i>·</i><span>Exclusively on the KCW YouTube channel</span></a>`;
   }
