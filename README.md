@@ -27,7 +27,7 @@ Open `index.html` in a browser to preview the splash page, then use **Click here
   slug: "new-guy",                 // unique, lowercase, dashes. Becomes wrestler.html?w=new-guy
   name: "New Guy",
   nickname: "The Rookie",          // or ""
-  category: "Singles",             // Singles | Tag Team | Manager | Announce Team | Officials
+  category: "Singles",             // Ownership | Singles | Tag Team | Manager | Announce Team | Officials
   photo: "assets/roster/new-guy.jpg",
   bio: "Official bio text here.",  // "" shows 'Bio coming soon'
   bioSource: "KCW Instagram",
@@ -92,3 +92,9 @@ Concept orders go by email to `email` in `data/site.js` (subject includes the wr
 ## Logo
 
 The site logo is the official KCW YouTube channel avatar (highest-resolution official graphic we could pull from KCW socials), not a photo of the business card. Files live in `assets/img/` (`kcw-logo.png`, `kcw-logo-sm.png`, favicons, `og-image.jpg`, `kcw-banner.jpg` from the official YouTube banner).
+
+## SEO
+
+- Every page has its own `<title>`, description, canonical URL, Open Graph and Twitter tags, and JSON-LD structured data. Wrestler pages (`wrestler.html?w=<slug>`) and the roster, home, videos and shows pages build their tags and JSON-LD from `data/roster.js` and `data/site.js` automatically (`js/main.js`, "SEO" section).
+- After adding or removing roster members, regenerate the sitemap: `node scripts/gen-sitemap.js` (writes `sitemap.xml` with every `wrestler.html?w=<slug>` URL).
+- When a new Sunday Night Swarm episode is added to `pastEvents` in `data/site.js` (title containing "Episode N" plus the `youtube` id), the TVSeries and VideoObject structured data pick it up automatically.
