@@ -177,6 +177,7 @@ window.KCW_ROSTER = [
     merch: { type: "concept", image: "assets/merch/kainan-bek-tee.jpg", design: "assets/merch/kainan-bek-design.jpg", title: "Kainan Bek Tron concept tee", kind: "tron", source: "Official KCW Tron title card (YouTube: Kainan Bek KCW Tron)" },
     intro: { youtube: "p6ovhR8_eZU", tiktok: KCW_TT + "7691993396876971294" },
     matches: [
+      { title: "\"BULLDOZER!\" — Kainan Bek hits a giant splash in the corner on Lightning 21", url: "https://www.facebook.com/61593201761055/videos/2357556348356763/", facebook: true, thumb: "assets/video/fb-bulldozer-kainan-bek.jpg", promotion: "KCW", date: "Dec 7, 2026", kcw: true },
       { title: "Kainan Bek vs Lightning 23", youtube: "h6BiPCc40-c", promotion: "KCW", kcw: true },
       { title: "Kainan Bek vs Dos Locos", youtube: "BKqkhJxAtRU", promotion: "KCW", kcw: true },
       { title: "Kainan Bek vs 3", youtube: "GKK3-R5gJBQ", promotion: "KCW", kcw: true },
@@ -278,6 +279,7 @@ window.KCW_ROSTER = [
     merch: { type: "concept", image: "assets/merch/jordyn-grange-tee.jpg", design: "assets/merch/jordyn-grange-design.jpg", title: "Jordyn Grange Tron concept tee", kind: "tron", source: "Official KCW Tron title card (YouTube: Jordyn Grange KCW Tron)" },
     intro: { youtube: "RjA4ANQq0Fc", tiktok: KCW_TT + "7691426158264454431" },
     matches: [
+      { title: "\"HOLY SHIT!!\" — Chris Black hits a suicide dive through the middle ropes onto Jordyn Grange", url: "https://www.facebook.com/61593201761055/videos/3071223626572377/", facebook: true, thumb: "assets/video/fb-holy-shit-chris-black-jordyn-grange.jpg", promotion: "KCW", date: "Dec 7, 2026", kcw: true },
       { title: "KCW (10/18/2026) — The Primal Mafia vs Jordyn Grange & Chris Black", youtube: "j1RJGqU-XBg", promotion: "KCW", date: "Oct 18, 2026", kcw: true },
       { title: "The Rebellious Bajan Chris Black vs Jordyn Grange", youtube: "hu7It_XEh0w", promotion: "KCW", kcw: true },
       { title: "The Primal Conflict Mafia vs Bajan Ras & Jordyn Grange", youtube: "B-Uc7Sx2YDM", promotion: "KCW", kcw: true },
@@ -315,6 +317,7 @@ window.KCW_ROSTER = [
     merch: { type: "concept", image: "assets/merch/chris-black-tee.jpg", design: "assets/merch/chris-black-design.jpg", title: "Chris Black Tron concept tee", kind: "tron", source: "Official KCW Tron title card (YouTube: Bajan Ras Chris Black KCW Tron)" },
     intro: { youtube: "Y8nlUjScX6w", tiktok: KCW_TT + "7690646385418407198" },
     matches: [
+      { title: "\"HOLY SHIT!!\" — Chris Black hits a suicide dive through the middle ropes onto Jordyn Grange", url: "https://www.facebook.com/61593201761055/videos/3071223626572377/", facebook: true, thumb: "assets/video/fb-holy-shit-chris-black-jordyn-grange.jpg", promotion: "KCW", date: "Dec 7, 2026", kcw: true },
       { title: "Watch Out for the TRIPWIRE! | Sgt. Stryker vs. Chris Black (KCW short)", youtube: "KT9KGbNmlcU", promotion: "KCW", kcw: true },
       { title: "KCW (10/18/2026) — The Primal Mafia vs Jordyn Grange & Chris Black", youtube: "j1RJGqU-XBg", promotion: "KCW", date: "Oct 18, 2026", kcw: true },
       { title: "The Rebellious Bajan Chris Black vs Jordyn Grange", youtube: "hu7It_XEh0w", promotion: "KCW", kcw: true },

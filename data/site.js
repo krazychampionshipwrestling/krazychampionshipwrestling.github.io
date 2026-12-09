@@ -46,6 +46,11 @@ window.KCW_SITE = {
     { youtube: "utENrM_GiTQ", title: "The KCW Theme Song", kind: "Short" },
     { youtube: "1FEtsYCvEhE", title: "KCW Breaks Its Silence: Abuse & Bullying Have NO Place in Wrestling!", kind: "Statement" }
   ],
+  /* Official KCW Facebook clips */
+  facebookClips: [
+    { url: "https://www.facebook.com/61593201761055/videos/3071223626572377/", title: "\"HOLY SHIT!!\" — Chris Black hits a suicide dive through the middle ropes onto Jordyn Grange", sub: "Dec 7, 2026 · KCW", img: "assets/video/fb-holy-shit-chris-black-jordyn-grange.jpg" },
+    { url: "https://www.facebook.com/61593201761055/videos/2357556348356763/", title: "\"BULLDOZER!\" — Kainan Bek hits a giant splash in the corner on Lightning 21", sub: "Dec 7, 2026 · KCW", img: "assets/video/fb-bulldozer-kainan-bek.jpg" }
+  ],
   tiktokHighlights: [
     { url: "https://www.tiktok.com/@krazycwrestling/video/7713785065183972639", title: "Watch out for the Tripwire! Sgt. Stryker vs Bajan Ras Chris Black", img: "https://i.ytimg.com/vi/KT9KGbNmlcU/hq2.jpg" },
     { url: "https://www.tiktok.com/@krazycwrestling/video/7713688999117786398", title: "Vertabreaker vs The Fly Guy — that finish", img: "https://i.ytimg.com/vi/WWOweQHSyGg/hqdefault.jpg" },
