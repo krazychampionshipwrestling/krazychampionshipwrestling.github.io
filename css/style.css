@@ -435,3 +435,7 @@ html.kcw-app .in-app-msg{display:block}
 .faq summary{cursor:pointer;font-family:var(--cond);text-transform:uppercase;letter-spacing:.06em;font-size:1.05rem;color:var(--text)}
 .faq summary:focus-visible{outline-offset:2px}
 .splash-app{position:relative;z-index:1;margin-top:14px;font-family:var(--cond);text-transform:uppercase;letter-spacing:.14em;font-size:.85rem;color:var(--gold);animation:splashIn .9s ease .3s both}
+
+.short-link{font-family:var(--cond);text-transform:uppercase;letter-spacing:.12em;font-size:.95rem;color:var(--muted);margin-top:6px}
+.code-banner .short-link{flex-basis:100%;text-align:center;margin-top:0}
+.short-link b{color:var(--gold2)}
