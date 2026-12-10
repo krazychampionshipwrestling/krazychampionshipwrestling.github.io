@@ -363,3 +363,75 @@ body.splash-page::after{
   .shop-hero-art{min-height:200px}
 }
 @media(prefers-reduced-motion:reduce){.shop-card,.shop-img img,.shop-hero-art img,.shop-buy:after{transition:none}}
+
+/* ---------- KCW app: nav pill, remote-control focus, in-app player, app promo + download page ---------- */
+.nav a.nav-app{border:1px solid var(--gold);color:var(--gold)}
+.nav a.nav-app:hover,.nav a.nav-app.active{color:var(--black);background:var(--gold)}
+@media(min-width:901px) and (max-width:1140px){.nav{gap:2px}.nav a{padding:8px 8px;font-size:.84rem;letter-spacing:.05em}.brand small{display:none}}
+/* Clear focus ring for keyboards and TV remotes (mouse and touch clicks don't show it). */
+a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visible,select:focus-visible,iframe:focus-visible{outline:3px solid var(--gold2);outline-offset:3px;box-shadow:0 0 0 7px rgba(245,184,0,.28);border-radius:6px}
+.card:focus-visible,.yt:focus-visible,.shop-card a:focus-visible{transform:translateY(-4px) scale(1.02);transition:transform .15s}
+.yt:focus-visible img{opacity:1}
+.yt:focus-visible .play{transform:scale(1.15);background:#ff1e1e}
+html.kcw-tv a:focus,html.kcw-tv button:focus,html.kcw-tv [tabindex]:focus,html.kcw-tv input:focus,html.kcw-app a:focus,html.kcw-app button:focus,html.kcw-app [tabindex]:focus{outline:4px solid var(--gold2);outline-offset:3px;box-shadow:0 0 0 9px rgba(245,184,0,.3);border-radius:6px}
+html.kcw-tv .card:focus,html.kcw-tv .yt:focus,html.kcw-app .card:focus,html.kcw-app .yt:focus{transform:scale(1.04);transition:transform .15s;z-index:2;position:relative}
+html.kcw-tv{scroll-padding-top:90px}
+html.kcw-tv body{background-attachment:scroll}
+/* In-app / TV video player */
+.kcw-player{position:fixed;inset:0;z-index:1000;background:#000;display:none;flex-direction:column}
+.kcw-player.open{display:flex}
+html.kcw-player-on,html.kcw-player-on body{overflow:hidden}
+.kcw-player-bar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:8px 14px;background:#070707;border-bottom:2px solid var(--gold)}
+.kcw-player-bar b{font-family:var(--cond);text-transform:uppercase;letter-spacing:.08em;color:var(--gold);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kcw-player-bar .btn{padding:8px 16px;flex:none;cursor:pointer}
+.kcw-player-frame{flex:1;position:relative}
+.kcw-player-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+/* Home page app promo */
+.app-promo{display:grid;grid-template-columns:auto 1fr auto;gap:26px;align-items:center;border:1px solid var(--gold);border-radius:var(--r);padding:22px 26px;background:linear-gradient(120deg,rgba(255,122,0,.18),rgba(7,7,7,.9) 55%),repeating-linear-gradient(-45deg,rgba(245,184,0,.06) 0 14px,transparent 14px 28px);box-shadow:0 14px 40px rgba(255,122,0,.15)}
+.app-promo img{width:96px;height:96px;border-radius:22px;border:2px solid var(--gold);box-shadow:0 8px 26px rgba(0,0,0,.6)}
+.app-promo h2{margin:0 0 4px;font-size:clamp(1.6rem,3.4vw,2.4rem)}
+.app-promo p{margin:0;color:var(--muted)}
+.app-promo .plats{font-family:var(--cond);letter-spacing:.14em;text-transform:uppercase;font-size:.8rem;color:var(--gold);margin-bottom:6px}
+.app-promo .actions{display:flex;flex-direction:column;gap:10px;align-items:stretch}
+.app-promo .code-mini{font-family:var(--cond);text-align:center;font-size:.85rem;color:var(--muted);letter-spacing:.06em}
+.app-promo .code-mini .downloader-code{font-family:var(--display);color:var(--gold);font-size:1.3rem;letter-spacing:.08em}
+@media(max-width:760px){.app-promo{grid-template-columns:1fr;text-align:center;justify-items:center}}
+/* /app/ download page */
+.app-hero{padding:56px 0 34px;text-align:center;position:relative;overflow:hidden}
+.app-hero .icon{width:150px;height:150px;border-radius:34px;margin:0 auto 18px;border:3px solid var(--gold);box-shadow:0 0 0 8px rgba(245,184,0,.12),0 20px 60px rgba(255,122,0,.35);animation:splashIn .8s ease both}
+.app-hero h1 span.gold{display:inline}
+.app-hero .lead{max-width:44em;margin:0 auto;color:var(--text);font-size:1.08rem}
+.platform-pills{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:22px 0 0}
+.platform-pills a{font-family:var(--cond);text-transform:uppercase;letter-spacing:.1em;font-weight:600;border:1px solid var(--line);border-radius:999px;padding:9px 18px;color:var(--text);background:rgba(255,255,255,.03)}
+.platform-pills a:hover,.platform-pills a:focus-visible{border-color:var(--gold);color:var(--gold)}
+.code-banner{margin:30px auto 0;max-width:760px;border:2px dashed var(--gold);border-radius:14px;padding:18px 22px;background:#000;display:flex;align-items:center;justify-content:center;gap:22px;flex-wrap:wrap}
+.code-banner .lbl{font-family:var(--cond);text-transform:uppercase;letter-spacing:.16em;color:var(--muted);font-size:.9rem;text-align:left;line-height:1.3}
+.code-banner .lbl b{display:block;color:var(--text);font-size:1.05rem;letter-spacing:.08em}
+.downloader-code{font-family:var(--display);color:var(--gold);letter-spacing:.08em;line-height:1}
+.code-banner .downloader-code{font-size:clamp(2.8rem,8vw,4.6rem);text-shadow:0 0 28px rgba(245,184,0,.45)}
+.plat{scroll-margin-top:90px;border:1px solid var(--line);border-radius:var(--r);background:linear-gradient(180deg,var(--steel),var(--coal));padding:30px;margin:0 0 28px}
+.plat-head{display:flex;align-items:center;gap:16px;margin-bottom:12px;flex-wrap:wrap}
+.plat-head svg{width:48px;height:48px;flex:none}
+.plat-head h2{margin:0}
+.plat-head .tagline{font-family:var(--cond);text-transform:uppercase;letter-spacing:.14em;color:var(--orange);font-size:.82rem;font-weight:600}
+.plat-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:820px){.plat-grid{grid-template-columns:1fr}.plat{padding:22px}}
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+ol.steps li{counter-increment:s;position:relative;padding:4px 0 14px 52px}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;background:var(--gold);color:var(--black);font-family:var(--display);font-size:1.2rem;display:flex;align-items:center;justify-content:center}
+ol.steps b{color:var(--gold)}
+.big-dl{font-size:1.25rem;padding:18px 30px;justify-content:center}
+.big-dl svg{width:28px;height:28px}
+.dl-meta{color:var(--muted);font-size:.85rem;margin-top:10px}
+.code-card{text-align:center;background:#000;border:2px solid var(--gold);border-radius:14px;padding:24px 18px}
+.code-card .downloader-code{display:block;font-size:clamp(3.2rem,10vw,5.6rem);margin:6px 0 8px;text-shadow:0 0 30px rgba(245,184,0,.45)}
+.code-card .eyebrow{color:var(--muted)}
+.url-box{display:block;font-family:ui-monospace,Menlo,Consolas,monospace;background:#000;border:1px solid var(--line);border-radius:8px;padding:10px 12px;color:var(--gold2);word-break:break-all;font-size:.95rem}
+.note{border-left:4px solid var(--orange);background:rgba(255,122,0,.08);padding:12px 16px;border-radius:0 8px 8px 0;color:var(--text);font-size:.95rem}
+.ios-share{display:inline-block;vertical-align:-4px;width:20px;height:20px}
+.in-app-msg{display:none;margin:18px auto 0;max-width:640px}
+html.kcw-app .in-app-msg{display:block}
+.faq details{border-bottom:1px solid var(--line);padding:12px 0}
+.faq summary{cursor:pointer;font-family:var(--cond);text-transform:uppercase;letter-spacing:.06em;font-size:1.05rem;color:var(--text)}
+.faq summary:focus-visible{outline-offset:2px}
+.splash-app{position:relative;z-index:1;margin-top:14px;font-family:var(--cond);text-transform:uppercase;letter-spacing:.14em;font-size:.85rem;color:var(--gold);animation:splashIn .9s ease .3s both}

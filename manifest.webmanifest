@@ -1,0 +1,18 @@
+{
+  "name": "KCW · Krazy Championship Wrestling",
+  "short_name": "KCW",
+  "description": "The official Krazy Championship Wrestling (KCW) app: roster, shows and videos. Sunday Night Swarm every Sunday at 7 PM ET, only on YouTube.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#070707",
+  "theme_color": "#070707",
+  "categories": ["sports", "entertainment"],
+  "icons": [
+    { "src": "/assets/img/app/kcw-app-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/img/app/kcw-app-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/img/app/kcw-app-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

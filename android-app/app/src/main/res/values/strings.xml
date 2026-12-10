@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">KCW</string>
+    <string name="loading">Entering the Hive…</string>
+    <string name="offline_title">No connection</string>
+    <string name="offline_body">The KCW app needs the internet to load the latest shows, roster and videos. Check your Wi-Fi and try again.</string>
+    <string name="retry">Try again</string>
+    <string name="no_app">No app found to open this link.</string>
+</resources>

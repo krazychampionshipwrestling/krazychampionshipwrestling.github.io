@@ -62,20 +62,21 @@
 
   /* ---------- header / footer ---------- */
   const page = document.body.dataset.page || "";
-  const NAV = [["home.html", "Home", "home"], ["roster.html", "Roster", "roster"], ["events.html", "Shows", "events"], ["videos.html", "Videos", "videos"], ["merch.html", "Merch", "merch"], ["about.html", "About", "about"], ["contact.html", "Follow / Contact", "contact"]];
+  const ROOT = document.body.dataset.root || ""; // "../" on pages in sub-folders (e.g. /app/)
+  const NAV = [["home.html", "Home", "home"], ["roster.html", "Roster", "roster"], ["events.html", "Shows", "events"], ["videos.html", "Videos", "videos"], ["merch.html", "Merch", "merch"], ["about.html", "About", "about"], ["contact.html", "Follow / Contact", "contact"], ["app/", "Get the App", "app"]].map(([h, l, k]) => [ROOT + h, l, k]);
   const header = document.createElement("header");
   header.className = "site-header";
   header.innerHTML = `<div class="wrap">
-    <a class="brand" href="home.html"><img src="assets/img/favicon-180.png" alt="KCW yellow jacket logo"><div><span>KCW</span><small>KRAZY CHAMPIONSHIP WRESTLING</small></div></a>
+    <a class="brand" href="${ROOT}home.html"><img src="${ROOT}assets/img/favicon-180.png" alt="KCW yellow jacket logo"><div><span>KCW</span><small>KRAZY CHAMPIONSHIP WRESTLING</small></div></a>
     <button class="menu-btn" aria-label="Menu">&#9776;</button>
-    <nav class="nav">${NAV.map(([h, l, k]) => `<a href="${h}" class="${k === page || (page === "wrestler" && k === "roster") ? "active" : ""}">${l}</a>`).join("")}</nav></div>`;
+    <nav class="nav">${NAV.map(([h, l, k]) => `<a href="${h}" class="${k === page || (page === "wrestler" && k === "roster") ? "active" : ""}${k === "app" ? " nav-app" : ""}">${l}</a>`).join("")}</nav></div>`;
   document.body.prepend(header);
-  $(".menu-btn", header).onclick = () => $(".nav", header).classList.toggle("open");
+  $(".menu-btn", header).onclick = () => { const n = $(".nav", header); n.classList.toggle("open"); if (n.classList.contains("open") && document.documentElement.classList.contains("kcw-tv")) { const a = $("a", n); if (a) a.focus(); } };
 
   const footer = document.createElement("footer");
   footer.className = "site-footer";
   footer.innerHTML = `<div class="wrap">
-    <div><img src="assets/img/kcw-logo-sm.png" alt="KCW Krazy Championship Wrestling logo" style="width:150px;margin-bottom:10px"><p class="muted" style="margin:0">${esc(S.tagline)}</p></div>
+    <div><img src="${ROOT}assets/img/kcw-logo-sm.png" alt="KCW Krazy Championship Wrestling logo" style="width:150px;margin-bottom:10px"><p class="muted" style="margin:0">${esc(S.tagline)}</p></div>
     <div><h4>Explore</h4>${NAV.map(([h, l]) => `<a href="${h}">${l}</a>`).join("")}<a href="${S.merchUrl}" target="_blank" rel="noopener">Merch Store</a></div>
     <div><h4>Follow The Hive</h4>${S.socials.map(s => `<a href="${s.url}" target="_blank" rel="noopener">${s.label} · ${esc(s.handle)}</a>`).join("")}${S.email ? `<a href="mailto:${esc(S.email)}">Email · ${esc(S.email)}</a>` : ""}</div>
     <div class="copy">© ${new Date().getFullYear()} Krazy Championship Wrestling. The official website of KCW. Please don't try this at home.</div></div>`;
@@ -101,13 +102,50 @@
   function ytFacade(id, title, short, thumb) {
     return `<div class="yt${short ? " short" : ""}" data-yt="${id}" role="button" tabindex="0" aria-label="Play ${esc(title)}"><img src="${thumb || ytThumb(id)}" alt="${esc(title)}" loading="lazy"><span class="play"></span></div>`;
   }
-  document.addEventListener("click", e => {
-    const el = e.target.closest(".yt[data-yt]");
-    if (!el) return;
+  const ENV = window.KCW_ENV || {};
+  const embedSrc = id => `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1&modestbranding=1`;
+  const IFRAME_ATTRS = 'allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"';
+  /* In the KCW app and on TVs, videos open in a full-screen in-app player (Back closes it).
+     On phones and computers they play right in the page, as before. */
+  let player = null, playerReturn = null;
+  function openPlayer(id, title, from) {
+    if (!player) {
+      player = document.createElement("div");
+      player.className = "kcw-player"; player.setAttribute("role", "dialog"); player.setAttribute("aria-modal", "true");
+      player.innerHTML = `<div class="kcw-player-bar"><b></b><button type="button" class="btn ghost kcw-player-close">&larr; Back</button></div><div class="kcw-player-frame"></div>`;
+      document.body.appendChild(player);
+      $(".kcw-player-close", player).addEventListener("click", () => window.KCW_closePlayer());
+    }
+    playerReturn = from || null;
+    $("b", player).textContent = title || "KCW";
+    $(".kcw-player-frame", player).innerHTML = `<iframe src="${embedSrc(id)}" ${IFRAME_ATTRS} title="${esc(title || "YouTube video")}"></iframe>`;
+    player.classList.add("open"); document.documentElement.classList.add("kcw-player-on");
+    try { window.KCWAndroid && window.KCWAndroid.videoActive(true); } catch (e) {}
+    setTimeout(() => { const f = $("iframe", player); if (f) f.focus(); }, 400);
+  }
+  window.KCW_closePlayer = function () {
+    if (!player || !player.classList.contains("open")) return false;
+    player.classList.remove("open"); document.documentElement.classList.remove("kcw-player-on");
+    $(".kcw-player-frame", player).innerHTML = "";
+    try { window.KCWAndroid && window.KCWAndroid.videoActive(false); } catch (e) {}
+    if (playerReturn) { try { playerReturn.focus({ preventScroll: true }); } catch (e) { playerReturn.focus(); } }
+    return true;
+  };
+  function playFacade(el) {
     const id = el.dataset.yt;
     if (location.protocol === "file:") { window.open(ytUrl(id), "_blank"); return; } // YouTube blocks embeds on local files
-    el.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="YouTube video"></iframe>`;
-    el.removeAttribute("data-yt");
+    if (ENV.inApp || ENV.isTv) { openPlayer(id, (el.getAttribute("aria-label") || "").replace(/^Play /, ""), el); return; }
+    el.innerHTML = `<iframe src="${embedSrc(id)}" ${IFRAME_ATTRS} title="YouTube video"></iframe>`;
+    el.removeAttribute("data-yt"); el.removeAttribute("role"); el.removeAttribute("tabindex");
+  }
+  document.addEventListener("click", e => {
+    const el = e.target.closest(".yt[data-yt]");
+    if (el) playFacade(el);
+  });
+  document.addEventListener("keydown", e => {
+    if (e.key !== "Enter" && e.key !== " " && e.keyCode !== 13) return;
+    const el = e.target && e.target.closest && e.target.closest(".yt[data-yt]");
+    if (el) { e.preventDefault(); playFacade(el); }
   });
   function videoTile(v) {
     return `<div>${ytFacade(v.youtube, v.title, v.kind === "Short", v.thumb)}<div class="vcap"><b>${esc(v.title)}</b><small>${esc(v.sub || v.kind || "")} · <a href="${ytUrl(v.youtube)}" target="_blank" rel="noopener">Watch on YouTube</a></small></div></div>`;
