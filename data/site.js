@@ -23,6 +23,7 @@ window.KCW_SITE = {
     { type: "tiktok",    label: "TikTok",    handle: "@krazycwrestling",            url: "https://www.tiktok.com/@krazycwrestling" },
     { type: "instagram", label: "Instagram", handle: "@krazychampionshipwrestling", url: "https://www.instagram.com/krazychampionshipwrestling/" },
     { type: "facebook",  label: "Facebook",  handle: "Krazy Championship Wrestling", url: "https://www.facebook.com/p/Krazy-Championship-Wrestling-61593201761055/" },
+    { type: "x",         label: "X",         handle: "@KrazyCWrestling",            url: "https://x.com/KrazyCWrestling" },
     { type: "threads",   label: "Threads",   handle: "@krazychampionshipwrestling", url: "https://www.threads.net/@krazychampionshipwrestling" }
   ],
 
