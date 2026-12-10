@@ -1,102 +1,94 @@
-# Regenerates the KCW app icons, TV banner and splash logo from assets/img/kcw-logo.png.
-# Needs Pillow plus Anton.ttf and Oswald.ttf (Google Fonts, OFL) next to this script. Outputs PNGs in the current folder.
-from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageChops
-import math
-import os
-SRC=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','assets','img','kcw-logo.png')
-logo=Image.open(SRC).convert('RGB')
-crop=logo.crop((140,0,760,620))  # mascot
-GOLD=(245,184,0); ORANGE=(255,122,0); BLACK=(7,7,7)
-def radial(size, inner, outer, cx=.5, cy=.42, r=.75):
-    w,h=size; im=Image.new('RGB',size)
-    px=im.load()
-    for y in range(h):
-        for x in range(w):
-            d=math.hypot((x/w-cx),(y/h-cy)*h/w)/r
-            t=min(1,d)
-            px[x,y]=tuple(int(inner[i]*(1-t)+outer[i]*t) for i in range(3))
-    return im
-def bg(size):
-    w,h=size
-    im=radial(size,(120,52,0),BLACK)
-    d=ImageDraw.Draw(im,'RGBA')
-    # diagonal hazard stripes at the bottom
-    for i in range(-h, w+h, max(8,w//12)):
-        d.polygon([(i,h),(i+w//24,h),(i+w//24+h//4,h-h//4),(i+h//4,h-h//4)],fill=(245,184,0,28))
-    return im
-def mascot(size, fade=.5):
-    m=crop.resize((size,size),Image.LANCZOS)
-    # soft circular mask so the white haze fades into the dark background
-    mask=Image.new('L',(size,size),0); md=ImageDraw.Draw(mask)
-    md.ellipse((size*.04,size*.02,size*.96,size*.98),fill=255)
-    mask=mask.filter(ImageFilter.GaussianBlur(size*.06))
-    # also knock out near-white haze
-    g=m.convert('L').point(lambda v: 0 if v>235 else 255).filter(ImageFilter.GaussianBlur(2))
-    mask=ImageChops.multiply(mask,g)
-    return m,mask
-def kcw_text(draw, box, size, stroke):
-    f=ImageFont.truetype('Anton.ttf', size)
-    x0,y0,x1,y1=box
-    tw=draw.textlength('KCW',font=f)
-    bb=draw.textbbox((0,0),'KCW',font=f)
-    x=(x0+x1-tw)/2; y=y1-bb[3]
-    draw.text((x+size*.03,y+size*.04),'KCW',font=f,fill=(0,0,0),stroke_width=stroke,stroke_fill=(0,0,0))
-    draw.text((x,y),'KCW',font=f,fill=GOLD,stroke_width=stroke,stroke_fill=BLACK)
-def gold_text_img(size, text='KCW', stroke=6):
-    f=ImageFont.truetype('Anton.ttf', size)
-    tmp=ImageDraw.Draw(Image.new('L',(1,1)))
-    bb=tmp.textbbox((0,0),text,font=f,stroke_width=stroke)
-    w,h=bb[2]-bb[0]+8,bb[3]-bb[1]+8
-    # gradient fill
-    grad=Image.new('RGB',(w,h)); gd=ImageDraw.Draw(grad)
-    for yy in range(h):
-        t=yy/h; c=tuple(int((255,224,90)[i]*(1-t)+ORANGE[i]*t) for i in range(3)); gd.line([(0,yy),(w,yy)],fill=c)
-    fill=Image.new('L',(w,h),0); ImageDraw.Draw(fill).text((-bb[0]+4,-bb[1]+4),text,font=f,fill=255)
-    strokem=Image.new('L',(w,h),0); ImageDraw.Draw(strokem).text((-bb[0]+4,-bb[1]+4),text,font=f,fill=255,stroke_width=stroke,stroke_fill=255)
-    out=Image.new('RGBA',(w,h),(0,0,0,0))
-    out.paste((10,10,10,255),(0,0),strokem)
-    out.paste(grad,(0,0),fill)
-    return out
-def icon(S, rounded=True, for_adaptive_bg=False):
-    im=bg((S,S)).convert('RGBA')
-    ms=int(S*.86); m,mask=mascot(ms)
-    im.paste(m,((S-ms)//2,int(S*.0)),mask)
-    t=gold_text_img(int(S*.36),stroke=max(3,S//60))
-    tw=int(S*.78); t=t.resize((tw,int(t.height*tw/t.width)),Image.LANCZOS)
-    im.alpha_composite(t,((S-tw)//2,S-t.height-int(S*.05)))
+# Regenerates the KCW website logo files, app icons, TV banners and splash logo from the HD official KCW logo
+# (transparent PNG). Usage: python3 make-icons.py /path/to/kcw-logo-hd-transparent.png OUTDIR
+# Needs Pillow, Bebas Neue and Inter (Google Fonts, OFL). Font paths can be set with KCW_BEBAS / KCW_INTER.
+# Never use the old business-card photo of the logo.
+import os, sys, math
+from PIL import Image, ImageDraw, ImageFont, ImageFilter
+SRC = sys.argv[1]; OUT = sys.argv[2] if len(sys.argv) > 2 else '.'
+os.makedirs(OUT, exist_ok=True)
+BEBAS = os.environ.get('KCW_BEBAS', '/usr/share/fonts/truetype/sand-box/google/Bebas Neue/BebasNeue-Regular.ttf')
+INTER = os.environ.get('KCW_INTER', '/usr/share/fonts/truetype/sand-box/google/Inter/Inter-VariableFont_opsz,wght.ttf')
+GOLD = (253, 194, 12); WHITE = (246, 243, 236); BLACK = (5, 5, 5)
+logo = Image.open(SRC).convert('RGBA')
+W, H = logo.size
+emblem = logo.crop((0, 0, W, round(H * 0.807)))      # mascot + KCW letters (no plaque), ~square
+_a = emblem.getchannel('A'); _f = round(H * .005)
+_g = Image.linear_gradient('L').resize((W, _f)).transpose(Image.FLIP_TOP_BOTTOM)   # soft bottom edge under the letters
+_a.paste(Image.composite(_a.crop((0, emblem.height - _f, W, emblem.height)), Image.new('L', (W, _f), 0), _g), (0, emblem.height - _f))
+emblem.putalpha(_a)
+head = logo.crop((round(W*.30), round(H*.10), round(W*.74), round(H*.46)))  # mascot face + fists
+def p(name): return os.path.join(OUT, name)
+def glow_bg(w, h, cx=.5, cy=.42, r=.62, inner=(70, 36, 0)):
+    # smooth dark radial glow in KCW amber
+    small = Image.new('RGB', (64, 64)); px = small.load()
+    for y in range(64):
+        for x in range(64):
+            d = min(1, math.hypot((x/63 - cx) * w / max(w, h), (y/63 - cy) * h / max(w, h)) / r)
+            t = d * d * (3 - 2 * d)
+            px[x, y] = tuple(round(inner[i] * (1 - t) + BLACK[i] * t) for i in range(3))
+    return small.resize((w, h), Image.BICUBIC).filter(ImageFilter.GaussianBlur(max(w, h) / 60))
+def fit(im, box):
+    s = min(box[0] / im.width, box[1] / im.height)
+    return im.resize((max(1, round(im.width * s)), max(1, round(im.height * s))), Image.LANCZOS)
+def place(bg, im, cx, cy):
+    bg = bg.convert('RGBA'); bg.alpha_composite(im, (round(cx - im.width / 2), round(cy - im.height / 2))); return bg
+def square_icon(S, pad=.07, rounded=False):
+    big = S * 2
+    im = place(glow_bg(big, big), fit(emblem, (big * (1 - 2 * pad), big * (1 - 2 * pad))), big / 2, big / 2)
+    im = im.resize((S, S), Image.LANCZOS)
     if rounded:
-        d=ImageDraw.Draw(im); d.rounded_rectangle((S*.012,S*.012,S*.988,S*.988),radius=S*.2,outline=GOLD,width=max(2,S//64))
-        mk=Image.new('L',(S,S),0); ImageDraw.Draw(mk).rounded_rectangle((0,0,S-1,S-1),radius=S*.2,fill=255)
-        out=Image.new('RGBA',(S,S),(0,0,0,0)); out.paste(im,(0,0),mk); return out
-    return im
-# website PNGs (square, full bleed for iOS which rounds itself)
-for s,name in [(512,'kcw-app-512.png'),(192,'kcw-app-192.png'),(180,'apple-touch-icon.png')]:
-    icon(s*2 if s<512 else s, rounded=False).resize((s,s),Image.LANCZOS).convert('RGB').save(name)
-# maskable: content in safe zone
-def maskable(S):
-    im=bg((S,S)).convert('RGBA'); inner=icon(int(S*.8),rounded=False)
-    im.paste(inner,(int(S*.1),int(S*.1))); return im.convert('RGB')
-maskable(512).save('kcw-app-maskable-512.png')
-# Android legacy launcher (rounded) xxxhdpi 192
-icon(384).resize((192,192),Image.LANCZOS).save('ic_launcher.png')
-# adaptive: background 432 full, foreground 432 with content in center 288
-bg((432,432)).save('ic_launcher_background.png')
-fg=Image.new('RGBA',(432,432),(0,0,0,0)); inner=icon(300,rounded=False)
-# make inner's dark bg transparent-ish by using mascot+text only
-inner2=Image.new('RGBA',(300,300),(0,0,0,0)); m,mask=mascot(258); inner2.paste(m,(21,0),mask)
-t=gold_text_img(108,stroke=5); tw=234; t=t.resize((tw,int(t.height*tw/t.width)),Image.LANCZOS); inner2.alpha_composite(t,((300-tw)//2,300-t.height-12))
-fg.alpha_composite(inner2,(66,66)); fg.save('ic_launcher_foreground.png')
-# TV banner 320x180 (render at 2x)
-W,H=640,360
-b=bg((W,H)).convert('RGBA'); m,mask=mascot(330); b.paste(m,(10,15),mask)
-t=gold_text_img(200,stroke=7); tw=290; t=t.resize((tw,int(t.height*tw/t.width)),Image.LANCZOS); b.alpha_composite(t,(325,52))
-d=ImageDraw.Draw(b); f=ImageFont.truetype('Oswald.ttf',30); f.set_variation_by_name('SemiBold')
-line='KRAZY CHAMPIONSHIP'; line2='WRESTLING'
-d.text((330,52+t.height+8),line,font=f,fill=(236,235,230)); d.text((330,52+t.height+46),line2,font=f,fill=GOLD)
-d.rectangle((0,H-10,W,H),fill=GOLD)
-b.resize((320,180),Image.LANCZOS).convert('RGB').save('banner.png')
-b.convert('RGB').save('banner-640.png')
-# splash logo for app: transparent mascot + text 512
-sp=Image.new('RGBA',(512,512),(0,0,0,0)); m,mask=mascot(440); sp.paste(m,(36,0),mask)
-t=gold_text_img(170,stroke=7); tw=380; t=t.resize((tw,int(t.height*tw/t.width)),Image.LANCZOS); sp.alpha_composite(t,((512-tw)//2,512-t.height-6)); sp.save('splash_logo.png')
-print('ok')
+        mk = Image.new('L', (S * 4, S * 4), 0); ImageDraw.Draw(mk).rounded_rectangle((0, 0, S * 4 - 1, S * 4 - 1), radius=S * .8, fill=255)
+        out = Image.new('RGBA', (S, S), (0, 0, 0, 0)); out.paste(im, (0, 0), mk.resize((S, S), Image.LANCZOS)); return out
+    return im.convert('RGB')
+def tracked(draw, xy, text, font, fill, track):
+    x, y = xy
+    for ch in text:
+        draw.text((x, y), ch, font=font, fill=fill); x += draw.textlength(ch, font=font) + track
+def tracked_len(draw, text, font, track): return sum(draw.textlength(c, font=font) for c in text) + track * (len(text) - 1)
+def inter(size, wt='SemiBold'):
+    f = ImageFont.truetype(INTER, size)
+    try: f.set_variation_by_name(wt)
+    except Exception: pass
+    return f
+def tv_banner(w, h):
+    big = 3
+    W2, H2 = w * big, h * big
+    im = place(glow_bg(W2, H2, cx=.25, cy=.5, r=.5), fit(emblem, (H2 * .80, H2 * .80)), W2 * .25, H2 / 2)
+    d = ImageDraw.Draw(im)
+    x0 = round(W2 * .50); maxw = W2 * .43
+    f1 = ImageFont.truetype(BEBAS, round(H2 * .42))
+    track = round(H2 * .008); sz = round(H2 * .07)
+    while tracked_len(d, 'KRAZY CHAMPIONSHIP', inter(sz), track) > maxw: sz -= 1
+    f2 = inter(sz, 'SemiBold')
+    bb = d.textbbox((0, 0), 'KCW', font=f1); kh = bb[3] - bb[1]
+    lh = round(sz * 1.45); block = kh + round(H2 * .06) + lh + sz
+    ty = round((H2 - block) / 2)
+    d.text((x0 - bb[0], ty - bb[1]), 'KCW', font=f1, fill=GOLD)
+    y2 = ty + kh + round(H2 * .06)
+    tracked(d, (x0, y2), 'KRAZY CHAMPIONSHIP', f2, WHITE, track)
+    tracked(d, (x0, y2 + lh), 'WRESTLING', f2, GOLD, track)
+    return im.resize((w, h), Image.LANCZOS).convert('RGB')
+# --- website logo files (transparent) ---
+fit(logo, (900, 9999)).save(p('kcw-logo.png'), optimize=True)
+fit(logo, (360, 9999)).save(p('kcw-logo-sm.png'), optimize=True)
+# --- favicons: mascot face, square ---
+hb = head.resize((1024, 1024), Image.LANCZOS)
+fav = Image.new('RGBA', (1024, 1024), BLACK + (255,)); fav.alpha_composite(hb); fav = fav.convert('RGB')
+for s in (512, 180, 32): fav.resize((s, s), Image.LANCZOS).save(p(f'favicon-{s}.png'), optimize=True)
+fav.resize((48, 48), Image.LANCZOS).save(p('favicon.ico'), sizes=[(16, 16), (32, 32), (48, 48)])
+# --- web app / iPhone icons (square, full bleed) ---
+square_icon(512).save(p('kcw-app-512.png'), optimize=True)
+square_icon(192).save(p('kcw-app-192.png'), optimize=True)
+square_icon(180).save(p('apple-touch-icon.png'), optimize=True)
+square_icon(512, pad=.19).save(p('kcw-app-maskable-512.png'), optimize=True)   # logo inside the maskable safe zone
+# --- TV banners ---
+tv_banner(640, 360).save(p('kcw-tv-banner.png'), optimize=True)
+tv_banner(320, 180).save(p('banner.png'), optimize=True)                   # Android res/drawable-xhdpi
+# --- Android launcher ---
+square_icon(192, pad=.06, rounded=True).save(p('ic_launcher.png'), optimize=True)
+glow_bg(432, 432).save(p('ic_launcher_background.png'), optimize=True)
+fg = Image.new('RGBA', (432, 432), (0, 0, 0, 0)); e = fit(emblem, (272, 272))
+fg.alpha_composite(e, ((432 - e.width) // 2, (432 - e.height) // 2)); fg.save(p('ic_launcher_foreground.png'), optimize=True)
+sp = Image.new('RGBA', (360, 360), (0, 0, 0, 0)); e = fit(logo, (340, 340))
+sp.alpha_composite(e, ((360 - e.width) // 2, (360 - e.height) // 2)); sp.save(p('splash_logo.png'), optimize=True)
+print('done')

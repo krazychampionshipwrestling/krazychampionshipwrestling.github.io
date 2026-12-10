@@ -30,11 +30,13 @@ an installed app signed with a different key. For a new release, bump `android:v
 in `app/src/main/AndroidManifest.xml` and `BuildConfigLite.VERSION`.
 
 Icons: `res/mipmap-*` (adaptive launcher icon), `res/drawable-xhdpi/banner.png` (TV banner),
-website/iPhone icons in `/assets/img/app/`. All made from the official KCW logo.
+website/iPhone icons in `/assets/img/app/`. All made from the HD official KCW logo
+(`tools/make-icons.py path/to/kcw-logo-hd-transparent.png OUTDIR`). Never use the old business-card photo of the logo.
 
 ### Where the PNGs live
 
 GitHub Pages here gets binary files through the base64 `_payload/` chunks (see `.github/workflows/deploy-pages.yml`),
 so the APK and every PNG used by this project (including `app/src/main/res/**.png`) are inside `_payload/assets.tar.b64.au`/`.av`.
+v1.0.1 (HD logo icons) and the HD site logo, favicons and og-image are in `_payload/assets.tar.b64.aw`–`.ba`, which unpack last and replace the older copies.
 To rebuild from a clean checkout, first unpack them: `cat _payload/assets.tar.b64.* | base64 -d | tar --ignore-zeros -xf -`.
 `tools/make-icons.py` regenerates the icons from the official logo.
