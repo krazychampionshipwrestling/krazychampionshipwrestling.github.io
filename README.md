@@ -56,7 +56,7 @@ Open `data/site.js`:
 - `events`: upcoming shows (date format `2026-12-06T19:00:00-05:00`). Weekly Sundays are filled in automatically after the last listed show.
 - `pastEvents`, `featured` (official YouTube uploads), `sponsors`, `merchUrl`.
 - `socials`: official YouTube, TikTok, Instagram, Facebook and Threads links.
-- `email`: the contact address shown on KCW's Facebook page (`KrazyCampionshipWrestling@gmail.com`).
+- `email`: the official KCW contact and merch address (`krazycwrestling@gmail.com`).
 
 ## Upload / host (free options)
 - **Netlify Drop:** go to https://app.netlify.com/drop and drag this whole folder onto the page. You get a live link right away, and you can add your own domain later in Netlify settings.
