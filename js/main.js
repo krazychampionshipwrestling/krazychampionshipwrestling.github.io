@@ -7,9 +7,14 @@
   const ytUrl = id => `https://www.youtube.com/watch?v=${id}`;
 
   function merchMailto(name, title) {
-    const subject = `Merch order: ${title || (name + " concept tee")}`;
-    const body = `Hi KCW,\n\nI'd like to order the ${title || (name + " concept tee")}.\n\nSize:\nQuantity:\n\nThanks!`;
-    return `mailto:${S.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    const addr = S.merchEmail || S.email;
+    const subject = `KCW Merch Inquiry: ${name} Concept Tee`;
+    const body = `Hi KCW,\n\nI'm interested in the ${title || (name + " concept tee")}.\n\nSize:\nQuantity:\n\nThanks!`;
+    return `mailto:${addr}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  }
+  function storeBtn(w) {
+    const st = w.merch && w.merch.store;
+    return st ? `<a class="btn" href="${esc(st.url)}" target="_blank" rel="noopener">Shop ${esc(w.name)}${/s$/i.test(w.name) ? "\u2019" : "\u2019s"} Store <span aria-hidden="true">\u2197</span></a>` : "";
   }
   const money = n => "$" + Number(n).toFixed(2);
   function shopCard(w, p) {
@@ -38,8 +43,9 @@
       return `<a class="card merch-card" href="${m.url}" target="_blank" rel="noopener">${photoHTML({ photo: m.image || w.photo, name: w.name })}<div class="body"><div class="nick">Official merch</div><h3>${esc(w.name)}</h3><div class="meta"><span class="tag kcw">${esc(m.label || "Shop")}</span><span>↗ Store</span></div></div></a>`;
     }
     if (m.type === "concept") {
-      const from = m.kind === "tron" ? "Printed from the official KCW Tron logo and photo." : (m.kind === "intro-card" ? "Printed from the official KCW intro logo and photo." : "");
-      return `<article class="card merch-card"><div class="photo"><img src="${m.image}" alt="${esc((m.title || (w.name + " concept tee")) + ": KCW concept tee mockup")}" loading="lazy"></div><div class="body"><div class="nick">Concept design</div><h3>${esc(w.name)}</h3><p class="muted" style="margin:6px 0 10px;font-size:.85rem">${esc(m.title || (w.name + " concept tee"))}. ${from} Not sold in the official store — order by email.</p><div class="actions" style="margin-top:4px"><a class="btn" href="${merchMailto(w.name, m.title)}">Order by email</a><a class="btn ghost" href="${wHref(w.slug)}">Bio</a></div></div></article>`;
+      const from = m.kind === "tron" ? "Printed from the official KCW Tron logo and photo." : (m.kind === "intro-card" ? "Built from the photo in the official KCW intro graphic, with the name in gold type." : (m.kind === "match-card" ? "Built from the photo in the official KCW match graphic, with the name in gold type." : ""));
+      const stNote = m.store ? ` ${esc(w.name)} also has an official store, linked below.` : "";
+      return `<article class="card merch-card"><div class="photo"><img src="${m.image}" alt="${esc((m.title || (w.name + " concept tee")) + ": KCW concept tee mockup")}" loading="lazy"></div><div class="body"><div class="nick">Concept design</div><h3>${esc(w.name)}</h3><p class="muted" style="margin:6px 0 10px;font-size:.85rem">${esc(m.title || (w.name + " concept tee"))}. ${from} Not sold in the official KCW store — order by email.${stNote}</p><div class="actions" style="margin-top:4px">${storeBtn(w)}<a class="btn${m.store ? " ghost" : ""}" href="${merchMailto(w.name, m.title)}">Order by email</a><a class="btn ghost" href="${wHref(w.slug)}">Bio</a></div></div></article>`;
     }
     return "";
   }
@@ -337,9 +343,10 @@
         ${w.merch && w.merch.type === "concept" ? `<section class="block" style="padding-top:10px"><div class="section-head"><h2>Concept <span class="gold">Merch</span></h2><span class="muted">Concept design</span></div>
           <div class="two merch-bio"><div class="photo"><img src="${w.merch.image}" alt="${esc((w.merch.title || (w.name + " concept tee")) + ": KCW concept tee mockup")}">${w.merch.design ? `<img class="merch-flat" src="${w.merch.design}" alt="${esc(w.name)} official KCW graphic printed on the concept tee">` : ""}</div>
           <div class="panel"><div class="eyebrow">Concept design</div><h3 style="margin:.2em 0 .4em">${esc(w.merch.title || (w.name + " concept tee"))}</h3>
-          <p>${w.merch.kind === "tron" ? `This concept tee uses the official name logo and photo from ${esc(w.name)}'s KCW Tron video.` : w.merch.kind === "intro-card" ? `This concept tee uses the official name logo and photo from ${esc(w.name)}'s official KCW intro graphic. No YouTube Tron video has been posted for this roster member.` : `This is a concept tee for ${esc(w.name)}.` } It is a concept design — it is not listed in the official store. Email KCW with your size and quantity to order.</p>
+          <p>${w.merch.kind === "tron" ? `This concept tee uses the official name logo and photo from ${esc(w.name)}'s KCW Tron video.` : w.merch.kind === "intro-card" ? `This concept tee uses the photo from ${esc(w.name)}'s official KCW intro graphic, with the name in gold type. No YouTube Tron video has been posted for this roster member.` : w.merch.kind === "match-card" ? `This concept tee uses the photo from ${esc(w.name)}'s official KCW match graphic for Sunday Night SWARM Episode 2, with the name in gold type.` : `This is a concept tee for ${esc(w.name)}.` } It is a concept design — it is not listed in the official store. Email KCW with your size and quantity to order.</p>
+          ${w.merch.store ? `<p>${esc(w.name)} also has an official store: <a href="${esc(w.merch.store.url)}" target="_blank" rel="noopener">${esc(w.merch.store.label)}</a>. ${esc(w.merch.store.source)}.</p>` : ""}
           ${w.merch.source ? `<p class="muted" style="font-size:.8rem">Source: ${esc(w.merch.source)}</p>` : ""}
-          <p class="actions"><a class="btn" href="${merchMailto(w.name, w.merch.title)}">Order by email</a> <a class="btn ghost" href="merch.html">All merch</a></p>
+          <p class="actions">${storeBtn(w)} <a class="btn${w.merch.store ? " ghost" : ""}" href="${merchMailto(w.name, w.merch.title)}">Order by email</a> <a class="btn ghost" href="merch.html">All merch</a></p>
           </div></div></section>` : ""}
         <section class="block" style="padding-top:10px"><div class="section-head"><h2>Match <span class="gold">History</span></h2><span class="muted">${(w.matches || []).length} video${(w.matches || []).length === 1 ? "" : "s"}</span></div>
           ${kcwM.length ? `<h3 style="color:var(--gold)">In KCW</h3><ul class="match-list">${kcwM.map(mItem).join("")}</ul>` : ""}
@@ -401,7 +408,7 @@
     merch() {
       const shopsW = R.filter(w => w.merch && w.merch.type === "shop");
       genAfter(".page-hero", `<h2>KCW merch and the <span class="gold">wrestlers behind it</span></h2>
-        <p>Official KCW gear ships from the <a href="${S.merchUrl}" target="_blank" rel="noopener">official KCW Spreadshop</a>. ${shopsW.map(w => { const lo = Math.min(...w.merch.products.map(x => x.price)); return `${rLink(w.slug, w.name)} has an official ${esc(w.merch.brand)} shop with ${w.merch.products.length} items from ${money(lo)}.`; }).join(" ")} Most other roster members have a concept tee on their profile. See the wrestlers in action on <a href="episodes.html">Sunday Night SWARM</a> (every Sunday at 7 PM ET, only on YouTube) and browse the full <a href="roster.html">KCW roster</a>.</p>`);
+        <p>Official KCW gear ships from the <a href="${S.merchUrl}" target="_blank" rel="noopener">official KCW Spreadshop</a>. ${shopsW.map(w => { const lo = Math.min(...w.merch.products.map(x => x.price)); return `${rLink(w.slug, w.name)} has an official ${esc(w.merch.brand)} shop with ${w.merch.products.length} items from ${money(lo)}.`; }).join(" ")} ${R.filter(w => w.merch && w.merch.store).map(w => `${rLink(w.slug, w.name)} also has an official store, linked on the concept tee card below.`).join(" ")} Every other roster member has a concept tee on their profile. To order a concept tee or ask about merch, email <a href="mailto:${esc(S.merchEmail || S.email)}">${esc(S.merchEmail || S.email)}</a>. See the wrestlers in action on <a href="episodes.html">Sunday Night SWARM</a> (every Sunday at 7 PM ET, only on YouTube) and browse the full <a href="roster.html">KCW roster</a>.</p>`);
       const box = $("#official-merch");
       if (box) {
         const img = S.merchImage ? `<img src="${S.merchImage}" alt="Official Krazy Championship Wrestling merch from the KCW Spreadshop">` : "";

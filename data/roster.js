@@ -83,7 +83,7 @@ window.KCW_ROSTER = [
       { type: "youtube", url: "https://www.youtube.com/@egotv-presents" },
       { type: "website", url: "https://www.verte840.com" }
     ],
-    merch: { type: "concept", image: "assets/merch/vertabreaker-tee.jpg", design: "assets/merch/vertabreaker-design.jpg", title: "Vertabreaker Tron concept tee", kind: "tron", source: "Official KCW Tron title card (YouTube: Vertabreaker KCW Tron)" },
+    merch: { type: "concept", image: "assets/merch/vertabreaker-tee.jpg", design: "assets/merch/vertabreaker-design.jpg", title: "Vertabreaker Tron concept tee", kind: "tron", store: { label: "Cottonmouth Club eShop", url: "https://cottonmouth-club.myspreadshop.com/", source: "Linked from the eShop announcement on his official site, verte840.com" }, source: "Official KCW Tron title card (YouTube: Vertabreaker KCW Tron)" },
     intro: { youtube: "gcMrXoAlM04", tiktok: KCW_TT + "7690353191942196511" },
     matches: [
       { title: "HOW DID HE LAND THAT?! (KCW short)", youtube: "C4KvY5hCB_0", promotion: "KCW", kcw: true },
@@ -404,7 +404,7 @@ window.KCW_ROSTER = [
     socials: [
       { type: "instagram", url: "https://www.instagram.com/lumenofprowrestling/" }
     ],
-    merch: { type: "concept", image: "assets/merch/lumen-tee.jpg", design: "assets/merch/lumen-design.jpg", title: "Lumen concept tee", kind: "intro-card", source: "Official KCW intro title card (TikTok: Introducing the KCW Roster — Lumen). No YouTube Tron upload found." },
+    merch: { type: "concept", image: "assets/merch/lumen-concept.webp", design: "assets/merch/lumen-design.jpg", title: "Lumen concept tee", kind: "intro-card", source: "Official KCW intro title card (TikTok: Introducing the KCW Roster — Lumen). No YouTube Tron upload found." },
     intro: { tiktok: KCW_TT + "7708953093622254878" },
     matches: [
       { title: "Lumen vs Cody Grange", youtube: "UN7MzYo-LWc", promotion: "KCW", kcw: true },
@@ -420,7 +420,7 @@ window.KCW_ROSTER = [
     bioSource: "KCW TikTok/Instagram 'Introducing the KCW Roster' (Oct 27, 2026)",
     stats: [ { label: "Accolades", value: "Triple Crown Champion", source: "KCW official bio" } ],
     socials: [],
-    merch: { type: "concept", image: "assets/merch/jason-chaos-tee.jpg", design: "assets/merch/jason-chaos-design.jpg", title: "Jason Chaos concept tee", kind: "intro-card", source: "Official KCW intro title card (TikTok: Introducing the KCW Roster — Jason Chaos). No YouTube Tron upload found." },
+    merch: { type: "concept", image: "assets/merch/jason-chaos-concept.webp", design: "assets/merch/jason-chaos-design.jpg", title: "Jason Chaos concept tee", kind: "intro-card", source: "Official KCW intro title card (TikTok: Introducing the KCW Roster — Jason Chaos). No YouTube Tron upload found." },
     intro: { tiktok: KCW_TT + "7701456278505278751" },
     matches: []
   },
@@ -431,7 +431,7 @@ window.KCW_ROSTER = [
     bioSource: "KCW TikTok/Instagram 'Introducing the KCW Roster' (Oct 22, 2026)",
     stats: [ { label: "Accolades", value: "Former Heavyweight Champion, Hall of Famer", source: "KCW official bio" } ],
     socials: [],
-    merch: { type: "concept", image: "assets/merch/ahmed-jordan-tee.jpg", design: "assets/merch/ahmed-jordan-design.jpg", title: "Ahmed Jordan concept tee", kind: "intro-card", source: "Official KCW intro title card (TikTok: Introducing the KCW Roster — Ahmed Jordan). No YouTube Tron upload found." },
+    merch: { type: "concept", image: "assets/merch/ahmed-jordan-concept.webp", design: "assets/merch/ahmed-jordan-design.jpg", title: "Ahmed Jordan concept tee", kind: "intro-card", source: "Official KCW intro title card (TikTok: Introducing the KCW Roster — Ahmed Jordan). No YouTube Tron upload found." },
     intro: { tiktok: KCW_TT + "7699610574841253151" },
     matches: [
       { title: "NQW Freakin Frenzy — Havoc vs Sheik Ahmed Jordan", youtube: "GjfRE63RnSE", promotion: "NQW", date: "Apr 26, 2026" },
@@ -447,7 +447,7 @@ window.KCW_ROSTER = [
     bio: "Unhinged is a polite way to describe Rob. He has been away for a stretch of time and now he is back. He has given Commissioner Lowe his promise that he will be on his \"best behavior\".",
     bioSource: "KCW TikTok/Instagram 'Introducing the KCW Roster' (Oct 22, 2026)",
     stats: [], socials: [],
-    merch: { type: "concept", image: "assets/merch/rob-roberts-tee.jpg", design: "assets/merch/rob-roberts-design.jpg", title: "Rob Roberts concept tee", kind: "intro-card", source: "Official KCW intro title card (TikTok: Introducing the KCW Roster — Rob Roberts). No YouTube Tron upload found." },
+    merch: { type: "concept", image: "assets/merch/rob-roberts-concept.webp", design: "assets/merch/rob-roberts-design.jpg", title: "Rob Roberts concept tee", kind: "intro-card", source: "Official KCW intro title card (TikTok: Introducing the KCW Roster — Rob Roberts). No YouTube Tron upload found." },
     intro: { tiktok: KCW_TT + "7699610030319865118" },
     matches: [
       { title: "NQW Trail To The Title Finals — Rob Roberts vs Brian Sire", youtube: "jOAIbtf0YlM", promotion: "NQW", date: "Aug 28, 2022" },
@@ -463,7 +463,7 @@ window.KCW_ROSTER = [
     bio: "Everyone needs to watch out or be choked out. Dom Paretti is a maniac, a loose cannon and nobody can predict what he is going to do. Hence \"The Pariah\" tag.",
     bioSource: "KCW TikTok/Instagram 'Introducing the KCW Roster' (Oct 21, 2026)",
     stats: [], socials: [],
-    merch: { type: "concept", image: "assets/merch/dom-paretti-tee.jpg", design: "assets/merch/dom-paretti-design.jpg", title: "Dom Paretti concept tee", kind: "intro-card", source: "Official KCW intro title card (TikTok: Introducing the KCW Roster — Dom Paretti). No YouTube Tron upload found." },
+    merch: { type: "concept", image: "assets/merch/dom-paretti-concept.webp", design: "assets/merch/dom-paretti-design.jpg", title: "Dom Paretti concept tee", kind: "intro-card", source: "Official KCW intro title card (TikTok: Introducing the KCW Roster — Dom Paretti). No YouTube Tron upload found." },
     intro: { tiktok: KCW_TT + "7699233981476228382" },
     matches: [
       { title: "Vertabreaker & Havok vs Dom Paretti & Jordyn Grange (TV Edit)", youtube: "JslPWMec9p4", promotion: "KCW", kcw: true },
@@ -480,7 +480,7 @@ window.KCW_ROSTER = [
     bio: "When you think of New England wrestling, few names immediately come to mind. Alfredo is on that Mount Rushmore of New England wrestling royalty. KCW is honored to have this local legend be a part of the colony.",
     bioSource: "KCW TikTok 'Introducing the KCW Roster' (Oct 19, 2026)",
     stats: [], socials: [], partners: ["wolverine"],
-    merch: { type: "concept", image: "assets/merch/alfredo-tee.jpg", design: "assets/merch/alfredo-design.jpg", title: "Alfredo concept tee", kind: "intro-card", source: "Official KCW intro title card (TikTok: Introducing the KCW Roster — Alfredo). No YouTube Tron upload found." },
+    merch: { type: "concept", image: "assets/merch/alfredo-concept.webp", design: "assets/merch/alfredo-design.jpg", title: "Alfredo concept tee", kind: "intro-card", source: "Official KCW intro title card (TikTok: Introducing the KCW Roster — Alfredo). No YouTube Tron upload found." },
     intro: { tiktok: KCW_TT + "7698529598920756511" },
     matches: [
       { title: "Danger Boy Alfredo & Wolverine vs Low Life & Sgt Stryker", youtube: "8xJG25ikYRo", promotion: "AWL" },
@@ -506,7 +506,7 @@ window.KCW_ROSTER = [
       { type: "facebook", url: "https://www.facebook.com/ChicagoBearHug" },
       { type: "x", url: "https://x.com/ChicagoBearHug" }
     ],
-    merch: { type: "concept", image: "assets/merch/steve-michaels-tee.jpg", design: "assets/merch/steve-michaels-design.jpg", title: "Steve Michaels concept tee", kind: "intro-card", source: "Official KCW intro title card (TikTok: Introducing the KCW Roster — Steve Michaels). No YouTube Tron upload found." },
+    merch: { type: "concept", image: "assets/merch/steve-michaels-concept.webp", design: "assets/merch/steve-michaels-design.jpg", title: "Steve Michaels concept tee", kind: "intro-card", store: { label: "Steve Michaels on Pro Wrestling Tees", url: "https://www.prowrestlingtees.com/wrestler-t-shirts/chicagobearhug.html", source: "His official merchandise page on Pro Wrestling Tees, which he lists in his X bio" }, source: "Official KCW intro title card (TikTok: Introducing the KCW Roster — Steve Michaels). No YouTube Tron upload found." },
     intro: { tiktok: KCW_TT + "7696081843883379998" },
     matches: [
       { title: "Steve Michaels vs Chris L.O.G.A.N. — BCW Heavyweight Championship", youtube: "F6AZ9D-Nii0", promotion: "BCW" },
@@ -522,7 +522,7 @@ window.KCW_ROSTER = [
     bioSource: "KCW Facebook reel 'Introducing the KCW Roster' (Nov 4, 2026)",
     stats: [ { label: "Role", value: "KCW Commissioner", source: "KCW socials" } ],
     socials: [],
-    merch: { type: "concept", image: "assets/merch/john-lowe-tee.jpg", design: "assets/merch/john-lowe-design.jpg", title: "John Lowe concept tee", kind: "intro-card", source: "Official KCW intro graphic (The Commissioner John Lowe — Get Ready for the Swarm). No YouTube Tron upload found." },
+    merch: { type: "concept", image: "assets/merch/john-lowe-concept.webp", design: "assets/merch/john-lowe-design.jpg", title: "John Lowe concept tee", kind: "intro-card", source: "Official KCW intro graphic (The Commissioner John Lowe — Get Ready for the Swarm). No YouTube Tron upload found." },
     intro: { youtube: "JSQBlBtw4SU", tiktok: KCW_TT + "7702264786632887582", facebook: "https://www.facebook.com/reel/1890208655478455/", label: "Get Ready for the Swarm!" },
     matches: [
       { title: "Happy Halloween from the Hive! Commissioner John Lowe's Halloween message", url: KCW_TT + "7702986834443259167", promotion: "KCW", date: "Oct 31, 2026", note: "TikTok", kcw: true }
@@ -559,7 +559,7 @@ window.KCW_ROSTER = [
       { label: "Hails from", value: "Mother Russia", source: "KCW official bio" }
     ],
     socials: [],
-    merch: { type: "concept", image: "assets/merch/zhukov-tee.jpg", design: "assets/roster/zhukov.jpg", title: "Zhukov concept tee", kind: "intro-card", source: "Official KCW intro title card (Facebook reel: Introducing the KCW Roster — Zhukov). No YouTube Tron upload found." },
+    merch: { type: "concept", image: "assets/merch/zhukov-concept.webp", design: "assets/roster/zhukov.jpg", title: "Zhukov concept tee", kind: "intro-card", source: "Official KCW intro title card (Facebook reel: Introducing the KCW Roster — Zhukov). No YouTube Tron upload found." },
     intro: { facebook: "https://www.facebook.com/reel/1016706571447138/" },
     matches: []
   },
@@ -573,7 +573,7 @@ window.KCW_ROSTER = [
       { label: "Hails from", value: "South of the border", source: "KCW official bio" }
     ],
     socials: [],
-    merch: { type: "concept", image: "assets/merch/dos-locos-tee.jpg", design: "assets/roster/dos-locos.jpg", title: "Dos Locos concept tee", kind: "intro-card", source: "Official KCW intro title card (Facebook reel: Introducing the KCW Roster — Dos Locos). No YouTube Tron upload found." },
+    merch: { type: "concept", image: "assets/merch/dos-locos-concept.webp", design: "assets/roster/dos-locos.jpg", title: "Dos Locos concept tee", kind: "intro-card", source: "Official KCW intro title card (Facebook reel: Introducing the KCW Roster — Dos Locos). No YouTube Tron upload found." },
     intro: { facebook: "https://www.facebook.com/reel/940854838888124/" },
     matches: []
   },
@@ -586,7 +586,7 @@ window.KCW_ROSTER = [
       { label: "Family", value: "Son-in-law of the original Mr. X", source: "KCW official bio" }
     ],
     socials: [],
-    merch: { type: "concept", image: "assets/merch/mr-x-jr-tee.jpg", design: "assets/roster/mr-x-jr.jpg", title: "Mr. X Jr. concept tee", kind: "intro-card", source: "Official KCW intro title card (Facebook reel: Introducing the KCW Roster — Mr. X Jr.). No YouTube Tron upload found." },
+    merch: { type: "concept", image: "assets/merch/mr-x-jr-concept.webp", design: "assets/roster/mr-x-jr.jpg", title: "Mr. X Jr. concept tee", kind: "intro-card", source: "Official KCW intro title card (Facebook reel: Introducing the KCW Roster — Mr. X Jr.). No YouTube Tron upload found." },
     intro: { facebook: "https://www.facebook.com/reel/1177445448545138/" },
     matches: [
       { title: "6-Man Tag: Mr. X Jr, Sgt. Stryker & Blaze Brown vs Low Life, Havoc & Sycho Nix", youtube: "ndtL9BYwaPM", promotion: "Indie" }
@@ -599,7 +599,7 @@ window.KCW_ROSTER = [
     bioSource: "KCW Facebook reel 'Introducing the KCW Roster' (Nov 16, 2026)",
     stats: [],
     socials: [],
-    merch: { type: "concept", image: "assets/merch/mr-pickles-tee.jpg", design: "assets/roster/mr-pickles.jpg", title: "Mr. Pickles concept tee", kind: "intro-card", source: "Official KCW intro title card (Facebook reel: Introducing the KCW Roster — Mr. Pickles). No YouTube Tron upload found." },
+    merch: { type: "concept", image: "assets/merch/mr-pickles-concept.webp", design: "assets/roster/mr-pickles.jpg", title: "Mr. Pickles concept tee", kind: "intro-card", source: "Official KCW intro title card (Facebook reel: Introducing the KCW Roster — Mr. Pickles). No YouTube Tron upload found." },
     intro: { facebook: "https://www.facebook.com/reel/2079226496070900/" },
     matches: []
   },
@@ -610,7 +610,7 @@ window.KCW_ROSTER = [
     bioSource: "KCW Facebook reel 'Introducing the KCW Roster' (Nov 10, 2026)",
     stats: [],
     socials: [],
-    merch: { type: "concept", image: "assets/merch/fly-guy-tee.jpg", design: "assets/roster/fly-guy.jpg", title: "Fly Guy concept tee", kind: "intro-card", source: "Official KCW intro title card (Facebook reel: Introducing the KCW Roster — Fly Guy). No YouTube Tron upload found." },
+    merch: { type: "concept", image: "assets/merch/fly-guy-concept.webp", design: "assets/roster/fly-guy.jpg", title: "Fly Guy concept tee", kind: "intro-card", source: "Official KCW intro title card (Facebook reel: Introducing the KCW Roster — Fly Guy). No YouTube Tron upload found." },
     intro: { facebook: "https://www.facebook.com/reel/1369513178422964/" },
     matches: [
       { title: "Vertabreaker vs The Fly Guy (TV Edit)", youtube: "WWOweQHSyGg", promotion: "KCW", kcw: true }
@@ -625,7 +625,7 @@ window.KCW_ROSTER = [
       { label: "Role", value: "KCW Commissioner", source: "KCW official intro graphic" }
     ],
     socials: [],
-    merch: { type: "concept", image: "assets/merch/barry-ace-tee.jpg", design: "assets/roster/barry-ace.jpg", title: "Barry Ace concept tee", kind: "intro-card", source: "Official KCW intro title card (Facebook reel: Introducing the KCW Roster — Barry Ace). No YouTube Tron upload found." },
+    merch: { type: "concept", image: "assets/merch/barry-ace-concept.webp", design: "assets/roster/barry-ace.jpg", title: "Barry Ace concept tee", kind: "intro-card", source: "Official KCW intro title card (Facebook reel: Introducing the KCW Roster — Barry Ace). No YouTube Tron upload found." },
     intro: { facebook: "https://www.facebook.com/reel/1180952050951426/" },
     matches: []
   },
@@ -638,7 +638,7 @@ window.KCW_ROSTER = [
       { label: "Role", value: "Referee", source: "KCW official bio" }
     ],
     socials: [],
-    merch: { type: "concept", image: "assets/merch/big-daddy-bobby-tee.jpg", design: "assets/roster/big-daddy-bobby.jpg", title: "Big Daddy Bobby concept tee", kind: "intro-card", source: "Official KCW intro title card (Facebook reel: Introducing the KCW Roster — Big Daddy Bobby). No YouTube Tron upload found." },
+    merch: { type: "concept", image: "assets/merch/big-daddy-bobby-concept.webp", design: "assets/roster/big-daddy-bobby.jpg", title: "Big Daddy Bobby concept tee", kind: "intro-card", source: "Official KCW intro title card (Facebook reel: Introducing the KCW Roster — Big Daddy Bobby). No YouTube Tron upload found." },
     intro: { facebook: "https://www.facebook.com/reel/1858777588474444/" },
     matches: []
   },
@@ -649,7 +649,7 @@ window.KCW_ROSTER = [
     bioSource: "KCW Facebook reel 'Introducing the KCW Roster' (Nov 13, 2026)",
     stats: [],
     socials: [],
-    merch: { type: "concept", image: "assets/merch/one-man-riot-tee.jpg", design: "assets/roster/one-man-riot.jpg", title: "The One Man Riot concept tee", kind: "intro-card", source: "Official KCW intro title card (Facebook reel: Introducing the KCW Roster — The One Man Riot). No YouTube Tron upload found." },
+    merch: { type: "concept", image: "assets/merch/one-man-riot-concept.webp", design: "assets/roster/one-man-riot.jpg", title: "The One Man Riot concept tee", kind: "intro-card", source: "Official KCW intro title card (Facebook reel: Introducing the KCW Roster — The One Man Riot). No YouTube Tron upload found." },
     intro: { facebook: "https://www.facebook.com/reel/1156295647258858/" },
     matches: []
   },
@@ -662,7 +662,7 @@ window.KCW_ROSTER = [
       { label: "Currently at", value: "The Oxmall Ranch", source: "KCW official bio" }
     ],
     socials: [],
-    merch: { type: "concept", image: "assets/merch/cowboy-willy-tee.jpg", design: "assets/roster/cowboy-willy.jpg", title: "Cowboy Willy concept tee", kind: "intro-card", source: "Official KCW intro title card (Facebook reel: Introducing the KCW Roster — Cowboy Willy). No YouTube Tron upload found." },
+    merch: { type: "concept", image: "assets/merch/cowboy-willy-concept.webp", design: "assets/roster/cowboy-willy.jpg", title: "Cowboy Willy concept tee", kind: "intro-card", source: "Official KCW intro title card (Facebook reel: Introducing the KCW Roster — Cowboy Willy). No YouTube Tron upload found." },
     intro: { facebook: "https://www.facebook.com/reel/1600271901854115/" },
     matches: []
   },
@@ -673,7 +673,7 @@ window.KCW_ROSTER = [
     bioSource: "KCW Facebook reel 'Introducing the KCW Roster' (Nov 17, 2026)",
     stats: [],
     socials: [],
-    merch: { type: "concept", image: "assets/merch/kevin-karizma-tee.jpg", design: "assets/roster/kevin-karizma.jpg", title: "Kevin Karizma concept tee", kind: "intro-card", source: "Official KCW intro title card (Facebook reel: Introducing the KCW Roster — Kevin Karizma). No YouTube Tron upload found." },
+    merch: { type: "concept", image: "assets/merch/kevin-karizma-concept.webp", design: "assets/roster/kevin-karizma.jpg", title: "Kevin Karizma concept tee", kind: "intro-card", source: "Official KCW intro title card (Facebook reel: Introducing the KCW Roster — Kevin Karizma). No YouTube Tron upload found." },
     intro: { facebook: "https://www.facebook.com/reel/1655279466400198/" },
     matches: [
       { title: "PrimalMania — Vertabreaker vs Tiger Khan vs Kevin Karizma vs PR Kid", youtube: "QKxCE1Jn5bA", promotion: "PCW", date: "Dec 1, 2001" }
@@ -689,7 +689,7 @@ window.KCW_ROSTER = [
       { label: "Tag team", value: "The Locals (with Dangerboy Alfredo)", source: "KCW official bio" }
     ],
     socials: [], partners: ["alfredo"],
-    merch: { type: "concept", image: "assets/merch/wolverine-tee.jpg", design: "assets/roster/wolverine.jpg", title: "Wolverine concept tee", kind: "intro-card", source: "Official KCW intro title card (Facebook reel: Introducing the KCW Roster — Wolverine). No YouTube Tron upload found." },
+    merch: { type: "concept", image: "assets/merch/wolverine-concept.webp", design: "assets/roster/wolverine.jpg", title: "Wolverine concept tee", kind: "intro-card", source: "Official KCW intro title card (Facebook reel: Introducing the KCW Roster — Wolverine). No YouTube Tron upload found." },
     intro: { facebook: "https://www.facebook.com/reel/1238680405208862/" },
     matches: [
       { title: "Danger Boy Alfredo & Wolverine vs Low Life & Sgt Stryker", youtube: "8xJG25ikYRo", promotion: "AWL" },
@@ -705,7 +705,7 @@ window.KCW_ROSTER = [
       { label: "Experience", value: "Almost 30 years", source: "KCW official bio" }
     ],
     socials: [],
-    merch: { type: "concept", image: "assets/merch/dante-tee.jpg", design: "assets/roster/dante.jpg", title: "Dante concept tee", kind: "intro-card", source: "Official KCW intro title card (Facebook reel: Introducing the KCW Roster — Dante). No YouTube Tron upload found." },
+    merch: { type: "concept", image: "assets/merch/dante-concept.webp", design: "assets/roster/dante.jpg", title: "Dante concept tee", kind: "intro-card", source: "Official KCW intro title card (Facebook reel: Introducing the KCW Roster — Dante). No YouTube Tron upload found." },
     intro: { facebook: "https://www.facebook.com/reel/994732596565414/" },
     matches: [
       { title: "RWA Consequences of Greatness — Wolverine & \"Danger Boy\" Alfredo vs Dante & \"Iceberg\" Sonny D", youtube: "BXcmfvRd3Ek", promotion: "RWA" }
@@ -718,7 +718,7 @@ window.KCW_ROSTER = [
     bioSource: "KCW Facebook reel 'Introducing the KCW Roster' (Nov 19, 2026)",
     stats: [],
     socials: [],
-    merch: { type: "concept", image: "assets/merch/the-ninja-tee.jpg", design: "assets/roster/the-ninja.jpg", title: "The Ninja concept tee", kind: "intro-card", source: "Official KCW intro title card (Facebook reel: Introducing the KCW Roster — The Ninja). No YouTube Tron upload found." },
+    merch: { type: "concept", image: "assets/merch/the-ninja-concept.webp", design: "assets/roster/the-ninja.jpg", title: "The Ninja concept tee", kind: "intro-card", source: "Official KCW intro title card (Facebook reel: Introducing the KCW Roster — The Ninja). No YouTube Tron upload found." },
     intro: { facebook: "https://www.facebook.com/reel/1536065758369839/" },
     matches: [
       { title: "The Ninja vs Mighty Mac — Nathanael's Birthday Bash", youtube: "JFwgt6p2eWw", promotion: "Indie", date: "May 25, 2025" },
@@ -732,7 +732,7 @@ window.KCW_ROSTER = [
     bioSource: "KCW Facebook reel 'Introducing the KCW Roster' (Nov 25, 2026)",
     stats: [],
     socials: [],
-    merch: { type: "concept", image: "assets/merch/steve-savage-tee.jpg", design: "assets/roster/steve-savage.jpg", title: "Steve Savage concept tee", kind: "intro-card", source: "Official KCW intro title card (Facebook reel: Introducing the KCW Roster — Steve Savage). No YouTube Tron upload found." },
+    merch: { type: "concept", image: "assets/merch/steve-savage-concept.webp", design: "assets/roster/steve-savage.jpg", title: "Steve Savage concept tee", kind: "intro-card", source: "Official KCW intro title card (Facebook reel: Introducing the KCW Roster — Steve Savage). No YouTube Tron upload found." },
     intro: { facebook: "https://www.facebook.com/reel/1499342508754374/" },
     matches: []
   },
@@ -749,6 +749,7 @@ window.KCW_ROSTER = [
       { label: "KCW result", value: "Lost to Kainan Bek by pinfall", source: "KCW Sunday Night SWARM Episode 2" }
     ],
     socials: [],
+    merch: { type: "concept", image: "assets/merch/lightning-23-concept.webp", design: "assets/roster/lightning-23.jpg", title: "Lightning 23 concept tee", kind: "match-card", source: "Official KCW match graphic (Kainan Bek vs Lightning 23, Sunday Night SWARM Episode 2)" },
     matches: [
       { title: "\"BULLDOZER!\" \u2014 Kainan Bek hits a giant splash in the corner on Lightning 23", url: "https://www.facebook.com/61593201761055/videos/2357556348356763/", facebook: true, thumb: "assets/video/fb-bulldozer-kainan-bek.jpg", promotion: "KCW", date: "Dec 7, 2026", kcw: true },
       { title: "Kainan Bek vs Lightning 23", youtube: "h6BiPCc40-c", promotion: "KCW", kcw: true },

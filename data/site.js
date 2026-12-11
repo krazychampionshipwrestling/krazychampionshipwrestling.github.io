@@ -10,6 +10,7 @@ window.KCW_SITE = {
   instagramBio: "Official Instagram of KCW · Krazy Championship Wrestling · Our roster and fans are one colony. Together, we are The Hive. Feel the sting!",
   facebookIntro: "Welcome to Krazy Championship Wrestling—where the roster and the fans are one family. Together, we are the Hive! Follow for events, matches and KCW action. One Team. One Colony. Total Domination!",
   email: "KrazyCampionshipWrestling@gmail.com",
+  merchEmail: "krazycwrestling@gmail.com",
   region: "New England",
   merchUrl: "https://krazy-championship-wrestling.myspreadshop.com",
   merchName: "Official KCW Spreadshop",
