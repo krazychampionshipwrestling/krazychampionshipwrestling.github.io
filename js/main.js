@@ -163,7 +163,7 @@
     return `<div>${ytFacade(v.youtube, v.title, v.kind === "Short", v.thumb)}<div class="vcap"><b>${esc(v.title)}</b><small>${esc(v.sub || v.kind || "")} · <a href="${ytUrl(v.youtube)}" target="_blank" rel="noopener">Watch on YouTube</a></small></div></div>`;
   }
   function fmtDate(iso) { const d = new Date(iso); return { m: d.toLocaleString("en-US", { month: "short", timeZone: "America/New_York" }).toUpperCase(), d: d.toLocaleString("en-US", { day: "numeric", timeZone: "America/New_York" }), w: d.toLocaleString("en-US", { weekday: "long", timeZone: "America/New_York" }), t: d.toLocaleString("en-US", { hour: "numeric", minute: "2-digit", timeZone: "America/New_York" }) + " ET" }; }
-  const YT_CHANNEL = "https://www.youtube.com/@krazychampionshipwrestling";
+  const YT_CHANNEL = "https://www.youtube.com/@KRAZYCHAMPIONSHIPWRESTLING";
   const YT_SUBSCRIBE = YT_CHANNEL + "?sub_confirmation=1";
   const SITE_URL = "https://krazychampionshipwrestling.github.io/";
   function scheduleBadge(extra) {

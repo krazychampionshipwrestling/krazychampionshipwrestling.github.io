@@ -19,12 +19,12 @@ window.KCW_SITE = {
 
 
   socials: [
-    { type: "youtube",   label: "YouTube",   handle: "@krazychampionshipwrestling", url: "https://www.youtube.com/@krazychampionshipwrestling" },
+    { type: "youtube",   label: "YouTube",   handle: "@krazychampionshipwrestling", url: "https://www.youtube.com/@KRAZYCHAMPIONSHIPWRESTLING" },
     { type: "tiktok",    label: "TikTok",    handle: "@krazycwrestling",            url: "https://www.tiktok.com/@krazycwrestling" },
     { type: "instagram", label: "Instagram", handle: "@krazychampionshipwrestling", url: "https://www.instagram.com/krazychampionshipwrestling/" },
     { type: "facebook",  label: "Facebook",  handle: "Krazy Championship Wrestling", url: "https://www.facebook.com/p/Krazy-Championship-Wrestling-61593201761055/" },
     { type: "x",         label: "X",         handle: "@KrazyCWrestling",            url: "https://x.com/KrazyCWrestling" },
-    { type: "threads",   label: "Threads",   handle: "@krazychampionshipwrestling", url: "https://www.threads.net/@krazychampionshipwrestling" }
+    { type: "threads",   label: "Threads",   handle: "@krazychampionshipwrestling", url: "https://www.threads.com/@krazychampionshipwrestling" }
   ],
 
   /* Shows. Dates use ISO format with Eastern Time offset (-05:00 in winter). */
