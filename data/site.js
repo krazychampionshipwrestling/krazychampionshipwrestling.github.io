@@ -29,10 +29,10 @@ window.KCW_SITE = {
 
   /* Shows. Dates use ISO format with Eastern Time offset (-05:00 in winter). */
   events: [],
-  weekly: { title: "Sunday Night Swarm", day: 0, time: "7:00 PM ET", note: "New episode every Sunday at 7 PM ET, exclusively on YouTube." },
+  weekly: { title: "Sunday Night SWARM", day: 0, time: "7:00 PM ET", note: "New episode every Sunday at 7 PM ET, exclusively on YouTube." },
   pastEvents: [
-    { title: "KCW Sunday Night Swarm — Episode 2: The Swarm Continues!", date: "2026-12-06", note: "KCW returns with Episode 2 of Sunday Night Swarm as the journey continues inside the Hive.", youtube: "XlepjlHEW00" },
-    { title: "KCW Sunday Night Swarm — Episode 1: Enter the Hive!", date: "2026-11-27", note: "Series premiere. Meet the competitors stepping into the spotlight as KCW begins its journey inside the squared circle.", youtube: "ZvF_7K061oA" },
+    { title: "KCW Sunday Night SWARM — Episode 2: The Swarm Continues!", date: "2026-12-06", note: "KCW returns with Episode 2 of Sunday Night SWARM as the journey continues inside the Hive.", youtube: "XlepjlHEW00" },
+    { title: "KCW Sunday Night SWARM — Episode 1: Enter the Hive!", date: "2026-11-27", note: "Series premiere. Meet the competitors stepping into the spotlight as KCW begins its journey inside the squared circle.", youtube: "ZvF_7K061oA" },
     { title: "KCW event (10/18/2026)", date: "2026-10-18", note: "The Primal Mafia vs Jordyn Grange & Chris Black", youtube: "j1RJGqU-XBg" }
   ],
 
@@ -55,7 +55,7 @@ window.KCW_SITE = {
   tiktokHighlights: [
     { url: "https://www.tiktok.com/@krazycwrestling/video/7713785065183972639", title: "Watch out for the Tripwire! Sgt. Stryker vs Bajan Ras Chris Black", img: "https://i.ytimg.com/vi/KT9KGbNmlcU/hq2.jpg" },
     { url: "https://www.tiktok.com/@krazycwrestling/video/7713688999117786398", title: "Vertabreaker vs The Fly Guy — that finish", img: "https://i.ytimg.com/vi/WWOweQHSyGg/hqdefault.jpg" },
-    { url: "https://www.tiktok.com/@krazycwrestling/video/7704129530713181470", title: "The Swarm is Coming! — Sunday Night Swarm teaser", img: "assets/img/sunday-night-swarm.jpg" },
+    { url: "https://www.tiktok.com/@krazycwrestling/video/7704129530713181470", title: "The Swarm is Coming! — Sunday Night SWARM teaser", img: "assets/img/sunday-night-swarm.jpg" },
     { url: "https://www.tiktok.com/@krazycwrestling/video/7702986834443259167", title: "Happy Halloween from the Hive! Commissioner John Lowe's Halloween message", img: "assets/roster/john-lowe.jpg" }
   ],
 
@@ -66,7 +66,7 @@ window.KCW_SITE = {
   ]
 };
 
-/* Sunday Night Swarm schedule: every Sunday at 7:00 PM Eastern (America/New_York),
+/* Sunday Night SWARM schedule: every Sunday at 7:00 PM Eastern (America/New_York),
    exclusively on the KCW YouTube channel. All math is done in Eastern Time, so the
    result is the same whatever timezone the visitor's device is set to. */
 window.KCW_SCHEDULE = (function () {
