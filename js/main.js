@@ -26,7 +26,7 @@
         <h2>${o.compact ? esc(w.name) : "Official"} <span class="gold">${o.compact ? "Official Merch" : esc(w.name) + " Merch"}</span></h2>
         <p>${esc(m.blurb || "")}</p>
         <p class="shop-meta"><b>${m.products.length}</b> items &middot; from <b>${money(lo)}</b> &middot; tees, hoodies, kids, mug &amp; cap</p>
-        <p class="actions"><a class="btn shop-cta" href="${esc(m.shopUrl)}" target="_blank" rel="noopener">Shop ${esc(w.name)} Merch <span aria-hidden="true">&rarr;</span></a>${o.compact ? `<a class="btn ghost" href="wrestler.html?w=${esc(w.slug)}">${esc(w.name)} bio</a>` : `<a class="btn ghost" href="merch.html">All KCW merch</a>`}</p></div>
+        <p class="actions"><a class="btn shop-cta" href="${esc(m.shopUrl)}" target="_blank" rel="noopener">Shop ${esc(w.name)} Merch <span aria-hidden="true">&rarr;</span></a>${o.compact ? `<a class="btn ghost" href="${wHref(w.slug)}">${esc(w.name)} bio</a>` : `<a class="btn ghost" href="merch.html">All KCW merch</a>`}</p></div>
         <div class="shop-hero-art" aria-hidden="true">${hero.map((p, i) => `<img class="art${i}" src="${esc(p.image)}" alt="" loading="lazy">`).join("")}</div></div>
       <div class="shop-grid">${m.products.map(p => shopCard(w, p)).join("")}</div>
       <p class="muted shop-note">Orders, sizing and shipping are handled by the shop. Prices as listed on the shop. Source: ${esc(m.source)}.</p></div>`;
@@ -39,7 +39,7 @@
     }
     if (m.type === "concept") {
       const from = m.kind === "tron" ? "Printed from the official KCW Tron logo and photo." : (m.kind === "intro-card" ? "Printed from the official KCW intro logo and photo." : "");
-      return `<article class="card merch-card"><div class="photo"><img src="${m.image}" alt="${esc((m.title || (w.name + " concept tee")) + ": KCW concept tee mockup")}" loading="lazy"></div><div class="body"><div class="nick">Concept design</div><h3>${esc(w.name)}</h3><p class="muted" style="margin:6px 0 10px;font-size:.85rem">${esc(m.title || (w.name + " concept tee"))}. ${from} Not sold in the official store — order by email.</p><div class="actions" style="margin-top:4px"><a class="btn" href="${merchMailto(w.name, m.title)}">Order by email</a><a class="btn ghost" href="wrestler.html?w=${w.slug}">Bio</a></div></div></article>`;
+      return `<article class="card merch-card"><div class="photo"><img src="${m.image}" alt="${esc((m.title || (w.name + " concept tee")) + ": KCW concept tee mockup")}" loading="lazy"></div><div class="body"><div class="nick">Concept design</div><h3>${esc(w.name)}</h3><p class="muted" style="margin:6px 0 10px;font-size:.85rem">${esc(m.title || (w.name + " concept tee"))}. ${from} Not sold in the official store — order by email.</p><div class="actions" style="margin-top:4px"><a class="btn" href="${merchMailto(w.name, m.title)}">Order by email</a><a class="btn ghost" href="${wHref(w.slug)}">Bio</a></div></div></article>`;
     }
     return "";
   }
@@ -61,7 +61,13 @@
   window.KCW_ICONS = ICONS;
 
   /* ---------- header / footer ---------- */
+  /* Pages are pre-rendered for search engines (scripts/prerender.js). Drop the pre-rendered header, footer and script-made
+     structured data so the live script rebuilds them (no duplicates). */
+  const stripPre = () => document.querySelectorAll("[data-prerendered]").forEach(el => el.remove());
+  stripPre(); document.addEventListener("DOMContentLoaded", stripPre); // the pre-rendered footer sits after this script, so remove it again once the page is parsed
   const page = document.body.dataset.page || "";
+  const wSlug = () => new URLSearchParams(location.search).get("w") || document.body.dataset.slug || "";
+  const wHref = slug => "roster/" + encodeURIComponent(slug) + ".html";
   const ROOT = document.body.dataset.root || ""; // "../" on pages in sub-folders (e.g. /app/)
   const NAV = [["home.html", "Home", "home"], ["roster.html", "Roster", "roster"], ["events.html", "Shows", "events"], ["videos.html", "Videos", "videos"], ["merch.html", "Merch", "merch"], ["about.html", "About", "about"], ["contact.html", "Follow / Contact", "contact"], ["app/", "Get the App", "app"]].map(([h, l, k]) => [ROOT + h, l, k]);
   const header = document.createElement("header");
@@ -94,7 +100,7 @@
   }
   function card(w) {
     const n = (w.matches || []).length;
-    return `<a class="card" href="wrestler.html?w=${encodeURIComponent(w.slug)}" data-cat="${esc(w.category)}" data-name="${esc((w.name + " " + w.nickname).toLowerCase())}">
+    return `<a class="card" href="${wHref(w.slug)}" data-cat="${esc(w.category)}" data-name="${esc((w.name + " " + w.nickname).toLowerCase())}">
       <div class="ph">${photoHTML(w)}</div>
       <div class="body"><div class="nick">${esc(w.nickname)}</div><h3>${esc(w.name)}</h3>
       <div class="meta"><span class="tag">${esc(w.category)}</span><span>${n ? n + " video" + (n > 1 ? "s" : "") : "View bio"} &rarr;</span></div></div></a>`;
@@ -159,7 +165,7 @@
   }
   function ytCta() {
     return `<div class="yt-cta"><div class="yt-cta-words">Like <i>·</i> Share <i>·</i> Subscribe</div>
-      <p class="muted">Help the Hive grow! Like and share every episode, and subscribe to the KCW YouTube channel so you never miss Sunday Night Swarm.</p>
+      <p class="muted">Help the Hive grow! Like and share every episode, and subscribe to the KCW YouTube channel so you never miss Sunday Night SWARM.</p>
       <div class="yt-cta-actions"><a class="btn" href="${YT_SUBSCRIBE}" target="_blank" rel="noopener">${ICONS.youtube}<span>Subscribe on YouTube</span></a><button class="btn ghost" type="button" data-share>Share KCW</button></div>
       <div class="share-msg" role="status" aria-live="polite"></div></div>`;
   }
@@ -169,7 +175,7 @@
         const msg = btn.closest(".yt-cta") && btn.closest(".yt-cta").querySelector(".share-msg");
         const say = t => { if (msg) { msg.textContent = t; clearTimeout(msg._t); msg._t = setTimeout(() => { msg.textContent = ""; }, 4000); } };
         if (navigator.share) {
-          try { await navigator.share({ title: "KCW · Krazy Championship Wrestling", text: "Sunday Night Swarm: every Sunday at 7 PM ET, exclusively on the KCW YouTube channel.", url: SITE_URL }); return; }
+          try { await navigator.share({ title: "KCW · Krazy Championship Wrestling", text: "Sunday Night SWARM: every Sunday at 7 PM ET, exclusively on the KCW YouTube channel.", url: SITE_URL }); return; }
           catch (e) { if (e && e.name === "AbortError") return; }
         }
         try { await navigator.clipboard.writeText(SITE_URL); say("Link copied! " + SITE_URL); }
@@ -183,7 +189,7 @@
   }
   /* Upcoming weekly shows: the next Sundays at 7:00 PM Eastern, computed in ET (see data/site.js). */
   function nextSundays(n) {
-    return window.KCW_SCHEDULE.nextSundays(n).map(ms => ({ title: "KCW Sunday Night Swarm", start: new Date(ms).toISOString(), where: "Streaming exclusively on YouTube", blurb: S.weekly.note, source: "KCW weekly schedule" }));
+    return window.KCW_SCHEDULE.nextSundays(n).map(ms => ({ title: "KCW Sunday Night SWARM", start: new Date(ms).toISOString(), where: "Streaming exclusively on YouTube", blurb: S.weekly.note, source: "KCW weekly schedule" }));
   }
   function upcoming() {
     const cutoff = Date.now() - window.KCW_SCHEDULE.liveMs;
@@ -234,7 +240,7 @@
       $("#q").addEventListener("input", apply);
     },
     wrestler() {
-      const slug = new URLSearchParams(location.search).get("w");
+      const slug = wSlug();
       const w = R.find(x => x.slug === slug);
       const root = $("#wrestler");
       if (!w) { root.innerHTML = `<div class="wrap" style="padding:80px 20px"><h1>Wrestler not found</h1><p><a class="btn" href="roster.html">Back to roster</a></p></div>`; return; }
@@ -251,7 +257,7 @@
         <div><div class="nick">${esc(w.nickname)}</div><h1>${esc(w.name)}</h1><span class="tag">${esc(w.category)}</span>
           ${w.bio ? `${esc(w.bio).split(/\n\n+/).map(p => `<p class="bio">${p}</p>`).join("")}<div class="bio-src">${esc(w.bioLabel || "Official bio")}: ${esc(w.bioSource)}</div>` : `<p style="margin:18px 0"><span class="coming">Bio coming soon</span></p>`}
           ${stats ? `<table class="stats">${stats}</table>` : ""}
-          ${partners.length ? `<p><span class="eyebrow">Aligned with</span><br>${partners.map(p => `<a href="wrestler.html?w=${p.slug}">${esc(p.name)}</a>`).join(" · ")}</p>` : ""}
+          ${partners.length ? `<p><span class="eyebrow">Aligned with</span><br>${partners.map(p => `<a href="${wHref(p.slug)}">${esc(p.name)}</a>`).join(" · ")}</p>` : ""}
           <div style="margin-top:16px"><div class="eyebrow" style="margin-bottom:8px">${ownSoc.length ? "Follow " + esc(w.name) : "Social media"}</div>
           ${ownSoc.length ? socialLinks(ownSoc) : `<span class="muted" style="font-size:.9rem">Personal accounts coming soon. Follow KCW for updates:</span>${socialLinks(S.socials.slice(0, 3))}`}</div>
         </div></div>
@@ -334,12 +340,13 @@
     document.title = title; seoMeta("name", "description", desc); seoCanonical(url);
     seoMeta("property", "og:title", title); seoMeta("property", "og:description", desc); seoMeta("property", "og:url", url);
     seoMeta("name", "twitter:title", title); seoMeta("name", "twitter:description", desc);
-    if (image) { seoMeta("property", "og:image", image); seoMeta("name", "twitter:image", image); if (alt) { seoMeta("property", "og:image:alt", alt); seoMeta("name", "twitter:image:alt", alt); } }
+    if (image) { seoMeta("property", "og:image", image); seoMeta("name", "twitter:image", image);
+      if (!/og-image\.jpg$/.test(image)) { document.querySelectorAll('meta[property="og:image:width"],meta[property="og:image:height"]').forEach(m => m.remove()); seoMeta("name", "twitter:card", "summary"); } if (alt) { seoMeta("property", "og:image:alt", alt); seoMeta("name", "twitter:image:alt", alt); } }
   }
   function seoEpisodes() {
     return (S.pastEvents || []).filter(e => e.youtube && /episode\s*\d+/i.test(e.title)).map(e => {
       const n = +(/episode\s*(\d+)/i.exec(e.title) || [])[1];
-      return { n, name: e.title.replace(/^KCW Sunday Night Swarm\s*[\u2014-]\s*/i, ""), date: e.date, note: e.note, id: e.youtube };
+      return { n, name: e.title.replace(/^KCW Sunday Night SWARM\s*[\u2014-]\s*/i, ""), date: e.date, note: e.note, id: e.youtube };
     }).sort((a, b) => a.n - b.n);
   }
   function seoSeries() {
@@ -347,7 +354,7 @@
     seoLD({ "@context": "https://schema.org", "@type": "TVSeries", "@id": SEO_BASE + "#sunday-night-swarm", name: "KCW Sunday Night SWARM", url: yt, image: SEO_BASE + "assets/img/sunday-night-swarm.jpg", genre: "Professional wrestling", inLanguage: "en-US",
       description: "KCW Sunday Night SWARM is the weekly show from Krazy Championship Wrestling (KCW). New episodes air every Sunday at 7 PM ET, exclusively on YouTube.", productionCompany: SEO_ORG, numberOfEpisodes: eps.length,
       episode: eps.map(e => ({ "@type": "TVEpisode", episodeNumber: e.n, name: e.name, datePublished: e.date, url: ytUrl(e.id) })) });
-    eps.forEach(e => seoLD({ "@context": "https://schema.org", "@type": "VideoObject", name: "KCW Sunday Night SWARM | " + e.name, description: e.note, thumbnailUrl: ytThumb(e.id), uploadDate: e.date, embedUrl: "https://www.youtube.com/embed/" + e.id, url: ytUrl(e.id), isFamilyFriendly: true, publisher: SEO_ORG }));
+    eps.filter(e => !(window.KCW_YT_META || {})[e.id]).forEach(e => seoLD({ "@context": "https://schema.org", "@type": "VideoObject", name: "KCW Sunday Night SWARM | " + e.name, description: e.note, thumbnailUrl: ytThumb(e.id), uploadDate: e.date, embedUrl: "https://www.youtube.com/embed/" + e.id, url: ytUrl(e.id), isFamilyFriendly: true, publisher: SEO_ORG }));
   }
   function seoEvent() {
     const yt = (S.socials.find(s => s.type === "youtube") || {}).url, start = new Date(window.KCW_SCHEDULE.nextSundays(1)[0]).toISOString();
@@ -357,13 +364,13 @@
       isAccessibleForFree: true, offers: { "@type": "Offer", url: yt, price: 0, priceCurrency: "USD", availability: "https://schema.org/InStock", validFrom: "2026-11-27T00:00:00-05:00" } });
   }
   function seoShopLD(w, pageUrl) {
-    const m = w.merch, url = SEO_BASE + "wrestler.html?w=" + encodeURIComponent(w.slug);
-    seoLD({ "@context": "https://schema.org", "@type": "ItemList", name: `${w.name} official merch (${m.brand})`, url: SEO_BASE + (pageUrl || "wrestler.html?w=" + encodeURIComponent(w.slug)), numberOfItems: m.products.length,
+    const m = w.merch;
+    seoLD({ "@context": "https://schema.org", "@type": "ItemList", name: `${w.name} official merch (${m.brand})`, url: SEO_BASE + (pageUrl || wHref(w.slug)), numberOfItems: m.products.length,
       itemListElement: m.products.map((p, i) => ({ "@type": "ListItem", position: i + 1, item: { "@type": "Product", name: `${m.brand} ${p.name}`, description: `${m.brand} ${p.name}, official merch from ${w.name} (${w.nickname}). ${p.line}`, image: seoAbs(p.image), sku: p.url.split("sellable=")[1].split("&")[0], brand: { "@type": "Brand", name: m.brand }, offers: { "@type": "Offer", url: p.url, price: Number(p.price).toFixed(2), priceCurrency: "USD", itemCondition: "https://schema.org/NewCondition", seller: { "@type": "Organization", name: "Pro Wrestling Merch (Spreadshop)", url: m.shopUrl } } } })) });
   }
   function seoWrestler() {
-    const w = R.find(x => x.slug === new URLSearchParams(location.search).get("w")); if (!w) { seoMeta("name", "robots", "noindex"); return; }
-    const url = SEO_BASE + "wrestler.html?w=" + encodeURIComponent(w.slug), img = seoAbs(w.photo) || SEO_BASE + "assets/img/og-image.jpg";
+    const w = R.find(x => x.slug === wSlug()); if (!w) { seoMeta("name", "robots", "noindex"); return; }
+    const url = SEO_BASE + wHref(w.slug), img = seoAbs(w.photo) || SEO_BASE + "assets/img/og-image.jpg";
     const role = ((w.stats || []).find(s => /^role$/i.test(s.label)) || {}).value;
     const jobs = { Singles: "Professional wrestler", "Tag Team": "Professional wrestling tag team", Manager: "Wrestling manager", "Announce Team": "Wrestling announcer", Officials: "Wrestling official" };
     const lead = `${w.name}${w.nickname ? " \u201c" + w.nickname + "\u201d" : ""} on the Krazy Championship Wrestling (KCW) roster.`;
@@ -378,9 +385,29 @@
   function seoRoster() {
     seoMeta("name", "description", seoClip(`Meet all ${R.length} members of the Krazy Championship Wrestling (KCW) roster: wrestlers, managers, officials and announcers with official bios, roster intros and match videos.`, 158));
     seoLD({ "@context": "https://schema.org", "@type": "CollectionPage", name: "KCW Roster", url: SEO_BASE + "roster.html", isPartOf: { "@id": SEO_BASE + "#website" }, about: SEO_ORG,
-      mainEntity: { "@type": "ItemList", numberOfItems: R.length, itemListElement: R.map((w, i) => ({ "@type": "ListItem", position: i + 1, name: w.name, url: SEO_BASE + "wrestler.html?w=" + encodeURIComponent(w.slug) })) } });
+      mainEntity: { "@type": "ItemList", numberOfItems: R.length, itemListElement: R.map((w, i) => ({ "@type": "ListItem", position: i + 1, name: w.name, url: SEO_BASE + wHref(w.slug) })) } });
+  }
+  const PAGE_NAMES = { roster: "Roster", videos: "Videos", events: "Shows", merch: "Merch", about: "About", contact: "Contact" };
+  const PAGE_TYPES = { home: "WebPage", events: "WebPage", merch: "CollectionPage", videos: "CollectionPage", about: "AboutPage", contact: "ContactPage" };
+  function seoWebPage() {
+    const url = SEO_BASE + page + ".html", name = PAGE_NAMES[page], d = document.head.querySelector('meta[name="description"]');
+    const have = [...document.head.querySelectorAll('script[type="application/ld+json"]')].map(x => { try { const t = JSON.parse(x.textContent)["@type"]; return Array.isArray(t) ? t.join() : t; } catch (e) { return ""; } }); // already in the page source
+    if (PAGE_TYPES[page] && !have.includes(PAGE_TYPES[page])) seoLD({ "@context": "https://schema.org", "@type": PAGE_TYPES[page], "@id": url + "#webpage", url, name: document.title, description: d ? d.content : undefined, inLanguage: "en-US",
+      isPartOf: { "@id": SEO_BASE + "#website" }, about: SEO_ORG, primaryImageOfPage: { "@type": "ImageObject", url: SEO_BASE + "assets/img/og-image.jpg", width: 1200, height: 630 } });
+    if (name && !have.includes("BreadcrumbList")) seoLD({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [["Home", SEO_BASE + "home.html"]].concat(name ? [[name, url]] : []).map(([n, item], i) => ({ "@type": "ListItem", position: i + 1, name: n, item })) });
+  }
+  /* VideoObject for each YouTube video actually shown on the page, using the real title, date and description (data/yt-meta.js). */
+  function seoVideos() {
+    const META = window.KCW_YT_META || {}, seen = new Set();
+    document.querySelectorAll("[data-yt]").forEach(el => {
+      const id = el.dataset.yt, m = META[id]; if (!m || seen.has(id)) return; seen.add(id);
+      const sec = m.s | 0, dur = sec ? "PT" + (sec >= 3600 ? Math.floor(sec / 3600) + "H" : "") + (Math.floor(sec % 3600 / 60) ? Math.floor(sec % 3600 / 60) + "M" : "") + (sec % 60 ? sec % 60 + "S" : "") : undefined;
+      seoLD({ "@context": "https://schema.org", "@type": "VideoObject", "@id": ytUrl(id) + "#video", name: m.t, description: m.x, thumbnailUrl: [ytThumb(id)], uploadDate: m.d, duration: dur,
+        embedUrl: "https://www.youtube.com/embed/" + id, url: ytUrl(id), publisher: SEO_ORG });
+    });
   }
   try {
+    if (PAGE_NAMES[page] || page === "home") seoWebPage();
     if (page === "wrestler") seoWrestler();
     else if (page === "roster") seoRoster();
     else if (page === "home") seoSeries();
@@ -390,4 +417,5 @@
   const vc = $("#videos-yt-cta"); if (vc) vc.innerHTML = ytCta();
   bindShare();
   if (P[page]) P[page]();
+  try { seoVideos(); } catch (e) {}
 })();
