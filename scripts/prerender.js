@@ -2,8 +2,8 @@
    The live script (js/main.js) still runs on every page and rebuilds everything, so visitors see no change.
    Needs jsdom (dev only, not shipped):  npm i jsdom  (in any folder; set NODE_PATH to its node_modules)
    Run from the repo root:  node scripts/prerender.js
-   - Re-renders home, roster, videos, events, merch, about and contact in place.
-   - Writes one static page per roster member: roster/<slug>.html (from wrestler.html).
+   - Re-renders home, roster, videos, events, episodes, merch, about and contact in place.
+   - Writes one static page per roster member: roster/<slug>.html (from wrestler.html) and one per episode: swarm/<slug>.html (from episode.html).
    Time-dependent bits (countdown, next Sunday dates, Event markup) are left out of the snapshot on purpose. */
 const fs = require("fs"), path = require("path");
 const { JSDOM, VirtualConsole, requestInterceptor } = require("jsdom");
@@ -11,7 +11,8 @@ const ROOT = path.join(__dirname, "..");
 const BASE = "https://krazychampionshipwrestling.github.io/";
 global.window = {};
 require(path.join(ROOT, "data", "roster.js"));
-const ROSTER = window.KCW_ROSTER; delete global.window;
+require(path.join(ROOT, "data", "episodes.js"));
+const ROSTER = window.KCW_ROSTER, EPISODES = window.KCW_EPISODES; delete global.window;
 
 const MIME = { ".js": "application/javascript", ".css": "text/css", ".json": "application/json" };
 const loader = requestInterceptor(request => {
@@ -32,7 +33,7 @@ async function render(srcHtml, url, post) {
   await new Promise(r => dom.window.addEventListener("load", r));
   await new Promise(r => setTimeout(r, 250));
   const d = dom.window.document;
-  d.querySelectorAll(".site-header,.site-footer").forEach(n => n.setAttribute("data-prerendered", "1"));
+  d.querySelectorAll(".site-header,.site-footer,[data-gen]").forEach(n => n.setAttribute("data-prerendered", "1"));
   const lds = [...d.head.querySelectorAll('script[type="application/ld+json"]')];
   lds.slice(srcLD).forEach(n => {
     let t = ""; try { t = JSON.parse(n.textContent)["@type"]; } catch (e) {}
@@ -50,7 +51,7 @@ async function render(srcHtml, url, post) {
 }
 
 (async () => {
-  const pages = ["home", "roster", "videos", "events", "merch", "about", "contact"];
+  const pages = ["home", "roster", "videos", "events", "episodes", "merch", "about", "contact"];
   for (const p of pages) {
     const f = path.join(ROOT, p + ".html");
     fs.writeFileSync(f, await render(fs.readFileSync(f, "utf8"), BASE + p + ".html"));
@@ -66,4 +67,14 @@ async function render(srcHtml, url, post) {
     fs.writeFileSync(path.join(ROOT, "roster", w.slug + ".html"), html);
   }
   console.log("rendered", ROSTER.length, "roster pages");
+  const etpl = fs.readFileSync(path.join(ROOT, "episode.html"), "utf8");
+  fs.mkdirSync(path.join(ROOT, "swarm"), { recursive: true });
+  for (const e of EPISODES) {
+    const html = await render(etpl, BASE + "episode.html?ep=" + e.n, d => {
+      d.body.setAttribute("data-ep", e.slug);
+      const base = d.createElement("base"); base.href = BASE; d.head.insertBefore(base, d.head.firstChild.nextSibling);
+    });
+    fs.writeFileSync(path.join(ROOT, "swarm", e.slug + ".html"), html);
+  }
+  console.log("rendered", EPISODES.length, "episode pages");
 })().catch(e => { console.error(e); process.exit(1); });
