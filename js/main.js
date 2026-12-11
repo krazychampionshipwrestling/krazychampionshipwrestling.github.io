@@ -69,7 +69,7 @@
   const wSlug = () => new URLSearchParams(location.search).get("w") || document.body.dataset.slug || "";
   const wHref = slug => "roster/" + encodeURIComponent(slug) + ".html";
   const ROOT = document.body.dataset.root || ""; // "../" on pages in sub-folders (e.g. /app/)
-  const NAV = [["home.html", "Home", "home"], ["roster.html", "Roster", "roster"], ["events.html", "Shows", "events"], ["videos.html", "Videos", "videos"], ["merch.html", "Merch", "merch"], ["about.html", "About", "about"], ["contact.html", "Follow / Contact", "contact"], ["app/", "Get the App", "app"]].map(([h, l, k]) => [ROOT + h, l, k]);
+  const NAV = [["home.html", "Home", "home"], ["roster.html", "Roster", "roster"], ["events.html", "Shows", "events"], ["episodes.html", "Episodes", "episodes"], ["videos.html", "Videos", "videos"], ["merch.html", "Merch", "merch"], ["about.html", "About", "about"], ["contact.html", "Follow / Contact", "contact"], ["app/", "Get the App", "app"]].map(([h, l, k]) => [ROOT + h, l, k]);
   const header = document.createElement("header");
   header.className = "site-header";
   header.innerHTML = `<div class="wrap">
@@ -217,6 +217,59 @@
     return [...seen.values()];
   }
 
+
+  /* ---------- Sunday Night SWARM episodes + KCW history (real facts only: data/episodes.js, data/yt-meta.js, data/roster.js) ---------- */
+  const EPS = window.KCW_EPISODES || [], YM = window.KCW_YT_META || {};
+  const bySlug = sl => R.find(x => x.slug === sl);
+  const epHref = e => "swarm/" + e.slug + ".html";
+  const epName = e => `KCW Sunday Night SWARM Episode ${e.n}: ${e.title}`;
+  const epAir = e => new Date(e.date + "T19:00:00-05:00"); // aired 7 PM ET
+  const fmtLong = d => new Date(d).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "America/New_York" });
+  const tsSec = t => String(t).split(":").reduce((a, v) => a * 60 + Number(v), 0);
+  const tsUrl = (id, t) => ytUrl(id) + "&t=" + tsSec(t) + "s";
+  const tokSlugs = label => [...String(label).matchAll(/\{([a-z0-9-]+)\|/g)].map(m => m[1]);
+  const rLink = (sl, text) => bySlug(sl) ? `<a href="${wHref(sl)}">${esc(text || bySlug(sl).name)}</a>` : esc(text || sl);
+  function linkTokens(label, selfSlug) {
+    return String(label).split(/(\{[a-z0-9-]+\|[^}]+\})/).map(part => {
+      const m = /^\{([a-z0-9-]+)\|([^}]+)\}$/.exec(part); if (!m) return esc(part);
+      return m[1] === selfSlug || !bySlug(m[1]) ? `<b>${esc(m[2])}</b>` : `<a href="${wHref(m[1])}">${esc(m[2])}</a>`;
+    }).join("");
+  }
+  const epSlugs = e => { const set = []; e.segments.forEach(sg => tokSlugs(sg.label).forEach(x => { if (!set.includes(x)) set.push(x); })); return set; };
+  function wrestlerHistory(w) {
+    const intro = w.intro || {}, im = intro.youtube && YM[intro.youtube], nm = esc(w.name), out = [];
+    const apps = []; EPS.forEach(e => e.segments.forEach(sg => { if (tokSlugs(sg.label).includes(w.slug)) apps.push({ e, sg }); }));
+    const vids = (w.matches || []).filter(m => m.kcw && (m.youtube || m.url));
+    if (im) out.push(`<p>${nm} was introduced on KCW&rsquo;s official YouTube channel on ${fmtLong(im.d)} with the roster intro video <a href="${ytUrl(intro.youtube)}" target="_blank" rel="noopener">${esc(im.t)}</a>. KCW&rsquo;s own description of that video: &ldquo;${esc(im.y || im.x)}&rdquo;</p>`);
+    else if (intro.tiktok || intro.facebook) out.push(`<p>KCW introduced ${nm} to the Hive with an official roster intro video on ${intro.tiktok ? "KCW&rsquo;s TikTok" : "KCW&rsquo;s Facebook page"}. The link is in the KCW Intro section below.</p>`);
+    if (apps.length) out.push(`<h3>Sunday Night SWARM appearances</h3><ul>${apps.map(({ e, sg }) => `<li><a href="${epHref(e)}">${esc(epName(e))}</a> (${fmtLong(epAir(e))}): ${linkTokens(sg.label, w.slug)}, at ${esc(sg.t)} in the <a href="${tsUrl(e.id, sg.t)}" target="_blank" rel="noopener">full episode on YouTube</a>.</li>`).join("")}</ul>`);
+    if (vids.length) out.push(`<h3>KCW videos featuring ${nm}</h3><ul>${vids.map(m => { const v = m.youtube && YM[m.youtube]; return `<li><a href="${m.youtube ? ytUrl(m.youtube) : esc(m.url)}" target="_blank" rel="noopener">${esc(m.title)}</a>${v ? " (" + fmtLong(v.d) + ")" : m.date ? " (" + esc(m.date) + ")" : ""}</li>`; }).join("")}</ul>`);
+    const withs = []; apps.forEach(({ sg }) => tokSlugs(sg.label).forEach(x => { if (x !== w.slug && !withs.includes(x)) withs.push(x); })); (w.partners || []).forEach(x => { if (!withs.includes(x)) withs.push(x); });
+    if (withs.length) out.push(`<p>Seen on KCW programming with: ${withs.map(x => rLink(x)).join(", ")}.</p>`);
+    if (!out.length) out.push(`<p>${nm} is on the KCW roster. KCW posts new appearances first on <a href="${YT_CHANNEL}" target="_blank" rel="noopener">the KCW YouTube channel</a> and on its other official pages.</p>`);
+    out.push(`<p>Watch every episode of the weekly show on the <a href="episodes.html">Sunday Night SWARM episodes and recaps</a> page, or browse the full <a href="roster.html">KCW roster</a>.</p>`);
+    return `<section class="block prose" style="padding-top:10px"><div class="section-head"><h2>${nm} <span class="gold">in KCW</span></h2></div>${out.join("")}</section>`;
+  }
+  function epSegments(e, selfSlug) {
+    return `<ol class="seg-list">${e.segments.map(sg => `<li><a class="ts" href="${tsUrl(e.id, sg.t)}" target="_blank" rel="noopener">${esc(sg.t)}</a> ${linkTokens(sg.label, selfSlug)}</li>`).join("")}</ol>`;
+  }
+  function epPeople(e) {
+    const names = epSlugs(e).map(x => rLink(x)), com = (e.commentary || []).map(x => rLink(x));
+    return `<p>${com.length ? `Calling the action: ${com.join(", ")}. ` : ""}Featured: ${names.join(", ")}.</p>`;
+  }
+  const dur = e => e.runtime || "";
+  const plainLabel = label => String(label).replace(/\{[a-z0-9-]+\|([^}]+)\}/g, "$1");
+  /* Generated sections are marked data-gen so the pre-render can snapshot them and the live script rebuilds them. */
+  function genAfter(sel, html, where) { const el0 = document.querySelector(sel), el = el0 && (el0.closest("section") || el0); if (el && html) el.insertAdjacentHTML(where || "afterend", `<section class="block prose" data-gen style="padding-top:10px"><div class="wrap">${html}</div></section>`); }
+  function genBefore(sel, html) { genAfter(sel, html, "beforebegin"); }
+  function eventsText() {
+    const last = EPS[EPS.length - 1];
+    return `<h2>About <span class="gold">Sunday Night SWARM</span></h2>
+      <p>KCW Sunday Night SWARM is the weekly show from Krazy Championship Wrestling (KCW). It premiered on Black Friday, November 27, 2026 and airs every Sunday at 7 PM ET, exclusively on the KCW YouTube channel, with Tony Jones on play-by-play and Commissioner John Lowe running the show. New episodes are free to watch on YouTube.</p>
+      <p>${EPS.length} episode${EPS.length === 1 ? " has" : "s have"} aired so far: ${EPS.map(e => `<a href="${epHref(e)}">Episode ${e.n}: ${esc(e.title)}</a> (${fmtLong(epAir(e))})`).join(" and ")}. Each episode page has a recap, the chapter-by-chapter match card and links to every wrestler involved. ${last ? `The most recent episode, Episode ${last.n}, was ${esc(last.runtime)} long.` : ""} See all of them on the <a href="episodes.html">Sunday Night SWARM episodes</a> page.</p>
+      <p>Live event dates and venues have not been announced yet. KCW posts them here and on its <a href="contact.html">official social channels</a> first.</p>`;
+  }
+
   /* ---------- pages ---------- */
   const P = {
     home() {
@@ -227,12 +280,22 @@
       const vids = allKcwMatches().slice(0, 3);
       $("#home-videos").innerHTML = vids.map(videoTile).join("");
       $("#home-socials").innerHTML = socialLinks(S.socials);
+      const latest = EPS.slice(-2).reverse();
+      genBefore(".app-promo", `<h2>Latest on <span class="gold">Sunday Night SWARM</span></h2>
+        <p>Krazy Championship Wrestling (KCW) is New England pro wrestling with ${R.length} wrestlers, managers, officials and announcers on the <a href="roster.html">roster</a>. The weekly show, KCW Sunday Night SWARM, premiered on Black Friday, November 27, 2026 and airs every Sunday at 7 PM ET, only on YouTube, with Tony Jones on commentary and Commissioner John Lowe running the show.</p>
+        ${latest.map(e => `<p><b><a href="${epHref(e)}">${esc(epName(e))}</a></b> (${fmtLong(epAir(e))}): On the card: ${e.segments.filter(sg => tokSlugs(sg.label).length).map(sg => linkTokens(sg.label)).join("; ")}.</p>`).join("")}
+        <p>Read every recap on the <a href="episodes.html">Sunday Night SWARM episodes</a> page, check the <a href="events.html">show schedule</a>, or browse the <a href="videos.html">KCW videos</a> and <a href="merch.html">official KCW merch</a>.</p>`);
     },
     roster() {
       const cats = ["All", ...new Set(R.map(w => w.category))];
       $("#filters").innerHTML = cats.map((c, i) => `<button class="${i ? "" : "on"}" data-c="${c}">${c}</button>`).join("") + `<input class="search" id="q" placeholder="Search the roster…" aria-label="Search roster">`;
       $("#roster").innerHTML = R.map(card).join("");
       $("#count").textContent = R.length;
+      const cnt = c => R.filter(w => w.category === c).length, feat = [];
+      EPS.forEach(e => epSlugs(e).forEach(x => { if (!feat.includes(x)) feat.push(x); }));
+      genBefore("#filters", `<h2>The KCW <span class="gold">roster</span> at a glance</h2>
+        <p>The Krazy Championship Wrestling (KCW) roster has ${R.length} members: ${cnt("Singles")} singles wrestlers, ${cnt("Tag Team")} tag teams, ${cnt("Manager")} manager${cnt("Manager") === 1 ? "" : "s"}, ${cnt("Announce Team")} announcers and ${cnt("Officials")} officials. Every profile has an official KCW bio, stats where KCW has published them, the roster intro video and match videos.</p>
+        <p>Wrestlers who have appeared on Sunday Night SWARM so far: ${feat.map(x => rLink(x)).join(", ")}. See each match on the <a href="episodes.html">episode recaps</a> page. Tony Jones calls the action, and ${rLink("john-lowe", "Commissioner John Lowe")} runs the show.</p>`);
       let cat = "All";
       const apply = () => { const q = $("#q").value.trim().toLowerCase();
         document.querySelectorAll("#roster .card").forEach(c => { c.style.display = (cat === "All" || c.dataset.cat === cat) && (!q || c.dataset.name.includes(q)) ? "" : "none"; }); };
@@ -261,6 +324,7 @@
           <div style="margin-top:16px"><div class="eyebrow" style="margin-bottom:8px">${ownSoc.length ? "Follow " + esc(w.name) : "Social media"}</div>
           ${ownSoc.length ? socialLinks(ownSoc) : `<span class="muted" style="font-size:.9rem">Personal accounts coming soon. Follow KCW for updates:</span>${socialLinks(S.socials.slice(0, 3))}`}</div>
         </div></div>
+        ${wrestlerHistory(w)}
         ${intro.youtube || intro.tiktok || intro.facebook ? `<section class="block" style="padding-top:10px"><div class="section-head"><h2>KCW <span class="gold">Intro</span></h2></div>
           <div class="two">${intro.youtube ? `<div>${ytFacade(intro.youtube, w.name + " KCW intro", false, w.photo)}</div>` : ""}
           <div class="panel"><p style="margin-top:0">Watch ${esc(w.name)}'s official KCW roster introduction.</p><div class="socials">
@@ -283,11 +347,39 @@
           ${!(w.matches || []).length ? `<span class="coming">Match videos coming soon</span>` : ""}
         </section></div>`;
     },
+    episodes() {
+      const intro = `<p>KCW Sunday Night SWARM is the weekly show from Krazy Championship Wrestling (KCW), New England pro wrestling streaming every Sunday at 7 PM ET, only on <a href="${YT_CHANNEL}" target="_blank" rel="noopener">YouTube</a>. The series premiered on Black Friday, November 27, 2026. Tony Jones calls the action and Commissioner John Lowe runs the show. Below are the recaps for every episode so far, built from KCW&rsquo;s official episode descriptions and chapter lists, with links to every wrestler involved.</p>`;
+      const list = EPS.slice().reverse().map(e => `<article class="panel" style="margin-bottom:22px"><div class="eyebrow">Episode ${e.n} &middot; ${fmtLong(epAir(e))} &middot; ${esc(dur(e))}</div><h2 style="margin:.2em 0 .4em"><a href="${epHref(e)}">${esc(e.title)}</a></h2>
+        ${e.summary.map(t => `<p>${esc(t)}</p>`).join("")}<h3>Match card and chapters</h3>${epSegments(e)}${epPeople(e)}
+        <p class="actions"><a class="btn" href="${epHref(e)}">Episode ${e.n} recap</a> <a class="btn ghost" href="${ytUrl(e.id)}" target="_blank" rel="noopener">Watch on YouTube</a></p></article>`).join("");
+      const before = `<h2>Before the <span class="gold">premiere</span></h2><p>Before the premiere, KCW posted an official event on October 18, 2026 (The Primal Mafia vs ${rLink("jordyn-grange", "Jordyn Grange")} &amp; ${rLink("chris-black", "Chris Black")}, <a href="${ytUrl("j1RJGqU-XBg")}" target="_blank" rel="noopener">watch on YouTube</a>), a message from ${rLink("john-lowe", "Commissioner John Lowe")} telling the Hive to get ready for the weekly show, and a run of official roster intro videos on YouTube. Meet everyone on the <a href="roster.html">KCW roster</a> and see every upload on the <a href="videos.html">videos</a> page.</p>
+        <h2>When does it <span class="gold">air</span>?</h2><p>New episodes of KCW Sunday Night SWARM air every Sunday at 7 PM ET, only on YouTube. <a href="events.html">See the show schedule</a>, or get the free <a href="app/">KCW app</a> for Android, Fire TV, Google TV and iPhone to watch on your TV.</p>`;
+      $("#episodes-intro").innerHTML = intro; $("#episodes-list").innerHTML = list; $("#episodes-more").innerHTML = before;
+    },
+    episode() {
+      const q = new URLSearchParams(location.search).get("ep"), slug = document.body.dataset.ep || (q ? "episode-" + q : "");
+      const e = EPS.find(x => x.slug === slug), root = $("#episode");
+      if (!e) { root.innerHTML = `<div class="wrap" style="padding:80px 20px"><h1>Episode not found</h1><p><a class="btn" href="episodes.html">All episodes</a></p></div>`; return; }
+      const i = EPS.indexOf(e), prev = EPS[i - 1], next = EPS[i + 1], people = epSlugs(e).map(bySlug).filter(Boolean).concat((e.commentary || []).map(bySlug).filter(Boolean));
+      const clips = (e.clips || []).map(id => YM[id] ? { youtube: id, title: YM[id].t, kind: "Short", sub: "YouTube Short \u00b7 " + fmtLong(YM[id].d) } : null).filter(Boolean);
+      root.innerHTML = `<div class="wrap"><div class="breadcrumb"><a href="episodes.html">&larr; Episodes</a> / Episode ${e.n}</div>
+        <div class="eyebrow" style="margin-top:14px">KCW Sunday Night SWARM &middot; Aired ${fmtLong(epAir(e))} at 7 PM ET &middot; ${esc(dur(e))}</div>
+        <h1 style="margin:.15em 0 .3em">Episode ${e.n}: <span class="gold">${esc(e.title)}</span></h1>
+        <div class="two" style="align-items:start"><div>${ytFacade(e.id, epName(e), false)}<p class="muted" style="font-size:.85rem;margin-top:8px">Full episode on the official KCW YouTube channel. <a href="${ytUrl(e.id)}" target="_blank" rel="noopener">Watch on YouTube</a></p></div>
+        <div class="prose"><h2 style="font-size:1.6rem">Episode recap</h2>${e.summary.map(t => `<p>${esc(t)}</p>`).join("")}${epPeople(e)}</div></div>
+        <section class="block prose" style="padding-top:20px"><h2>Match card and <span class="gold">chapters</span></h2><p>Chapter times link straight to that moment in the episode on YouTube.</p>${epSegments(e)}</section>
+        <section class="block" style="padding-top:0"><div class="section-head"><h2>Wrestlers and personalities <span class="gold">featured</span></h2></div><div class="grid roster-grid">${people.map(card).join("")}</div></section>
+        ${clips.length ? `<section class="block" style="padding-top:0"><div class="section-head"><h2>Clips from <span class="gold">Episode ${e.n}</span></h2></div><div class="grid video-grid">${clips.map(videoTile).join("")}</div></section>` : ""}
+        <section class="block prose" style="padding-top:0"><h2>More from <span class="gold">Sunday Night SWARM</span></h2>
+          <p>${prev ? `Previous: <a href="${epHref(prev)}">${esc(epName(prev))}</a>. ` : ""}${next ? `Next: <a href="${epHref(next)}">${esc(epName(next))}</a>. ` : ""}See <a href="episodes.html">all Sunday Night SWARM episodes</a>, the <a href="events.html">show schedule</a> (every Sunday at 7 PM ET, only on YouTube) and the <a href="roster.html">KCW roster</a>.</p>
+          ${e.credit ? `<p class="muted">${esc(e.credit)}</p>` : ""}</section></div>`;
+    },
     events() {
       $("#upcoming").innerHTML = upcoming().map(eventRow).join("");
       const eh = $("#events-sched"); if (eh) eh.innerHTML = scheduleBadge("lg");
       const ec = $("#events-yt-cta"); if (ec) ec.innerHTML = ytCta();
-      $("#past").innerHTML = S.pastEvents.map(p => `<div class="event"><div class="date"><div class="m">${fmtDate(p.date + "T12:00:00-05:00").m}</div><div class="d">${fmtDate(p.date + "T12:00:00-05:00").d}</div><div class="w">2026</div></div><div><h3>${esc(p.title)}</h3><p style="margin:0">${esc(p.note)}</p></div><div class="cta">${p.youtube ? `<a class="btn ghost" href="${ytUrl(p.youtube)}" target="_blank" rel="noopener">Watch</a>` : ""}</div></div>`).join("");
+      $("#past").innerHTML = S.pastEvents.map(p => `<div class="event"><div class="date"><div class="m">${fmtDate(p.date + "T12:00:00-05:00").m}</div><div class="d">${fmtDate(p.date + "T12:00:00-05:00").d}</div><div class="w">2026</div></div><div><h3>${esc(p.title)}</h3><p style="margin:0">${esc(p.note)}</p></div><div class="cta">${(EPS.find(x => x.id === p.youtube) ? `<a class="btn ghost" href="${epHref(EPS.find(x => x.id === p.youtube))}">Recap</a> ` : "")}${p.youtube ? `<a class="btn ghost" href="${ytUrl(p.youtube)}" target="_blank" rel="noopener">Watch</a>` : ""}</div></div>`).join("");
+      genAfter("#events-yt-cta", eventsText());
     },
     videos() {
       $("#v-official").innerHTML = S.featured.map(videoTile).join("");
@@ -301,8 +393,15 @@
     about() {
       $("#about-sponsors").innerHTML = S.sponsors.map(s => `<a class="soc" href="${s.url}" target="_blank" rel="noopener sponsored"><span><b>${esc(s.name)}</b> · ${esc(s.note)}</span></a>`).join("");
       $("#about-staff").innerHTML = R.filter(w => ["Officials", "Announce Team", "Manager"].includes(w.category)).map(card).join("");
+      const tl = (window.KCW_TIMELINE || []).map(t => { const m = t.id && YM[t.id], d = t.date ? new Date(t.date + "T12:00:00-05:00") : m ? new Date(m.d) : null; return d ? { d, t } : null; }).filter(Boolean).sort((a, b) => a.d - b.d);
+      genAfter("#about-staff", `<h2>KCW <span class="gold">so far</span></h2>
+        <p>Krazy Championship Wrestling (KCW) is a New England pro wrestling promotion with ${R.length} wrestlers, managers, officials and announcers on its <a href="roster.html">roster</a>. Its weekly show, <a href="episodes.html">KCW Sunday Night SWARM</a>, streams every Sunday at 7 PM ET, only on <a href="${YT_CHANNEL}" target="_blank" rel="noopener">YouTube</a>. Here is the official KCW timeline so far, with dates taken from KCW&rsquo;s own uploads:</p>
+        <ol class="seg-list">${tl.map(({ d, t }) => { const ep = t.ep && EPS.find(e => e.n === t.ep), href = ep ? epHref(ep) : ytUrl(t.yt || t.id); return `<li><b>${fmtLong(d)}</b> &mdash; ${linkTokens(t.text)} <a href="${href}"${ep ? "" : ' target="_blank" rel="noopener"'}>${ep ? "Episode recap" : "Watch on YouTube"}</a></li>`; }).join("")}</ol>`);
     },
     merch() {
+      const shopsW = R.filter(w => w.merch && w.merch.type === "shop");
+      genAfter(".page-hero", `<h2>KCW merch and the <span class="gold">wrestlers behind it</span></h2>
+        <p>Official KCW gear ships from the <a href="${S.merchUrl}" target="_blank" rel="noopener">official KCW Spreadshop</a>. ${shopsW.map(w => { const lo = Math.min(...w.merch.products.map(x => x.price)); return `${rLink(w.slug, w.name)} has an official ${esc(w.merch.brand)} shop with ${w.merch.products.length} items from ${money(lo)}.`; }).join(" ")} Most other roster members have a concept tee on their profile. See the wrestlers in action on <a href="episodes.html">Sunday Night SWARM</a> (every Sunday at 7 PM ET, only on YouTube) and browse the full <a href="roster.html">KCW roster</a>.</p>`);
       const box = $("#official-merch");
       if (box) {
         const img = S.merchImage ? `<img src="${S.merchImage}" alt="Official Krazy Championship Wrestling merch from the KCW Spreadshop">` : "";
@@ -387,8 +486,8 @@
     seoLD({ "@context": "https://schema.org", "@type": "CollectionPage", name: "KCW Roster", url: SEO_BASE + "roster.html", isPartOf: { "@id": SEO_BASE + "#website" }, about: SEO_ORG,
       mainEntity: { "@type": "ItemList", numberOfItems: R.length, itemListElement: R.map((w, i) => ({ "@type": "ListItem", position: i + 1, name: w.name, url: SEO_BASE + wHref(w.slug) })) } });
   }
-  const PAGE_NAMES = { roster: "Roster", videos: "Videos", events: "Shows", merch: "Merch", about: "About", contact: "Contact" };
-  const PAGE_TYPES = { home: "WebPage", events: "WebPage", merch: "CollectionPage", videos: "CollectionPage", about: "AboutPage", contact: "ContactPage" };
+  const PAGE_NAMES = { roster: "Roster", videos: "Videos", events: "Shows", episodes: "Episodes", merch: "Merch", about: "About", contact: "Contact" };
+  const PAGE_TYPES = { home: "WebPage", events: "WebPage", episodes: "CollectionPage", merch: "CollectionPage", videos: "CollectionPage", about: "AboutPage", contact: "ContactPage" };
   function seoWebPage() {
     const url = SEO_BASE + page + ".html", name = PAGE_NAMES[page], d = document.head.querySelector('meta[name="description"]');
     const have = [...document.head.querySelectorAll('script[type="application/ld+json"]')].map(x => { try { const t = JSON.parse(x.textContent)["@type"]; return Array.isArray(t) ? t.join() : t; } catch (e) { return ""; } }); // already in the page source
@@ -406,7 +505,19 @@
         embedUrl: "https://www.youtube.com/embed/" + id, url: ytUrl(id), publisher: SEO_ORG });
     });
   }
+  function seoEpisode() {
+    const e = EPS.find(x => x.slug === (document.body.dataset.ep || "episode-" + new URLSearchParams(location.search).get("ep"))); if (!e) { seoMeta("name", "robots", "noindex"); return; }
+    const url = SEO_BASE + "swarm/" + e.slug + ".html", card = e.segments.filter(sg => tokSlugs(sg.label).length).map(sg => plainLabel(sg.label)).join("; "), ym = YM[e.id] || {};
+    seoPage({ title: `${epName(e)} | Recap & Match Card | KCW`, desc: seoClip(`${epName(e)} aired ${fmtLong(epAir(e))} at 7 PM ET on YouTube. On the card: ${card}. Recap, chapter timestamps and links to every wrestler.`, 158), url, image: SEO_BASE + "assets/img/sunday-night-swarm.jpg", alt: epName(e) });
+    const sec = ym.s | 0;
+    seoLD({ "@context": "https://schema.org", "@type": "TVEpisode", "@id": url + "#episode", name: epName(e), episodeNumber: e.n, datePublished: e.date, url, description: seoClip(e.summary.join(" "), 300), inLanguage: "en-US",
+      partOfSeries: { "@id": SEO_BASE + "#sunday-night-swarm" }, image: SEO_BASE + "assets/img/sunday-night-swarm.jpg", duration: sec ? `PT${Math.floor(sec / 60)}M${sec % 60}S` : undefined, publisher: SEO_ORG,
+      actor: epSlugs(e).map(bySlug).filter(w => w && w.category !== "Tag Team").map(w => ({ "@type": "Person", name: w.name, url: SEO_BASE + wHref(w.slug) })) });
+    seoLD({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [["Home", SEO_BASE + "home.html"], ["Episodes", SEO_BASE + "episodes.html"], [`Episode ${e.n}`, url]].map(([name, item], i) => ({ "@type": "ListItem", position: i + 1, name, item })) });
+  }
   try {
+    if (page === "episode") seoEpisode();
+    else if (page === "episodes") seoSeries();
     if (PAGE_NAMES[page] || page === "home") seoWebPage();
     if (page === "wrestler") seoWrestler();
     else if (page === "roster") seoRoster();

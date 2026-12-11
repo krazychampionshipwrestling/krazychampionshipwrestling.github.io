@@ -439,3 +439,13 @@ html.kcw-app .in-app-msg{display:block}
 .short-link{font-family:var(--cond);text-transform:uppercase;letter-spacing:.12em;font-size:.95rem;color:var(--muted);margin-top:6px}
 .code-banner .short-link{flex-basis:100%;text-align:center;margin-top:0}
 .short-link b{color:var(--gold2)}
+
+/* Written sections (episode recaps, wrestler history, KCW timeline) */
+.prose{max-width:62em}
+.prose p,.prose li{line-height:1.7;color:#d9d5cb}
+.prose h3{margin:1.3em 0 .4em;color:var(--gold)}
+.prose a,.seg-list a{text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(245,184,0,.45)}
+.prose ul,.prose ol{padding-left:1.25em}
+.seg-list{list-style:none;padding:0;margin:.6em 0 1em}
+.seg-list li{padding:.45em 0;border-bottom:1px solid var(--line)}
+.seg-list a.ts{display:inline-block;min-width:3.4em;font-family:var(--cond);letter-spacing:.06em;color:var(--orange);text-decoration:none}
