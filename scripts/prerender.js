@@ -12,6 +12,7 @@ const BASE = "https://krazychampionshipwrestling.github.io/";
 global.window = {};
 require(path.join(ROOT, "data", "roster.js"));
 require(path.join(ROOT, "data", "episodes.js"));
+const STUBS = new Set(require(path.join(ROOT, "scripts", "seo-stubs.js")));
 const ROSTER = window.KCW_ROSTER, EPISODES = window.KCW_EPISODES; delete global.window;
 
 const MIME = { ".js": "application/javascript", ".css": "text/css", ".json": "application/json" };
@@ -60,10 +61,11 @@ async function render(srcHtml, url, post) {
   const tpl = fs.readFileSync(path.join(ROOT, "wrestler.html"), "utf8");
   fs.mkdirSync(path.join(ROOT, "roster"), { recursive: true });
   for (const w of ROSTER) {
-    const html = await render(tpl, BASE + "wrestler.html?w=" + encodeURIComponent(w.slug), d => {
+    let html = await render(tpl, BASE + "wrestler.html?w=" + encodeURIComponent(w.slug), d => {
       d.body.setAttribute("data-slug", w.slug);
       const base = d.createElement("base"); base.href = BASE; d.head.insertBefore(base, d.head.firstChild.nextSibling);
     });
+    if (STUBS.has(w.slug)) html = html.replace(/<meta name="robots" content="[^"]*">/, '<meta name="robots" content="noindex,follow">');
     fs.writeFileSync(path.join(ROOT, "roster", w.slug + ".html"), html);
   }
   console.log("rendered", ROSTER.length, "roster pages");

@@ -7,6 +7,7 @@ global.window = {};
 require(path.join(__dirname, "..", "data", "roster.js"));
 require(path.join(__dirname, "..", "data", "episodes.js"));
 const R = window.KCW_ROSTER, EP = window.KCW_EPISODES;
+const STUBS = new Set(require("./seo-stubs.js")); // thin roster pages: noindex,follow, not listed here
 const BASE = "https://krazychampionshipwrestling.github.io/";
 const today = process.env.SITEMAP_DATE || new Date().toLocaleDateString("en-CA", { timeZone: "America/New_York" });
 let dirty = new Set(); try { dirty = new Set(cp.execSync("git status --porcelain -uall", { cwd: path.join(__dirname, ".."), stdio: ["ignore", "pipe", "ignore"] }).toString().split("\n").map(l => l.slice(3).trim()).filter(Boolean)); } catch (e) {}
@@ -17,7 +18,7 @@ const dynamic = new Set(["", "home.html", "roster.html", "videos.html", "events.
 const file = p => p === "" ? "index.html" : p.endsWith("/") ? p + "index.html" : p;
 const urls = pages.map(([p, pr, cf]) => ({ loc: BASE + p, pr, cf, lm: dynamic.has(p) ? gitDate(file(p), ...DATA) : gitDate(file(p)) }))
   .concat(EP.map(e => ({ loc: BASE + "swarm/" + e.slug + ".html", pr: "0.8", cf: "monthly", lm: gitDate("swarm/" + e.slug + ".html", "data/episodes.js") })))
-  .concat(R.map(w => ({ loc: BASE + "roster/" + encodeURIComponent(w.slug) + ".html", pr: "0.7", cf: "monthly", lm: gitDate("roster/" + w.slug + ".html", "data/roster.js") })));
+  .concat(R.filter(w => !STUBS.has(w.slug)).map(w => ({ loc: BASE + "roster/" + encodeURIComponent(w.slug) + ".html", pr: "0.7", cf: "monthly", lm: gitDate("roster/" + w.slug + ".html", "data/roster.js") })));
 const xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
   urls.map(u => `  <url><loc>${u.loc.replace(/&/g, "&amp;")}</loc><lastmod>${u.lm}</lastmod><changefreq>${u.cf}</changefreq><priority>${u.pr}</priority></url>`).join("\n") + "\n</urlset>\n";
 fs.writeFileSync(path.join(__dirname, "..", "sitemap.xml"), xml);
