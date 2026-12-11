@@ -115,3 +115,6 @@ The generated `roster/*.html` pages are shipped through the deploy workflow's `_
 
 ### Episodes and written content
 `data/episodes.js` holds the real facts for each Sunday Night SWARM episode (from KCW's official YouTube titles, descriptions and chapters) plus the dated KCW timeline. Add a block there when a new episode posts, then run the four commands above (the prerender writes `episodes.html`, `swarm/episode-N.html` and every roster page). Wrestler pages build their "in KCW" section from `data/episodes.js`, `data/yt-meta.js` and the `intro` / `matches` fields in `data/roster.js`. Only publish facts KCW has published.
+
+### Thin roster pages (noindex)
+`scripts/seo-stubs.js` lists roster pages that are still thin. `prerender.js` gives them `<meta name="robots" content="noindex,follow">` and `gen-sitemap.js` leaves them out of `sitemap.xml`. They stay linked from `roster.html` and are not blocked in `robots.txt`. When a wrestler gets a real bio, remove the slug from that list and re-run both scripts.
