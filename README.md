@@ -9,8 +9,8 @@ Open `index.html` in a browser to preview the splash page, then use **Click here
 | `index.html` | Splash: official KCW logo and a “Click here to join the Hive” button that enters the site |
 | `home.html` | Home: logo, next show and countdown, roster preview, latest matches, socials |
 | `roster.html` | Full roster grid with filters and search. Click a card to open the bio |
-| `wrestler.html?w=<slug>` | Individual bio page: photo, bio, stats, socials, KCW intro video, match history |
-| `events.html` | Upcoming shows (Sunday Night Swarm) and past events |
+| `roster/<slug>.html` | Individual bio page: photo, bio, stats, socials, KCW intro video, match history |
+| `events.html` | Upcoming shows (Sunday Night SWARM) and past events |
 | `videos.html` | KCW match videos, official uploads, Tron intros, TikTok intros |
 | `about.html` | About KCW / The Hive, our stance, staff, sponsors |
 | `contact.html` | Follow / contact on YouTube, TikTok, Instagram, Facebook, Threads, and email |
@@ -97,4 +97,18 @@ The site logo is the official KCW YouTube channel avatar (highest-resolution off
 
 - Every page has its own `<title>`, description, canonical URL, Open Graph and Twitter tags, and JSON-LD structured data. Wrestler pages (`wrestler.html?w=<slug>`) and the roster, home, videos and shows pages build their tags and JSON-LD from `data/roster.js` and `data/site.js` automatically (`js/main.js`, "SEO" section).
 - After adding or removing roster members, regenerate the sitemap: `node scripts/gen-sitemap.js` (writes `sitemap.xml` with every `wrestler.html?w=<slug>` URL).
-- When a new Sunday Night Swarm episode is added to `pastEvents` in `data/site.js` (title containing "Episode N" plus the `youtube` id), the TVSeries and VideoObject structured data pick it up automatically.
+- When a new Sunday Night SWARM episode is added to `pastEvents` in `data/site.js` (title containing "Episode N" plus the `youtube` id), the TVSeries and VideoObject structured data pick it up automatically.
+
+## SEO build (search engines, link previews, AI crawlers)
+The site is JavaScript-driven, so the pages are also **pre-rendered** into plain HTML for crawlers that don't run scripts (the script still runs and rebuilds everything for visitors).
+After changing `data/site.js`, `data/roster.js`, `js/main.js` or any page, from the repo root run:
+
+```
+npm i jsdom                      # once, in any folder; then: export NODE_PATH=<that folder>/node_modules
+node scripts/sync-yt-meta.js     # refreshes data/yt-meta.js (real titles/dates of YouTube uploads, for VideoObject markup)
+node scripts/prerender.js        # re-renders the main pages and writes roster/<slug>.html for every roster member
+node scripts/gen-sitemap.js      # rebuilds sitemap.xml (git dates for lastmod)
+```
+Roster profile URLs are `roster/<slug>.html` (canonical). `wrestler.html?w=<slug>` still works and points to the canonical page.
+IndexNow: the key file `e047272d6eb60b6fde71b14641189691.txt` is at the site root; after publishing, ping Bing/Yandex etc. by POSTing changed URLs to `https://api.indexnow.org/indexnow` (`host`, `key`, `keyLocation`, `urlList`).
+The generated `roster/*.html` pages are shipped through the deploy workflow's `_payload` mechanism (chunks `assets.tar.b64.bd` and `.be` hold a plain tar of the `roster/` folder, unpacked at deploy). After re-running `scripts/prerender.js`, re-pack them with `tar -cf - roster | base64 -w0 | split -b 760000 - /tmp/rp_` and commit the pieces under the next unused chunk names (for example `assets.tar.b64.bf`, `.bg`) so they unpack after the earlier ones.
