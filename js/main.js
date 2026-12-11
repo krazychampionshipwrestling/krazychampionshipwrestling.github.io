@@ -7,7 +7,7 @@
   const ytUrl = id => `https://www.youtube.com/watch?v=${id}`;
 
   function merchMailto(name, title) {
-    const addr = S.merchEmail || S.email;
+    const addr = S.email;
     const subject = `KCW Merch Inquiry: ${name} Concept Tee`;
     const body = `Hi KCW,\n\nI'm interested in the ${title || (name + " concept tee")}.\n\nSize:\nQuantity:\n\nThanks!`;
     return `mailto:${addr}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
@@ -408,7 +408,7 @@
     merch() {
       const shopsW = R.filter(w => w.merch && w.merch.type === "shop");
       genAfter(".page-hero", `<h2>KCW merch and the <span class="gold">wrestlers behind it</span></h2>
-        <p>Official KCW gear ships from the <a href="${S.merchUrl}" target="_blank" rel="noopener">official KCW Spreadshop</a>. ${shopsW.map(w => { const lo = Math.min(...w.merch.products.map(x => x.price)); return `${rLink(w.slug, w.name)} has an official ${esc(w.merch.brand)} shop with ${w.merch.products.length} items from ${money(lo)}.`; }).join(" ")} ${R.filter(w => w.merch && w.merch.store).map(w => `${rLink(w.slug, w.name)} also has an official store, linked on the concept tee card below.`).join(" ")} Every other roster member has a concept tee on their profile. To order a concept tee or ask about merch, email <a href="mailto:${esc(S.merchEmail || S.email)}">${esc(S.merchEmail || S.email)}</a>. See the wrestlers in action on <a href="episodes.html">Sunday Night SWARM</a> (every Sunday at 7 PM ET, only on YouTube) and browse the full <a href="roster.html">KCW roster</a>.</p>`);
+        <p>Official KCW gear ships from the <a href="${S.merchUrl}" target="_blank" rel="noopener">official KCW Spreadshop</a>. ${shopsW.map(w => { const lo = Math.min(...w.merch.products.map(x => x.price)); return `${rLink(w.slug, w.name)} has an official ${esc(w.merch.brand)} shop with ${w.merch.products.length} items from ${money(lo)}.`; }).join(" ")} ${R.filter(w => w.merch && w.merch.store).map(w => `${rLink(w.slug, w.name)} also has an official store, linked on the concept tee card below.`).join(" ")} Every other roster member has a concept tee on their profile. To order a concept tee or ask about merch, email <a href="mailto:${esc(S.email)}">${esc(S.email)}</a>. See the wrestlers in action on <a href="episodes.html">Sunday Night SWARM</a> (every Sunday at 7 PM ET, only on YouTube) and browse the full <a href="roster.html">KCW roster</a>.</p>`);
       const box = $("#official-merch");
       if (box) {
         const img = S.merchImage ? `<img src="${S.merchImage}" alt="Official Krazy Championship Wrestling merch from the KCW Spreadshop">` : "";
@@ -429,7 +429,7 @@
       $("#big-socials").innerHTML = S.socials.map(s => `<a href="${s.url}" target="_blank" rel="noopener">${ICONS[s.type] || ICONS.website}<b>${s.label}</b><span class="muted">${esc(s.handle)}</span></a>`).join("");
       const box = $("#contact-email");
       if (box && S.email) {
-        box.innerHTML = `<div class="eyebrow">Email</div><h2 style="margin:.2em 0 .4em"><a href="mailto:${esc(S.email)}">${esc(S.email)}</a></h2><p class="muted" style="margin:0">For bookings, sponsorships and talent inquiries. This is the address listed on KCW's official Facebook page.</p>`;
+        box.innerHTML = `<div class="eyebrow">Email</div><h2 style="margin:.2em 0 .4em"><a href="mailto:${esc(S.email)}">${esc(S.email)}</a></h2><p class="muted" style="margin:0">For bookings, sponsorships and talent inquiries. This is the official KCW email.</p>`;
       }
       const sl = $("#contact-slogan");
       if (sl && S.slogan) sl.textContent = S.slogan;
