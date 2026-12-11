@@ -200,7 +200,7 @@ section.block{padding:64px 0}
 body.splash-page{
   min-height:100dvh;
   display:flex;
-  align-items:center;
+  align-items:safe center;
   justify-content:center;
   position:relative;
 }
@@ -230,8 +230,8 @@ body.splash-page::after{
   display:flex;
   flex-direction:column;
   align-items:center;
-  justify-content:center;
-  gap:clamp(18px,3.4vh,32px);
+  justify-content:safe center;
+  gap:clamp(14px,2.6vh,28px);
   padding:28px 20px 40px;
   text-align:center;
 }
@@ -449,3 +449,13 @@ html.kcw-app .in-app-msg{display:block}
 .seg-list{list-style:none;padding:0;margin:.6em 0 1em}
 .seg-list li{padding:.45em 0;border-bottom:1px solid var(--line)}
 .seg-list a.ts{display:inline-block;min-width:3.4em;font-family:var(--cond);letter-spacing:.06em;color:var(--orange);text-decoration:none}
+
+/* Splash page: visible intro and explore links (crawlable links from the root URL) */
+.splash-about{position:relative;z-index:1;max-width:640px;margin:6px auto 0;animation:splashIn .9s ease .34s both}
+.splash-about h1{margin:0 0 8px;font-family:var(--cond);font-weight:600;font-size:clamp(.95rem,2.4vw,1.2rem);line-height:1.35;letter-spacing:.08em;text-transform:uppercase;color:var(--gold2)}
+.splash-about p{margin:0;font-family:var(--body,Inter),sans-serif;font-size:clamp(.86rem,1.9vw,.98rem);line-height:1.65;color:#d9d5cb}
+.splash-nav{position:relative;z-index:1;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 10px;max-width:680px;margin:2px auto 0;animation:splashIn .9s ease .4s both}
+.splash-nav a{display:inline-block;padding:8px 16px;border:1px solid rgba(245,184,0,.55);border-radius:999px;background:rgba(7,7,7,.55);font-family:var(--cond);font-weight:600;text-transform:uppercase;letter-spacing:.14em;font-size:.82rem;line-height:1.2;color:var(--gold);text-decoration:none;transition:color .2s,border-color .2s,background .2s}
+.splash-nav a:hover,.splash-nav a:focus-visible{color:var(--black);background:var(--gold);border-color:var(--gold)}
+@media (max-width:600px){.splash-nav{gap:7px 7px}.splash-nav a{padding:7px 12px;font-size:.76rem;letter-spacing:.1em}}
+@media (min-width:601px) and (max-height:860px){.splash-logo{max-height:32vh;width:min(360px,60vw)}.splash{padding-top:18px;padding-bottom:26px}}
