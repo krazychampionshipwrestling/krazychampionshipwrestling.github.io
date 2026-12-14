@@ -474,3 +474,67 @@ html.kcw-app .in-app-msg{display:block}
 .news-date{font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
 .news-more{font-weight:700;font-size:.9rem;color:var(--gold);text-decoration:none}
 .news-more:hover{text-decoration:underline}
+
+/* Splash page: social icon row (splash doubles as a link hub) */
+.splash-socials-block{
+  position:relative;z-index:1;
+  display:flex;flex-direction:column;align-items:center;
+  gap:12px;
+  width:100%;max-width:640px;
+  animation:splashIn .9s ease both;
+}
+.splash-socials-kicker{
+  margin:0;
+  font-family:var(--cond);font-weight:600;text-transform:uppercase;
+  letter-spacing:.3em;text-indent:.3em;
+  font-size:clamp(.7rem,1.9vw,.86rem);
+  color:var(--gold2);
+}
+.splash-socials{
+  display:flex;flex-wrap:wrap;justify-content:center;align-items:center;
+  gap:12px;
+}
+.splash-social{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:52px;height:52px;
+  border-radius:50%;
+  border:1px solid var(--line);
+  background:rgba(15,15,16,.72);
+  box-shadow:0 4px 14px rgba(0,0,0,.45);
+  transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease,background .18s ease;
+}
+.splash-social svg{width:30px;height:30px;display:block}
+.splash-social:hover,.splash-social:focus-visible{
+  transform:translateY(-3px);
+  border-color:var(--gold);
+  background:rgba(245,184,0,.12);
+  box-shadow:0 8px 22px rgba(245,184,0,.28);
+}
+.splash-social:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+.splash-yt-cta{
+  display:flex;flex-direction:column;align-items:center;gap:10px;
+  margin-top:2px;
+}
+.splash-yt-cta p{
+  margin:0;max-width:36em;
+  font-family:var(--body,"Inter",sans-serif);
+  font-size:clamp(.84rem,1.9vw,.96rem);line-height:1.55;
+  color:#e4e0d6;
+}
+.splash-yt-cta p b{color:var(--gold);font-weight:600}
+.splash-subscribe{
+  padding:10px 22px;min-height:44px;
+  font-size:.86rem;
+}
+.splash-subscribe:hover{color:var(--black)}
+@media (max-width:600px){
+  .splash-socials{gap:10px}
+  .splash-social{width:48px;height:48px}
+  .splash-social svg{width:28px;height:28px}
+}
+@media (max-width:360px){
+  .splash-socials{gap:8px}
+  .splash-social{width:44px;height:44px}
+  .splash-social svg{width:26px;height:26px}
+}
+@media (prefers-reduced-motion:reduce){.splash-social{transition:none}}
