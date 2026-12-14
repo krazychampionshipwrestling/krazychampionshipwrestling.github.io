@@ -19,13 +19,13 @@
   const money = n => "$" + Number(n).toFixed(2);
   function shopCard(w, p) {
     const m = w.merch;
-    return `<article class="shop-card"><a class="shop-img" href="${esc(p.url)}" target="_blank" rel="noopener" aria-label="${esc(m.brand + " " + p.name + " for " + money(p.price) + ": buy now")}"><img src="${esc(p.image)}" alt="${esc(p.alt || (m.brand + " " + p.name))}" loading="lazy" width="1000" height="1000"><span class="shop-price">${money(p.price)}</span></a>
-      <div class="shop-body"><div class="shop-kind">${esc(m.brand)}</div><h3>${esc(p.name)}</h3><p class="shop-line">${esc(p.line || "")}</p>
+    return `<article class="shop-card"><a class="shop-img" href="${esc(p.url)}" target="_blank" rel="noopener" aria-label="${esc((p.brand || m.brand) + " " + p.name + " for " + money(p.price) + ": buy now")}"><img src="${esc(p.image)}" alt="${esc(p.alt || ((p.brand || m.brand) + " " + p.name))}" loading="lazy" width="1000" height="1000"><span class="shop-price">${money(p.price)}</span></a>
+      <div class="shop-body"><div class="shop-kind">${esc(p.brand || m.brand)}</div><h3>${esc(p.name)}</h3><p class="shop-line">${esc(p.line || "")}</p>
       <a class="btn shop-buy" href="${esc(p.url)}" target="_blank" rel="noopener">Buy now <span aria-hidden="true">&rarr;</span></a></div></article>`;
   }
   function shopSection(w, opts) {
     const m = w.merch, o = opts || {}, lo = Math.min(...m.products.map(p => p.price));
-    const hero = [m.products.find(p => p.id === "mens-hoodie"), m.products.find(p => p.id === "mens-tshirt"), m.products.find(p => p.id === "mug")].filter(Boolean);
+    const hero = [m.products.find(p => p.id === "mens-hoodie"), m.products.find(p => p.id === "mens-tshirt"), m.products.find(p => p.id === "mug") || m.products.find(p => p.id === "contrast-mug")].filter(Boolean);
     return `<div class="shop ${o.compact ? "shop-compact" : ""}">
       <div class="shop-hero"><div class="shop-hero-copy"><div class="eyebrow">Official ${esc(w.name)} Merch</div>
         <h2>${o.compact ? esc(w.name) : "Official"} <span class="gold">${o.compact ? "Official Merch" : esc(w.name) + " Merch"}</span></h2>
@@ -472,7 +472,7 @@
   function seoShopLD(w, pageUrl) {
     const m = w.merch;
     seoLD({ "@context": "https://schema.org", "@type": "ItemList", name: `${w.name} official merch (${m.brand})`, url: SEO_BASE + (pageUrl || wHref(w.slug)), numberOfItems: m.products.length,
-      itemListElement: m.products.map((p, i) => ({ "@type": "ListItem", position: i + 1, item: { "@type": "Product", name: `${m.brand} ${p.name}`, description: `${m.brand} ${p.name}, official merch from ${w.name} (${w.nickname}). ${p.line}`, image: seoAbs(p.image), sku: p.url.split("sellable=")[1].split("&")[0], brand: { "@type": "Brand", name: m.brand }, offers: { "@type": "Offer", url: p.url, price: Number(p.price).toFixed(2), priceCurrency: "USD", itemCondition: "https://schema.org/NewCondition", seller: { "@type": "Organization", name: "Pro Wrestling Merch (Spreadshop)", url: m.shopUrl } } } })) });
+      itemListElement: m.products.map((p, i) => ({ "@type": "ListItem", position: i + 1, item: { "@type": "Product", name: `${p.brand || m.brand} ${p.name}`, description: `${p.brand || m.brand} ${p.name}, official merch from ${w.name} (${w.nickname}). ${p.line}`, image: seoAbs(p.image), sku: p.url.split("sellable=")[1].split("&")[0], brand: { "@type": "Brand", name: p.brand || m.brand }, offers: { "@type": "Offer", url: p.url, price: Number(p.price).toFixed(2), priceCurrency: "USD", itemCondition: "https://schema.org/NewCondition", seller: { "@type": "Organization", name: "Pro Wrestling Merch (Spreadshop)", url: m.shopUrl } } } })) });
   }
   function seoWrestler() {
     const w = R.find(x => x.slug === wSlug()); if (!w) { seoMeta("name", "robots", "noindex"); return; }
