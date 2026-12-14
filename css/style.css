@@ -459,3 +459,18 @@ html.kcw-app .in-app-msg{display:block}
 .splash-nav a:hover,.splash-nav a:focus-visible{color:var(--black);background:var(--gold);border-color:var(--gold)}
 @media (max-width:600px){.splash-nav{gap:7px 7px}.splash-nav a{padding:7px 12px;font-size:.76rem;letter-spacing:.1em}}
 @media (min-width:601px) and (max-height:860px){.splash-logo{max-height:32vh;width:min(360px,60vw)}.splash{padding-top:18px;padding-bottom:26px}}
+
+/* Wrestler's own website: prominent CTA, and the outside-news section (verte840.com pages) */
+.site-cta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:16px 0 4px;padding:14px 16px;border:1px solid var(--gold);border-radius:12px;background:linear-gradient(135deg,rgba(245,184,0,.16),rgba(245,184,0,.04))}
+.site-cta .site-btn{font-size:1.02rem;padding:12px 20px}
+.site-cta .site-host{font-weight:700;letter-spacing:.04em;color:var(--gold)}
+.bio a{color:var(--gold);font-weight:700;text-decoration:underline}
+.news-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:14px}
+.news-card{display:flex;flex-direction:column;gap:6px;padding:18px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.03)}
+.news-card h3{margin:0;font-size:1.08rem;line-height:1.25}
+.news-card h3 a{color:inherit;text-decoration:none}
+.news-card h3 a:hover{color:var(--gold)}
+.news-card p{margin:0;color:var(--muted,#b9b9b9);font-size:.92rem;flex:1}
+.news-date{font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.news-more{font-weight:700;font-size:.9rem;color:var(--gold);text-decoration:none}
+.news-more:hover{text-decoration:underline}

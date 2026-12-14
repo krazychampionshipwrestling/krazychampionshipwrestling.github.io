@@ -83,7 +83,7 @@ window.KCW_ROSTER = [
   {
     slug: "vertabreaker", name: "Vertabreaker", nickname: "Local Hardcore Legend", category: "Singles",
     photo: "assets/roster/vertabreaker.jpg",
-    bio: "This local hardcore legend has recently made his return and is picking up right where he left off. He has shown already that nobody is safe. He has vowed to get Primal and solve any Conflict in KCW.",
+    bio: "This local hardcore legend has recently made his return and is picking up right where he left off. He has shown already that nobody is safe. He has vowed to get Primal and solve any Conflict in KCW. Follow his official site, verte840.com, for his news, history, bookings and merch.",
     bioSource: "KCW TikTok/Instagram 'Introducing the KCW Roster' (Sept 27, 2026)",
     stats: [
       { label: "Hometown", value: "Providence, Rhode Island", source: KCW_CAGEMATCH },
@@ -94,11 +94,136 @@ window.KCW_ROSTER = [
       { label: "Nicknames", value: "The One Man Riot, Verte 840, The 4-Dimension Wrestler", source: KCW_CAGEMATCH }
     ],
     socials: [
-      { type: "facebook", url: "https://www.facebook.com/cmcverte" },
-      { type: "youtube", url: "https://www.youtube.com/@egotv-presents" },
-      { type: "website", url: "https://www.verte840.com" }
+      {
+        "type": "website",
+        "url": "https://verte840.com",
+        "handle": "verte840.com"
+      },
+      {
+        "type": "facebook",
+        "url": "https://www.facebook.com/verte.840",
+        "handle": "verte.840"
+      },
+      {
+        "type": "instagram",
+        "url": "https://www.instagram.com/verte.840",
+        "handle": "@verte.840"
+      },
+      {
+        "type": "tiktok",
+        "url": "https://www.tiktok.com/@verte.840",
+        "handle": "@verte.840"
+      },
+      {
+        "type": "youtube",
+        "url": "https://www.youtube.com/@egotv-presents",
+        "handle": "EGOtv"
+      }
     ],
-    merch: { type: "concept", image: "assets/merch/vertabreaker-tee.jpg", design: "assets/merch/vertabreaker-design.jpg", title: "Vertabreaker Tron concept tee", kind: "tron", store: { label: "Cottonmouth Club eShop", url: "https://cottonmouth-club.myspreadshop.com/", source: "Linked from the eShop announcement on his official site, verte840.com" }, source: "Official KCW Tron title card (YouTube: Vertabreaker KCW Tron)" },
+    site: {
+      "url": "https://verte840.com",
+      "display": "verte840.com",
+      "label": "Visit the Official Vertabreaker Site"
+    },
+    merch: {
+      "type": "shop",
+      "brand": "Verte 840",
+      "displayName": "Vertabreaker",
+      "seller": {
+        "name": "CottonMouth Club eShop (Spreadshop)",
+        "url": "https://cottonmouth-club.myspreadshop.com/"
+      },
+      "shopName": "CottonMouth Club eShop",
+      "shopUrl": "https://cottonmouth-club.myspreadshop.com/",
+      "source": "the official CottonMouth Club eShop, linked from verte840.com (product names, prices and photos)",
+      "blurb": "Official Vertabreaker gear from the CottonMouth Club eShop, the store linked on verte840.com. The \"I Smoke Twice as Much\" catchphrase is back on a tee and a sticker.",
+      "metaLine": "tee & sticker",
+      "products": [
+        {
+          "id": "polycotton-tshirt",
+          "name": "Unisex Poly/Cotton T-Shirt",
+          "price": 25.49,
+          "url": "https://cottonmouth-club.myspreadshop.com/verte+840+i+smoke+twice+as+much-A6a3b8e354d82e57bc304dc02?productType=1130&sellable=ZNJrvmr30xSQpMN5ZrMD-1130-7&appearance=2",
+          "image": "assets/merch/vertabreaker/verte-840-polycotton-tshirt.webp",
+          "alt": "Verte 840: I Smoke Twice as Much Unisex Poly/Cotton T-Shirt, official Vertabreaker merch: white Verte 840 logo on black",
+          "line": "Vertabreaker's catchphrase, back for the 2020s.",
+          "brand": "Verte 840: I Smoke Twice as Much"
+        },
+        {
+          "id": "sticker",
+          "name": "Sticker Size S (4\" x 4\")",
+          "price": 2.49,
+          "url": "https://cottonmouth-club.myspreadshop.com/verte+840+i+smoke+twice+as+much-A6a3b8e354d82e57bc304dc02?productType=1459&sellable=ZNJrvmr30xSQpMN5ZrMD-1459-215&appearance=842",
+          "image": "assets/merch/vertabreaker/verte-840-sticker.webp",
+          "alt": "Verte 840: I Smoke Twice as Much glossy transparent sticker, official Vertabreaker merch",
+          "line": "Waterproof vinyl for your laptop, bumper or wall.",
+          "brand": "Verte 840: I Smoke Twice as Much"
+        }
+      ]
+    },
+    news: {
+      "heading": "Latest from verte840.com",
+      "sourceName": "verte840.com",
+      "moreUrl": "https://verte840.com/news/",
+      "moreLabel": "Read all the news on verte840.com",
+      "intro": "News, announcements and new videos from his official website, verte840.com.",
+      "items": [
+        {
+          "title": "Vertabreaker is BACK!!!!!",
+          "date": "2026-06-29",
+          "url": "https://cmcverte.wordpress.com/2026/06/29/vertabreaker-is-back/",
+          "excerpt": "Vertabreaker returns to the ring after 22 years away, and his site has the full story of the comeback."
+        },
+        {
+          "title": "One Man Riot CAWs",
+          "date": "2026-06-27",
+          "url": "https://cmcverte.wordpress.com/2026/06/27/one-man-riot-caws/",
+          "excerpt": "Screen grabs of the upcoming One Man Riot create-a-wrestler for WWE 2K25, with face and heel versions and alternate gear for each."
+        },
+        {
+          "title": "LE O.M.R. Shirt",
+          "date": "2026-06-24",
+          "url": "https://cmcverte.wordpress.com/2026/06/24/le-o-m-r-shirt/",
+          "excerpt": "A Limited Edition One Man Riot shirt with the original badge logo, sold online only and not planned for a reprint."
+        },
+        {
+          "title": "eShop is Open and Live",
+          "date": "2026-06-24",
+          "url": "https://cmcverte.wordpress.com/2026/06/24/eshop-is-open-and-live/",
+          "excerpt": "The official eShop is open, starting with a Verte 840 shirt and the Limited Edition O.M.R. shirt."
+        },
+        {
+          "title": "EGOtv Channel is getting a redesign",
+          "date": "2026-06-22",
+          "url": "https://cmcverte.wordpress.com/2026/06/22/egotv-channel-is-getting-a-redesign/",
+          "excerpt": "The EGOtv YouTube channel, the video home for his sites, is getting a fresh look and better-organized playlists."
+        },
+        {
+          "title": "New video posted",
+          "date": "2025-10-11",
+          "url": "https://cmcverte.wordpress.com/2025/10/11/new-video-posted/",
+          "excerpt": "EGOtv shares The Hardcore War, covering Vertabreaker’s three-match battle with LiveWire Dave Padula, ending in a barbed-wire match."
+        },
+        {
+          "title": "EGOtv Releases New Vertabreaker Video",
+          "date": "2025-10-05",
+          "url": "https://cmcverte.wordpress.com/2025/10/05/egotv-releases-new-vertabreaker-video/",
+          "excerpt": "A new EGOtv video looks back at the Combat Zone Wrestling invasion of Primal Conflict and the fight over Vertabreaker’s title."
+        },
+        {
+          "title": "Watch Vertabreaker’s Top Wrestling and Hardcore Moments",
+          "date": "2025-09-17",
+          "url": "https://cmcverte.wordpress.com/2025/09/17/two-highlight-videos-are-now-uploaded/",
+          "excerpt": "Two highlight videos are up: one of his best in-ring wrestling and one of his hardest-hitting hardcore brawling."
+        },
+        {
+          "title": "First News & Info Drop",
+          "date": "2025-09-02",
+          "url": "https://cmcverte.wordpress.com/2025/09/02/first-news-info-drop/",
+          "excerpt": "The CMC Camp adds new Vertabreaker models, variants and CAWs to WWE 2K25 Community Creations."
+        }
+      ]
+    },
     intro: { youtube: "gcMrXoAlM04", tiktok: KCW_TT + "7690353191942196511" },
     matches: [
       { title: "HOW DID HE LAND THAT?! (KCW short)", youtube: "C4KvY5hCB_0", promotion: "KCW", kcw: true },
@@ -708,11 +833,150 @@ window.KCW_ROSTER = [
   {
     slug: "one-man-riot", name: "The One Man Riot", nickname: "", category: "Singles",
     photo: "assets/roster/one-man-riot.jpg",
-    bio: "Not much is known about this man. He is there when the heat is turned up. He is there to cause chaos. He is there to hurt people. Is he…maybe he is.",
+    bio: "Not much is known about this man. He is there when the heat is turned up. He is there to cause chaos. He is there to hurt people. Is he…maybe he is. Find the latest news and official merch at verte840.com.",
     bioSource: "KCW Facebook reel 'Introducing the KCW Roster' (Nov 13, 2026)",
     stats: [],
-    socials: [],
-    merch: { type: "concept", image: "assets/merch/one-man-riot-concept.webp", design: "assets/roster/one-man-riot.jpg", title: "The One Man Riot concept tee", kind: "intro-card", source: "Official KCW intro title card (Facebook reel: Introducing the KCW Roster — The One Man Riot). No YouTube Tron upload found." },
+    socials: [
+      {
+        "type": "website",
+        "url": "https://verte840.com",
+        "handle": "verte840.com"
+      },
+      {
+        "type": "facebook",
+        "url": "https://www.facebook.com/verte.840",
+        "handle": "verte.840"
+      },
+      {
+        "type": "instagram",
+        "url": "https://www.instagram.com/verte.840",
+        "handle": "@verte.840"
+      },
+      {
+        "type": "tiktok",
+        "url": "https://www.tiktok.com/@verte.840",
+        "handle": "@verte.840"
+      },
+      {
+        "type": "youtube",
+        "url": "https://www.youtube.com/@egotv-presents",
+        "handle": "EGOtv"
+      }
+    ],
+    site: {
+      "url": "https://verte840.com",
+      "display": "verte840.com",
+      "label": "Visit the Official One Man Riot Site"
+    },
+    merch: {
+      "type": "shop",
+      "brand": "One Man Riot",
+      "displayName": "One Man Riot",
+      "seller": {
+        "name": "CottonMouth Club eShop (Spreadshop)",
+        "url": "https://cottonmouth-club.myspreadshop.com/"
+      },
+      "shopName": "CottonMouth Club eShop",
+      "shopUrl": "https://cottonmouth-club.myspreadshop.com/",
+      "source": "the official CottonMouth Club eShop, linked from verte840.com (product names, prices and photos)",
+      "blurb": "Official One Man Riot gear from the CottonMouth Club eShop, the store linked on verte840.com. The Limited Edition badge print comes as a hoodie, a tee and a baseball tee, and verte840.com says the design will not be reprinted once this run is gone.",
+      "metaLine": "hoodie, tee & baseball tee",
+      "products": [
+        {
+          "id": "mens-hoodie",
+          "name": "Men's Hoodie",
+          "price": 41.49,
+          "url": "https://cottonmouth-club.myspreadshop.com/le+one+man+riot+badge-A6a3b744a64a4496c98816835?productType=111&sellable=nAdZqgZ4A9h1x8E8Q4wX-111-22&appearance=2",
+          "image": "assets/merch/one-man-riot/le-omr-badge-mens-hoodie.webp",
+          "alt": "LE One Man Riot Badge Men's Hoodie, official One Man Riot merch: round O.M.R. badge on black",
+          "line": "The Limited Edition badge on a black hoodie.",
+          "brand": "LE One Man Riot Badge"
+        },
+        {
+          "id": "polycotton-tshirt",
+          "name": "Unisex Poly/Cotton T-Shirt",
+          "price": 25.49,
+          "url": "https://cottonmouth-club.myspreadshop.com/le+one+man+riot+badge-A6a3b744a64a4496c98816835?productType=1130&sellable=nAdZqgZ4A9h1x8E8Q4wX-1130-7&appearance=2",
+          "image": "assets/merch/one-man-riot/le-omr-badge-polycotton-tshirt.webp",
+          "alt": "LE One Man Riot Badge Unisex Poly/Cotton T-Shirt, official One Man Riot merch: round O.M.R. badge on black",
+          "line": "The original O.M.R. badge, printed on a black tee.",
+          "brand": "LE One Man Riot Badge"
+        },
+        {
+          "id": "baseball-tshirt",
+          "name": "Unisex Baseball T-Shirt",
+          "price": 29.99,
+          "url": "https://cottonmouth-club.myspreadshop.com/le+one+man+riot+badge-A6a3b744a64a4496c98816835?productType=951&sellable=nAdZqgZ4A9h1x8E8Q4wX-951-19&appearance=54",
+          "image": "assets/merch/one-man-riot/le-omr-badge-baseball-tshirt.webp",
+          "alt": "LE One Man Riot Badge Unisex Baseball T-Shirt, official One Man Riot merch: round O.M.R. badge on a black and white raglan",
+          "line": "Raglan sleeves, with the Limited Edition badge up front.",
+          "brand": "LE One Man Riot Badge"
+        }
+      ]
+    },
+    news: {
+      "heading": "Latest from verte840.com",
+      "sourceName": "verte840.com",
+      "moreUrl": "https://verte840.com/news/",
+      "moreLabel": "Read all the news on verte840.com",
+      "intro": "News, announcements and new videos from his official website, verte840.com.",
+      "items": [
+        {
+          "title": "Vertabreaker is BACK!!!!!",
+          "date": "2026-06-29",
+          "url": "https://cmcverte.wordpress.com/2026/06/29/vertabreaker-is-back/",
+          "excerpt": "Vertabreaker returns to the ring after 22 years away, and his site has the full story of the comeback."
+        },
+        {
+          "title": "One Man Riot CAWs",
+          "date": "2026-06-27",
+          "url": "https://cmcverte.wordpress.com/2026/06/27/one-man-riot-caws/",
+          "excerpt": "Screen grabs of the upcoming One Man Riot create-a-wrestler for WWE 2K25, with face and heel versions and alternate gear for each."
+        },
+        {
+          "title": "LE O.M.R. Shirt",
+          "date": "2026-06-24",
+          "url": "https://cmcverte.wordpress.com/2026/06/24/le-o-m-r-shirt/",
+          "excerpt": "A Limited Edition One Man Riot shirt with the original badge logo, sold online only and not planned for a reprint."
+        },
+        {
+          "title": "eShop is Open and Live",
+          "date": "2026-06-24",
+          "url": "https://cmcverte.wordpress.com/2026/06/24/eshop-is-open-and-live/",
+          "excerpt": "The official eShop is open, starting with a Verte 840 shirt and the Limited Edition O.M.R. shirt."
+        },
+        {
+          "title": "EGOtv Channel is getting a redesign",
+          "date": "2026-06-22",
+          "url": "https://cmcverte.wordpress.com/2026/06/22/egotv-channel-is-getting-a-redesign/",
+          "excerpt": "The EGOtv YouTube channel, the video home for his sites, is getting a fresh look and better-organized playlists."
+        },
+        {
+          "title": "New video posted",
+          "date": "2025-10-11",
+          "url": "https://cmcverte.wordpress.com/2025/10/11/new-video-posted/",
+          "excerpt": "EGOtv shares The Hardcore War, covering Vertabreaker’s three-match battle with LiveWire Dave Padula, ending in a barbed-wire match."
+        },
+        {
+          "title": "EGOtv Releases New Vertabreaker Video",
+          "date": "2025-10-05",
+          "url": "https://cmcverte.wordpress.com/2025/10/05/egotv-releases-new-vertabreaker-video/",
+          "excerpt": "A new EGOtv video looks back at the Combat Zone Wrestling invasion of Primal Conflict and the fight over Vertabreaker’s title."
+        },
+        {
+          "title": "Watch Vertabreaker’s Top Wrestling and Hardcore Moments",
+          "date": "2025-09-17",
+          "url": "https://cmcverte.wordpress.com/2025/09/17/two-highlight-videos-are-now-uploaded/",
+          "excerpt": "Two highlight videos are up: one of his best in-ring wrestling and one of his hardest-hitting hardcore brawling."
+        },
+        {
+          "title": "First News & Info Drop",
+          "date": "2025-09-02",
+          "url": "https://cmcverte.wordpress.com/2025/09/02/first-news-info-drop/",
+          "excerpt": "The CMC Camp adds new Vertabreaker models, variants and CAWs to WWE 2K25 Community Creations."
+        }
+      ]
+    },
     intro: { facebook: "https://www.facebook.com/reel/1156295647258858/" },
     matches: []
   },

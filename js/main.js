@@ -24,17 +24,35 @@
       <a class="btn shop-buy" href="${esc(p.url)}" target="_blank" rel="noopener">Buy now <span aria-hidden="true">&rarr;</span></a></div></article>`;
   }
   function shopSection(w, opts) {
-    const m = w.merch, o = opts || {}, lo = Math.min(...m.products.map(p => p.price));
-    const hero = [m.products.find(p => p.id === "mens-hoodie"), m.products.find(p => p.id === "mens-tshirt"), m.products.find(p => p.id === "mug") || m.products.find(p => p.id === "contrast-mug")].filter(Boolean);
+    const m = w.merch, o = opts || {}, lo = Math.min(...m.products.map(p => p.price)), nm = m.displayName || w.name;
+    let hero = [m.products.find(p => p.id === "mens-hoodie"), m.products.find(p => p.id === "mens-tshirt"), m.products.find(p => p.id === "mug") || m.products.find(p => p.id === "contrast-mug")].filter(Boolean);
+    if (!hero.length) hero = m.products.slice(0, 3);
     return `<div class="shop ${o.compact ? "shop-compact" : ""}">
-      <div class="shop-hero"><div class="shop-hero-copy"><div class="eyebrow">Official ${esc(w.name)} Merch</div>
-        <h2>${o.compact ? esc(w.name) : "Official"} <span class="gold">${o.compact ? "Official Merch" : esc(w.name) + " Merch"}</span></h2>
+      <div class="shop-hero"><div class="shop-hero-copy"><div class="eyebrow">Official ${esc(nm)} Merch</div>
+        <h2>${o.compact ? esc(nm) : "Official"} <span class="gold">${o.compact ? "Official Merch" : esc(nm) + " Merch"}</span></h2>
         <p>${esc(m.blurb || "")}</p>
-        <p class="shop-meta"><b>${m.products.length}</b> items &middot; from <b>${money(lo)}</b> &middot; tees, hoodies, kids, mug &amp; cap</p>
-        <p class="actions"><a class="btn shop-cta" href="${esc(m.shopUrl)}" target="_blank" rel="noopener">Shop ${esc(w.name)} Merch <span aria-hidden="true">&rarr;</span></a>${o.compact ? `<a class="btn ghost" href="${wHref(w.slug)}">${esc(w.name)} bio</a>` : `<a class="btn ghost" href="merch.html">All KCW merch</a>`}</p></div>
+        <p class="shop-meta"><b>${m.products.length}</b> items &middot; from <b>${money(lo)}</b> &middot; ${esc(m.metaLine || "tees, hoodies, kids, mug & cap")}</p>
+        <p class="actions"><a class="btn shop-cta" href="${esc(m.shopUrl)}" target="_blank" rel="noopener">Shop ${esc(nm)} Merch <span aria-hidden="true">&rarr;</span></a>${o.compact ? `<a class="btn ghost" href="${wHref(w.slug)}">${esc(w.name)} bio</a>` : `<a class="btn ghost" href="merch.html">All KCW merch</a>`}</p></div>
         <div class="shop-hero-art" aria-hidden="true">${hero.map((p, i) => `<img class="art${i}" src="${esc(p.image)}" alt="" loading="lazy">`).join("")}</div></div>
       <div class="shop-grid">${m.products.map(p => shopCard(w, p)).join("")}</div>
       <p class="muted shop-note">Orders, sizing and shipping are handled by the shop. Prices as listed on the shop. Source: ${esc(m.source)}.</p></div>`;
+  }
+  function siteCta(w) {
+    const st = w.site; if (!st) return "";
+    return `<div class="site-cta"><a class="btn site-btn" href="${esc(st.url)}" target="_blank" rel="noopener">${esc(st.label)} <span aria-hidden="true">\u2197</span></a><span class="site-host">${esc(st.display || st.url)}</span></div>`;
+  }
+  function bioHtml(w, para) {
+    const t = esc(para), st = w.site;
+    return st && st.display ? t.split(st.display).join('<a href="' + esc(st.url) + '" target="_blank" rel="noopener">' + esc(st.display) + '</a>') : t;
+  }
+  function fmtNewsDate(d) { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d || ""); if (!m) return ""; return ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][+m[2] - 1] + " " + (+m[3]) + ", " + m[1]; }
+  function newsSection(w) {
+    const n = w.news; if (!n || !n.items || !n.items.length) return "";
+    return `<section class="block news-block" id="news" style="padding-top:10px"><div class="section-head"><h2>${esc(n.heading || "Latest news")}</h2><span class="muted">${n.items.length} stories</span></div>
+      <p class="muted" style="margin-top:-6px">${esc(n.intro || "")}</p>
+      <div class="news-grid">${n.items.map(it => `<article class="news-card"><div class="news-date">${esc(fmtNewsDate(it.date))}</div><h3><a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.title)}</a></h3><p>${esc(it.excerpt || "")}</p><a class="news-more" href="${esc(it.url)}" target="_blank" rel="noopener">Read the story <span aria-hidden="true">&rarr;</span></a></article>`).join("")}</div>
+      <p class="actions" style="margin-top:18px"><a class="btn" href="${esc(n.moreUrl)}" target="_blank" rel="noopener">${esc(n.moreLabel || "More news")} <span aria-hidden="true">\u2197</span></a></p>
+      <p class="muted shop-note">Headlines and dates as posted on ${esc(n.sourceName || n.moreUrl)}. Summaries are written by KCW; the stories belong to their site.</p></section>`;
   }
   function merchCard(w) {
     const m = w.merch || {};
@@ -324,7 +342,7 @@
       root.innerHTML = `<div class="wrap"><div class="breadcrumb"><a href="roster.html">&larr; Roster</a> / ${esc(w.name)}</div>
         <div class="w-hero"><div><div class="photo">${photoHTML(w)}</div></div>
         <div><div class="nick">${esc(w.nickname)}</div><h1>${esc(w.name)}</h1><span class="tag">${esc(w.category)}</span>
-          ${w.bio ? `${esc(w.bio).split(/\n\n+/).map(p => `<p class="bio">${p}</p>`).join("")}<div class="bio-src">${esc(w.bioLabel || "Official bio")}: ${esc(w.bioSource)}</div>` : `<p style="margin:18px 0"><span class="coming">Bio coming soon</span></p>`}
+          ${siteCta(w)}${w.bio ? `${w.bio.split(/\n\n+/).map(p => `<p class="bio">${bioHtml(w, p)}</p>`).join("")}<div class="bio-src">${esc(w.bioLabel || "Official bio")}: ${esc(w.bioSource)}</div>` : `<p style="margin:18px 0"><span class="coming">Bio coming soon</span></p>`}
           ${stats ? `<table class="stats">${stats}</table>` : ""}
           ${partners.length ? `<p><span class="eyebrow">Aligned with</span><br>${partners.map(p => `<a href="${wHref(p.slug)}">${esc(p.name)}</a>`).join(" · ")}</p>` : ""}
           <div style="margin-top:16px"><div class="eyebrow" style="margin-bottom:8px">${ownSoc.length ? "Follow " + esc(w.name) : "Social media"}</div>
@@ -348,7 +366,7 @@
           ${w.merch.source ? `<p class="muted" style="font-size:.8rem">Source: ${esc(w.merch.source)}</p>` : ""}
           <p class="actions">${storeBtn(w)} <a class="btn${w.merch.store ? " ghost" : ""}" href="${merchMailto(w.name, w.merch.title)}">Order by email</a> <a class="btn ghost" href="merch.html">All merch</a></p>
           </div></div></section>` : ""}
-        <section class="block" style="padding-top:10px"><div class="section-head"><h2>Match <span class="gold">History</span></h2><span class="muted">${(w.matches || []).length} video${(w.matches || []).length === 1 ? "" : "s"}</span></div>
+        ${newsSection(w)}<section class="block" style="padding-top:10px"><div class="section-head"><h2>Match <span class="gold">History</span></h2><span class="muted">${(w.matches || []).length} video${(w.matches || []).length === 1 ? "" : "s"}</span></div>
           ${kcwM.length ? `<h3 style="color:var(--gold)">In KCW</h3><ul class="match-list">${kcwM.map(mItem).join("")}</ul>` : ""}
           ${otherM.length ? `<h3 style="margin-top:28px">Around the Independents</h3><p class="muted" style="margin-top:-6px;font-size:.9rem">Matches and appearances outside KCW, found on YouTube and wrestling databases.</p><ul class="match-list">${otherM.map(mItem).join("")}</ul>` : ""}
           ${!(w.matches || []).length ? `<span class="coming">Match videos coming soon</span>` : ""}
@@ -472,7 +490,7 @@
   function seoShopLD(w, pageUrl) {
     const m = w.merch;
     seoLD({ "@context": "https://schema.org", "@type": "ItemList", name: `${w.name} official merch (${m.brand})`, url: SEO_BASE + (pageUrl || wHref(w.slug)), numberOfItems: m.products.length,
-      itemListElement: m.products.map((p, i) => ({ "@type": "ListItem", position: i + 1, item: { "@type": "Product", name: `${p.brand || m.brand} ${p.name}`, description: `${p.brand || m.brand} ${p.name}, official merch from ${w.name} (${w.nickname}). ${p.line}`, image: seoAbs(p.image), sku: p.url.split("sellable=")[1].split("&")[0], brand: { "@type": "Brand", name: p.brand || m.brand }, offers: { "@type": "Offer", url: p.url, price: Number(p.price).toFixed(2), priceCurrency: "USD", itemCondition: "https://schema.org/NewCondition", seller: { "@type": "Organization", name: "Pro Wrestling Merch (Spreadshop)", url: m.shopUrl } } } })) });
+      itemListElement: m.products.map((p, i) => ({ "@type": "ListItem", position: i + 1, item: { "@type": "Product", name: `${p.brand || m.brand} ${p.name}`, description: `${p.brand || m.brand} ${p.name}, official merch from ${w.name} (${w.nickname}). ${p.line}`, image: seoAbs(p.image), sku: p.url.split("sellable=")[1].split("&")[0], brand: { "@type": "Brand", name: p.brand || m.brand }, offers: { "@type": "Offer", url: p.url, price: Number(p.price).toFixed(2), priceCurrency: "USD", itemCondition: "https://schema.org/NewCondition", seller: { "@type": "Organization", name: (m.seller && m.seller.name) || "Pro Wrestling Merch (Spreadshop)", url: m.shopUrl } } } })) });
   }
   function seoWrestler() {
     const w = R.find(x => x.slug === wSlug()); if (!w) { seoMeta("name", "robots", "noindex"); return; }
@@ -486,6 +504,8 @@
       description: seoClip(w.bio || lead, 300), ...(isTeam ? { sport: "Professional wrestling" } : { jobTitle: role || jobs[w.category] || "Professional wrestler", knowsAbout: "Professional wrestling" }),
       ...(isTeam ? { memberOf: SEO_ORG } : { worksFor: SEO_ORG, memberOf: SEO_ORG }), sameAs: (w.socials || []).map(s => s.url).filter(Boolean) });
     if (w.merch && w.merch.type === "shop") seoShopLD(w);
+    if (w.news && w.news.items && w.news.items.length) seoLD({ "@context": "https://schema.org", "@type": "ItemList", name: w.news.heading, url: url + "#news", numberOfItems: w.news.items.length,
+      itemListElement: w.news.items.map((it, i) => ({ "@type": "ListItem", position: i + 1, url: it.url, name: it.title })) });
     seoLD({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [["Home", SEO_BASE + "home.html"], ["Roster", SEO_BASE + "roster.html"], [w.name, url]].map(([name, item], i) => ({ "@type": "ListItem", position: i + 1, name, item })) });
   }
   function seoRoster() {
