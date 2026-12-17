@@ -31,6 +31,7 @@ window.KCW_SITE = {
   events: [],
   weekly: { title: "Sunday Night SWARM", day: 0, time: "7:00 PM ET", note: "New episode every Sunday at 7 PM ET, exclusively on YouTube." },
   pastEvents: [
+    { title: "KCW Sunday Night SWARM \u2014 Episode 3: The Hive Is Buzzing!", date: "2026-12-13", note: "KCW returns with Episode 3 of Sunday Night SWARM, packed with hard-hitting action, high-flying speed and a fired-up promo that puts the whole locker room on notice.", youtube: "ZaGgHKDx-DI" },
     { title: "KCW Sunday Night SWARM — Episode 2: The Swarm Continues!", date: "2026-12-06", note: "KCW returns with Episode 2 of Sunday Night SWARM as the journey continues inside the Hive.", youtube: "XlepjlHEW00" },
     { title: "KCW Sunday Night SWARM — Episode 1: Enter the Hive!", date: "2026-11-27", note: "Series premiere. Meet the competitors stepping into the spotlight as KCW begins its journey inside the squared circle.", youtube: "ZvF_7K061oA" },
     { title: "KCW event (10/18/2026)", date: "2026-10-18", note: "The Primal Mafia vs Jordyn Grange & Chris Black", youtube: "j1RJGqU-XBg" }
@@ -38,6 +39,7 @@ window.KCW_SITE = {
 
   /* Official KCW YouTube uploads */
   featured: [
+    { youtube: "ZaGgHKDx-DI", title: "KCW Sunday Night SWARM | Episode 3: The Hive Is Buzzing!", kind: "Episode" },
     { youtube: "XlepjlHEW00", title: "KCW Sunday Night SWARM | Episode 2: The Swarm Continues!", kind: "Episode" },
     { youtube: "ZvF_7K061oA", title: "KCW Sunday Night SWARM | Episode 1: Enter the Hive!", kind: "Episode" },
     { youtube: "KT9KGbNmlcU", title: "Watch Out for the TRIPWIRE! | Sgt. Stryker vs. Chris Black", kind: "Short" },

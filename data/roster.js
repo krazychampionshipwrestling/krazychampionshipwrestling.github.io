@@ -1066,14 +1066,13 @@ window.KCW_ROSTER = [
   {
     slug: "lightning-23", name: "Lightning 23", nickname: "", category: "Singles",
     photo: "assets/roster/lightning-23.jpg",
-    bio: "Masked wrestler Lightning 23 was introduced to the KCW audience on Sunday Night SWARM Episode 2 with his own official KCW match graphic, \u201cKainan Bek vs Lightning 23.\u201d Wearing a blue and white mask and a red shirt marked 23, he drew Kainan Bek, with \u201cThe Secret Sauce\u201d Brian Cross in the ring, and Kainan Bek won by pinfall. A clip from the match (\u201cBULLDOZER!\u201d) was posted on KCW\u2019s Facebook page on Dec 7, 2026.",
+    bio: "Masked wrestler Lightning 23 was introduced to the KCW audience on Sunday Night SWARM Episode 2 with his own official KCW match graphic, \u201cKainan Bek vs Lightning 23.\u201d Wearing a blue and white mask and a red shirt marked 23, he drew Kainan Bek, with \u201cThe Secret Sauce\u201d Brian Cross in the ring. A clip from the match (\u201cBULLDOZER!\u201d) was posted on KCW\u2019s Facebook page on Dec 7, 2026.",
     bioLabel: "Match summary",
     bioSource: "KCW Sunday Night SWARM Episode 2 and the KCW Facebook page. KCW has not published an official intro bio for Lightning 23 yet.",
     stats: [
       { label: "Ring name", value: "Lightning 23", source: "KCW official match graphic, Sunday Night SWARM Episode 2" },
       { label: "KCW debut", value: "Sunday Night SWARM Episode 2 vs Kainan Bek", source: "KCW Sunday Night SWARM Episode 2" },
       { label: "Gear", value: "Blue and white mask, red shirt marked 23", source: "KCW official match graphic" },
-      { label: "KCW result", value: "Lost to Kainan Bek by pinfall", source: "KCW Sunday Night SWARM Episode 2" }
     ],
     socials: [],
     merch: { type: "concept", image: "assets/merch/lightning-23-concept.webp", design: "assets/roster/lightning-23.jpg", title: "Lightning 23 concept tee", kind: "match-card", source: "Official KCW match graphic (Kainan Bek vs Lightning 23, Sunday Night SWARM Episode 2)" },

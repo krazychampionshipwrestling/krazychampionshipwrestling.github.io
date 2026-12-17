@@ -4,8 +4,8 @@ window.KCW_YT_META = {
   "t": "KCW Sunday Night SWARM Ep. 2: The Swarm Continues! (Full Episode)",
   "d": "2026-12-07T00:00:09.000Z",
   "s": 1133,
-  "x": "KCW Sunday Night SWARM Episode 2: The Swarm Continues! 🐝 Tony Jones is back on the call, and \"The Secret Sauce\" Brian Cross has a warning for everyone: he's building a stable of killers, and he promises a big surprise before the night is over. Original Thug Havoc and Fall River's own Tuff Daddy…",
-  "y": "KCW Sunday Night SWARM Episode 2: The Swarm Continues! Tony Jones is back on the call, and \"The Secret Sauce\" Brian Cross has a warning for everyone: he's building a stable of killers, and he promises a big surprise before the night is over.\n\nOriginal Thug Havoc and Fall River's own Tuff Daddy tear it up inside and outside the ring. Bajan Ras Chris Black of Barbados battles Massachusetts' Jordyn Grange in a hard-hitting showdown. Then Brian Cross stands before the Woonsocket crowd and unleashes his human weapon, Kainan Bek, on Lightning 23. The Hive will never be the same."
+  "x": "KCW Sunday Night SWARM Episode 2: The Swarm Continues! 🐝 Tony Jones is back on the call, and \"The Secret Sauce\" Brian Cross has a warning for everyone: he's building a stable of killers, and he promises a big surprise before the night is over. Original Thug Havoc and Tuff Daddy…",
+  "y": "KCW Sunday Night SWARM Episode 2: The Swarm Continues! Tony Jones is back on the call, and \"The Secret Sauce\" Brian Cross has a warning for everyone: he's building a stable of killers, and he promises a big surprise before the night is over.\n\nOriginal Thug Havoc and Tuff Daddy tear it up inside and outside the ring. Bajan Ras Chris Black of Barbados battles Jordyn Grange in a hard-hitting showdown. Then \"The Secret Sauce\" Brian Cross unleashes his human weapon, Kainan Bek, on the masked Lightning 23. The Hive will never be the same."
  },
  "ZvF_7K061oA": {
   "t": "KCW Sunday Night SWARM Ep. 1: Enter the Hive! (Full Episode)",
@@ -202,5 +202,12 @@ window.KCW_YT_META = {
   "s": 157,
   "x": "Turn it UP! 🎵🐝 This is the official theme song of Krazy Championship Wrestling, the sound of KCW Sunday Night SWARM. When you hear it, the Hive is open and New England pro wrestling is about to go down. Catch KCW Sunday Night SWARM every Sunday at 7 PM ET, only on YouTube. ▶ New episodes of KCW…",
   "y": "Turn it UP! This is the official theme song of Krazy Championship Wrestling, the sound of KCW Sunday Night SWARM. When you hear it, the Hive is open and New England pro wrestling is about to go down."
+ },
+ "ZaGgHKDx-DI": {
+  "t": "KCW Sunday Night SWARM | Episode 3: The Hive Is Buzzing!",
+  "d": "2026-12-14T00:00:06.000Z",
+  "s": 763,
+  "x": "KCW Sunday Night SWARM Episode 3: The Hive Is Buzzing! 🐝🔥 Another full episode of New England indie pro wrestling from Krazy Championship Wrestling (KCW), packed with hard-hitting action, high-flying speed and a fired-up promo that puts the whole locker room on notice. INSIDE EPISODE 3 🔥 Cody…",
+  "y": "KCW Sunday Night SWARM Episode 3: The Hive Is Buzzing! Another full episode of New England indie pro wrestling from Krazy Championship Wrestling (KCW), packed with hard-hitting action, high-flying speed and a fired-up promo that puts the whole locker room on notice.\n\nINSIDE EPISODE 3\n\n Oro of Dos Locos steps in with Mighty Mac, and Mac brings his boxing background into the ring. Lucha flair meets heavy hands in a clash of styles you won't want to blink through.\n\n Fly Guy goes up against the returning Havoc. Speed versus size, and the Hive's favorite high-flyer has to find a way to deal with a man who's been waiting to get back in that ring. Stick around, because this one doesn't end quietly.\n\n \"The prodigal son has arrived.\" Cody Grange grabs the mic with a message for the whole KCW roster, and he names names. Find out who's in his sights.\n\nGrab your seat, turn it up and join the Hive. \n\nCHAPTERS\n\nWRESTLERS FEATURED\n\nCody Grange: \n\nMighty Mac: \n\nDos Locos (Oro): \n\nFly Guy: \n\nHavoc: \n\n "
  }
 };
