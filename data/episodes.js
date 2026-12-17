@@ -28,7 +28,7 @@ window.KCW_EPISODES = [
     n: 2, slug: "episode-2", id: "XlepjlHEW00", date: "2026-12-06", title: "The Swarm Continues!", runtime: "18:53",
     summary: [
       "KCW Sunday Night SWARM Episode 2: The Swarm Continues! aired Sunday, December 6, 2026 at 7 PM ET on KCW's YouTube channel. Tony Jones is back on the call, and \u201cThe Secret Sauce\u201d Brian Cross has a warning for everyone: he is building a stable of killers, and he promises a big surprise before the night is over.",
-      "Original Thug Havoc and Fall River\u2019s own Tuff Daddy tear it up inside and outside the ring. Bajan Ras Chris Black of Barbados battles Massachusetts\u2019 Jordyn Grange in a hard-hitting showdown. Then Brian Cross stands before the Woonsocket crowd and unleashes his human weapon, Kainan Bek, on Lightning 23. Kainan Bek won that match by pinfall, per KCW\u2019s official Lightning 23 profile."
+      "Original Thug Havoc and Tuff Daddy tear it up inside and outside the ring. Bajan Ras Chris Black of Barbados battles Jordyn Grange in a hard-hitting showdown. Then \u201cThe Secret Sauce\u201d Brian Cross unleashes his human weapon, Kainan Bek, on the masked Lightning 23, and the Hive will never be the same."
     ],
     commentary: ["tony-jones"],
     segments: [

@@ -4,8 +4,8 @@ window.KCW_YT_META = {
   "t": "KCW Sunday Night SWARM Ep. 2: The Swarm Continues! (Full Episode)",
   "d": "2026-12-07T00:00:09.000Z",
   "s": 1133,
-  "x": "KCW Sunday Night SWARM Episode 2: The Swarm Continues! 🐝 Tony Jones is back on the call, and \"The Secret Sauce\" Brian Cross has a warning for everyone: he's building a stable of killers, and he promises a big surprise before the night is over. Original Thug Havoc and Fall River's own Tuff Daddy…",
-  "y": "KCW Sunday Night SWARM Episode 2: The Swarm Continues! Tony Jones is back on the call, and \"The Secret Sauce\" Brian Cross has a warning for everyone: he's building a stable of killers, and he promises a big surprise before the night is over.\n\nOriginal Thug Havoc and Fall River's own Tuff Daddy tear it up inside and outside the ring. Bajan Ras Chris Black of Barbados battles Massachusetts' Jordyn Grange in a hard-hitting showdown. Then Brian Cross stands before the Woonsocket crowd and unleashes his human weapon, Kainan Bek, on Lightning 23. The Hive will never be the same."
+  "x": "KCW Sunday Night SWARM Episode 2: The Swarm Continues! 🐝 Tony Jones is back on the call, and \"The Secret Sauce\" Brian Cross has a warning for everyone: he's building a stable of killers, and he promises a big surprise before the night is over. Original Thug Havoc and Tuff Daddy…",
+  "y": "KCW Sunday Night SWARM Episode 2: The Swarm Continues! Tony Jones is back on the call, and \"The Secret Sauce\" Brian Cross has a warning for everyone: he's building a stable of killers, and he promises a big surprise before the night is over.\n\nOriginal Thug Havoc and Tuff Daddy tear it up inside and outside the ring. Bajan Ras Chris Black of Barbados battles Jordyn Grange in a hard-hitting showdown. Then \"The Secret Sauce\" Brian Cross unleashes his human weapon, Kainan Bek, on the masked Lightning 23. The Hive will never be the same."
  },
  "ZvF_7K061oA": {
   "t": "KCW Sunday Night SWARM Ep. 1: Enter the Hive! (Full Episode)",
