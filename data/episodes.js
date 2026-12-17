@@ -40,6 +40,22 @@ window.KCW_EPISODES = [
     ],
     clips: ["UACU6sMF8Ck", "kwFCugW2A4E"],
     credit: "Special thanks to Marco DiBenedetto and M-Tron Productions. Footage courtesy of M-Tron Productions, used with permission."
+  },
+  {
+    n: 3, slug: "episode-3", id: "ZaGgHKDx-DI", date: "2026-12-13", title: "The Hive Is Buzzing!", runtime: "12:43",
+    summary: [
+      "KCW Sunday Night SWARM Episode 3: The Hive Is Buzzing! aired Sunday, December 13, 2026 at 7 PM ET on KCW's YouTube channel. Another full episode of New England indie pro wrestling from Krazy Championship Wrestling (KCW), packed with hard-hitting action, high-flying speed and a fired-up promo that puts the whole locker room on notice.",
+      "Cody Grange kicks off the night, and he came to show off. Oro of Dos Locos steps in with Mighty Mac, and Mac brings his boxing background into the ring: lucha flair meets heavy hands. Fly Guy goes up against the returning Havoc, speed versus size. Then Cody Grange grabs the mic: \u201cThe prodigal son has arrived.\u201d He has a message for the whole KCW roster, and he names names."
+    ],
+    segments: [
+      { t: "0:00", label: "Intro" },
+      { t: "0:36", label: "{cody-grange|Cody Grange} in action" },
+      { t: "2:41", label: "Oro ({dos-locos|Dos Locos}) vs {mighty-mac|Mighty Mac}" },
+      { t: "8:12", label: "{fly-guy|Fly Guy} vs {havoc|Havoc}" },
+      { t: "11:02", label: "{cody-grange|Cody Grange}: \u201cThe prodigal son has arrived\u201d" }
+    ],
+    clips: [],
+    credit: "Special thanks to Marco DiBenedetto and M-Tron Productions. Footage courtesy of M-Tron Productions, used with permission."
   }
 ];
 
@@ -52,5 +68,6 @@ window.KCW_TIMELINE = [
   { date: "2026-10-18", text: "KCW event: The Primal Mafia vs {jordyn-grange|Jordyn Grange} & {chris-black|Chris Black}.", yt: "j1RJGqU-XBg" },
   { id: "JSQBlBtw4SU", text: "{john-lowe|Commissioner John Lowe} tells the Hive to get ready for Sunday Night SWARM." },
   { id: "ZvF_7K061oA", text: "Sunday Night SWARM premieres with Episode 1: Enter the Hive!", ep: 1 },
-  { id: "XlepjlHEW00", text: "Sunday Night SWARM Episode 2: The Swarm Continues! closes with Kainan Bek vs Lightning 23.", ep: 2 }
+  { id: "XlepjlHEW00", text: "Sunday Night SWARM Episode 2: The Swarm Continues! closes with Kainan Bek vs Lightning 23.", ep: 2 },
+  { id: "ZaGgHKDx-DI", text: "Sunday Night SWARM Episode 3: The Hive Is Buzzing! features {cody-grange|Cody Grange}, Oro of {dos-locos|Dos Locos} vs {mighty-mac|Mighty Mac}, and {fly-guy|Fly Guy} vs {havoc|Havoc}.", ep: 3 }
 ];
