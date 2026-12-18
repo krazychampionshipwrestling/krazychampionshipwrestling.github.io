@@ -28,7 +28,13 @@ window.KCW_SITE = {
   ],
 
   /* Shows. Dates use ISO format with Eastern Time offset (-05:00 in winter). */
-  events: [],
+  events: [
+    /* Scheduled YouTube premiere (video S-hIqxiGPZQ, premieres Sun Dec 20, 2026 7 PM ET). Remove once Episode 4 is in pastEvents. */
+    { title: "KCW Sunday Night SWARM \u2014 Episode 4: Whatever It Takes!", start: "2026-12-20T19:00:00-05:00",
+      where: "Streaming exclusively on YouTube",
+      blurb: "Episode 4 of KCW Sunday Night SWARM premieres Sunday, December 20 at 7 PM ET, exclusively on the KCW YouTube channel.",
+      source: "KCW YouTube" }
+  ],
   weekly: { title: "Sunday Night SWARM", day: 0, time: "7:00 PM ET", note: "New episode every Sunday at 7 PM ET, exclusively on YouTube." },
   pastEvents: [
     { title: "KCW Sunday Night SWARM \u2014 Episode 3: The Hive Is Buzzing!", date: "2026-12-13", note: "KCW returns with Episode 3 of Sunday Night SWARM, packed with hard-hitting action, high-flying speed and a fired-up promo that puts the whole locker room on notice.", youtube: "ZaGgHKDx-DI" },
